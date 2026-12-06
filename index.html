@@ -7,9 +7,7 @@
   <meta name="description" content="Maktabatullah Lughat: Offline-first trilingual Arabic, Urdu, and English dictionary search engine with regular expression, root search, diacritic folding, and synonym expansion.">
   <meta name="keywords" content="Maktabatullah, Lughat, Urdu Lughat, Arabic Lughat, English Urdu Dictionary, Regex Dictionary, Qamos ul Waheed, Misbah ul Lughat, Al Munjid, Feroz ul Lughat">
   <link rel="icon" type="image/png" href="icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap">
   <script src="localforage.js"></script>
   <style>
     :root {
@@ -40,7 +38,7 @@
       --radius-lg: 12px;
       --font-ui: 'Inter', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', system-ui, -apple-system, 'Segoe UI', sans-serif;
       --font-ur: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Mehr Nastaliq Web', 'Alvi Nastaleeq', serif;
-      --font-ar: 'Amiri', 'Traditional Arabic', 'Scheherazade New', 'Segoe UI', serif;
+      --font-ar: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', 'Scheherazade New', 'Segoe UI', Tahoma, serif;
       --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
       --entry-scale: 1;
     }
@@ -111,12 +109,13 @@
 
     .ur {
       font-family: var(--font-ur);
-      line-height: 2;
+      line-height: 2.1;
     }
 
-    .ar {
+    .ar, .ar-inline {
       font-family: var(--font-ar);
-      line-height: 1.85;
+      line-height: 2;
+      unicode-bidi: isolate;
     }
 
     .mono {
@@ -306,13 +305,41 @@
       text-align: center;
     }
 
+    .loader-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .loader-stage {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+    }
+
+    .loader-percent {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 8px;
+      direction: ltr;
+      font-variant-numeric: tabular-nums;
+    }
+
     .progress-track {
       width: 100%;
-      max-width: 520px;
-      height: 8px;
+      max-width: 540px;
+      height: 10px;
       background: var(--surface-subtle);
       border-radius: 999px;
-      margin: 12px auto;
+      margin: 10px auto;
       overflow: hidden;
       border: 1px solid var(--border);
     }
@@ -321,7 +348,18 @@
       height: 100%;
       width: 0%;
       background: var(--accent);
-      transition: width 0.2s ease;
+      transition: width 0.12s linear;
+    }
+
+    .loader-stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      direction: ltr;
+      font-variant-numeric: tabular-nums;
     }
 
     .scope-bar {
@@ -804,13 +842,21 @@
       font-family: var(--font-ur);
       font-size: calc(19px * var(--entry-scale));
       font-weight: 700;
+      line-height: 2;
       color: var(--text);
       word-break: break-word;
+    }
+
+    .entry-head.is-ar {
+      font-family: var(--font-ar);
+      font-size: calc(21px * var(--entry-scale));
+      line-height: 1.95;
     }
 
     .entry-head.is-ltr {
       font-family: var(--font-ui);
       font-size: calc(16px * var(--entry-scale));
+      line-height: 1.6;
       direction: ltr;
       text-align: left;
     }
@@ -821,6 +867,7 @@
       border-top: 1px solid var(--border);
       font-family: var(--font-ur);
       font-size: calc(17px * var(--entry-scale));
+      line-height: 2.1;
       color: var(--text-secondary);
       word-break: break-word;
     }
@@ -890,15 +937,15 @@
     mark.hl {
       background: var(--hl-bg);
       color: var(--hl-text);
-      padding: 0 2px;
-      border-radius: 3px;
+      padding: 0;
+      border-radius: 2px;
     }
 
     mark.hl-filter {
       background: var(--hl2-bg);
       color: var(--hl2-text);
-      padding: 0 2px;
-      border-radius: 3px;
+      padding: 0;
+      border-radius: 2px;
     }
 
     .load-more-wrap {
@@ -1242,6 +1289,10 @@
       }
     }
   </style>
+
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body>
   <header class="topbar">
@@ -1265,6 +1316,7 @@
       </nav>
 
       <div class="topbar-actions">
+        <button class="icon-btn hidden" id="installPwaBtn" type="button" title="ایپ انسٹال کریں (Install PWA)">نصب</button>
         <button class="icon-btn" id="fontDownBtn" type="button" title="فونٹ چھوٹا کریں">A-</button>
         <button class="icon-btn" id="fontUpBtn" type="button" title="فونٹ بڑا کریں">A+</button>
         <button class="icon-btn" id="scriptToggleBtn" type="button" title="خط تبدیل کریں (نستعلیق / نسخ)">خط</button>
@@ -1277,11 +1329,15 @@
 
   <main class="container">
     <div id="loaderBanner" class="loader-banner">
-      <div id="loaderText" class="ur" style="font-size:17px;font-weight:600;">لغت کا ڈیٹا لوڈ ہو رہا ہے، براہِ کرم انتظار فرمائیں...</div>
+      <div class="loader-head">
+        <span id="loaderStage" class="loader-stage">تیاری جاری ہے</span>
+        <div id="loaderText" class="ur" style="font-size:17px;font-weight:600;">لغت کا ڈیٹا لوڈ ہو رہا ہے، براہِ کرم انتظار فرمائیں...</div>
+      </div>
+      <div id="loaderPercent" class="loader-percent">0%</div>
       <div class="progress-track">
         <div id="loaderProgress" class="progress-fill"></div>
       </div>
-      <div id="loaderSub" style="font-size:12px;color:var(--text-muted);direction:ltr;">Initializing offline dictionary database...</div>
+      <div id="loaderSub" class="loader-stats">Initializing offline dictionary database...</div>
       <div id="loaderFallback" class="hidden" style="margin-top:14px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-sm" id="retryLoadBtn" type="button">دوبارہ کوشش کریں</button>
         <label class="btn btn-sm" style="cursor:pointer;">
@@ -1819,23 +1875,16 @@
         return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       }
 
+      const FOLD_REGEX = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0610-\u061A\u0640\u06E1\u06E5-\u06E8\u06EA-\u06ED\u0612]|[ؤكآأإٱىيےھةۃه]/g;
+      const FOLD_MAP = { "ؤ": "و", "ك": "ک", "آ": "ا", "أ": "ا", "إ": "ا", "ٱ": "ا", "ى": "ی", "ي": "ی", "ے": "ی", "ھ": "ہ", "ة": "ہ", "ۃ": "ہ", "ه": "ہ" };
+
       function foldChar(ch) {
-        if (ch === "ؤ") return "و";
-        if (ch === "ك") return "ک";
-        if (ch === "آ" || ch === "أ" || ch === "إ" || ch === "ٱ") return "ا";
-        if (ch === "ى" || ch === "ي" || ch === "ے") return "ی";
-        if (ch === "ھ" || ch === "ة" || ch === "ۃ" || ch === "ه") return "ہ";
-        return ch;
+        return FOLD_MAP[ch] || ch;
       }
 
       function normalizeText(str) {
         if (!str) return "";
-        const stripped = str.replace(DIACRITICS_RE, "");
-        let out = "";
-        for (let i = 0; i < stripped.length; i++) {
-          out += foldChar(stripped[i]);
-        }
-        return out;
+        return str.replace(FOLD_REGEX, (ch) => FOLD_MAP[ch] || "");
       }
 
       function normalizeWithMap(str) {
@@ -1874,6 +1923,7 @@
 
       function sanitizeLine(line) {
         if (!line) return "";
+        if (line.indexOf("ar>") === -1 && line.indexOf("<ar") === -1) return line.trim();
         return line
           .replace(/<[\u064B-\u065F\u0670\/]*ar>/gi, "")
           .replace(/<ar/gi, "")
@@ -1936,29 +1986,32 @@
         }
       }
 
-      function parseEntry(rawLine, id, isCustom) {
+      function parseEntry(rawLine, id, isCustom, skipNorm) {
         const line = sanitizeLine(rawLine);
         if (!line) return null;
 
-        const linkMatch = line.match(/^<a\s+href=['"]([^#'"]+)(?:#page=(\d+))?['"]>(.*?)<\/a>$/i);
-        if (linkMatch) {
-          const bookFile = linkMatch[1].trim();
-          const page = linkMatch[2] ? parseInt(linkMatch[2], 10) : 0;
-          const head = linkMatch[3].trim();
-          const bookIdx = BOOK_FILE_MAP.has(bookFile.toLowerCase()) ? BOOK_FILE_MAP.get(bookFile.toLowerCase()) : -1;
-          return {
-            id,
-            raw: head,
-            head,
-            body: "",
-            norm: normalizeText(head),
-            normHead: normalizeText(head),
-            type: 2,
-            bookIdx,
-            bookFile,
-            page,
-            custom: Boolean(isCustom)
-          };
+        if (line.charCodeAt(0) === 60) {
+          const linkMatch = line.match(/^<a\s+href=['"]([^#'"]+)(?:#page=(\d+))?['"]>(.*?)<\/a>$/i);
+          if (linkMatch) {
+            const bookFile = linkMatch[1].trim();
+            const page = linkMatch[2] ? parseInt(linkMatch[2], 10) : 0;
+            const head = linkMatch[3].trim();
+            const bookIdx = BOOK_FILE_MAP.has(bookFile.toLowerCase()) ? BOOK_FILE_MAP.get(bookFile.toLowerCase()) : -1;
+            const nh = skipNorm ? null : normalizeText(head);
+            return {
+              id,
+              raw: head,
+              head,
+              body: "",
+              norm: nh,
+              normHead: nh,
+              type: 2,
+              bookIdx,
+              bookFile,
+              page,
+              custom: Boolean(isCustom)
+            };
+          }
         }
 
         let head = "";
@@ -1969,7 +2022,7 @@
           sepIdx = line.indexOf(":۔");
           sepLen = 2;
         }
-        if (sepIdx === -1 && line.includes("ترجمہ:")) {
+        if (sepIdx === -1 && line.indexOf("ترجمہ:") !== -1) {
           sepIdx = line.indexOf("ترجمہ:");
           sepLen = 6;
         }
@@ -1988,15 +2041,16 @@
 
         const isEn = /^[a-zA-Z]/.test(head) && !/[\u0600-\u06FF]/.test(head);
         const type = isEn ? 1 : 0;
-        const fullText = body ? head + " " + body : head;
+        const nh = skipNorm ? null : normalizeText(head);
+        const norm = skipNorm ? null : (body ? nh + " " + normalizeText(body) : nh);
 
         return {
           id,
           raw: line,
           head,
           body,
-          norm: normalizeText(fullText),
-          normHead: normalizeText(head),
+          norm,
+          normHead: nh,
           type,
           bookIdx: -1,
           bookFile: "",
@@ -2005,44 +2059,169 @@
         };
       }
 
-      function indexDatabase(rawText) {
+      let normCursor = 0;
+      let normTimer = null;
+
+      function normalizeItem(item) {
+        const nh = normalizeText(item.head);
+        item.normHead = nh;
+        item.norm = item.body ? nh + " " + normalizeText(item.body) : nh;
+      }
+
+      function ensureAllNormalized() {
+        const entries = state.entries;
+        if (normCursor >= entries.length) return;
+        if (normTimer) {
+          clearTimeout(normTimer);
+          normTimer = null;
+        }
+        for (; normCursor < entries.length; normCursor++) {
+          if (entries[normCursor].norm === null) normalizeItem(entries[normCursor]);
+        }
+      }
+
+      function scheduleBackgroundNorm() {
+        const entries = state.entries;
+        if (normCursor >= entries.length) return;
+        normTimer = setTimeout(() => {
+          const end = Math.min(normCursor + 25000, entries.length);
+          for (; normCursor < end; normCursor++) {
+            if (entries[normCursor].norm === null) normalizeItem(entries[normCursor]);
+          }
+          if (normCursor < entries.length) {
+            scheduleBackgroundNorm();
+          }
+        }, 20);
+      }
+
+      const DEFAULT_TITLE = "مکتبۃ اللہ لغات | Maktabatullah Lughat — Advanced Dictionary Search Engine";
+      const DEFAULT_PLACEHOLDER = "تلاش یہاں سے شروع کریں (مثال: علم، کتاب&حکمت، زقوم، book)...";
+      const DATA_AM_ESTIMATED_BYTES = 43454183;
+
+      function setLoaderProgress(pct, stageText, titleText, subHtml) {
+        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        el("loaderProgress").style.width = clamped + "%";
+        el("loaderPercent").textContent = clamped + "%";
+        if (stageText) el("loaderStage").textContent = stageText;
+        if (titleText) el("loaderText").textContent = titleText;
+        if (subHtml !== undefined) el("loaderSub").innerHTML = subHtml;
+        el("dbStatusBadge").textContent = clamped + "% لوڈنگ";
+        el("txt").placeholder = "لغت لوڈ ہو رہی ہے (" + clamped + "%) — براہِ کرم انتظار فرمائیں...";
+        document.title = clamped + "% — مکتبۃ اللہ لغات";
+      }
+
+      function finishLoadingUI() {
+        el("loaderBanner").classList.add("hidden");
+        el("searchBtn").disabled = false;
+        el("txt").placeholder = DEFAULT_PLACEHOLDER;
+        document.title = DEFAULT_TITLE;
+        showDiscovery();
+      }
+
+      function indexDatabaseAsync(rawText, stageLabel, silent, onDone) {
+        if (normTimer) {
+          clearTimeout(normTimer);
+          normTimer = null;
+        }
+        normCursor = 0;
+
         const lines = rawText.includes("--1--") ? rawText.split("--1--") : rawText.split(/\r?\n/);
+        const totalLines = lines.length;
         const entries = [];
         const counts = { all: 0, ar_ur: 0, en_ur: 0, pdf: 0, custom: 0 };
         const bookCounts = new Array(BOOKS_META.length).fill(0);
 
-        for (let i = 0; i < lines.length; i++) {
-          const item = parseEntry(lines[i], entries.length, false);
-          if (!item) continue;
-          entries.push(item);
-          counts.all++;
-          if (item.type === 0) counts.ar_ur++;
-          else if (item.type === 1) counts.en_ur++;
-          else if (item.type === 2) {
-            counts.pdf++;
-            if (item.bookIdx >= 0) bookCounts[item.bookIdx]++;
+        if (silent) {
+          for (let i = 0; i < totalLines; i++) {
+            const item = parseEntry(lines[i], entries.length, false, true);
+            if (!item) continue;
+            entries.push(item);
+            counts.all++;
+            if (item.type === 0) counts.ar_ur++;
+            else if (item.type === 1) counts.en_ur++;
+            else if (item.type === 2) {
+              counts.pdf++;
+              if (item.bookIdx >= 0) bookCounts[item.bookIdx]++;
+            }
           }
+          for (let i = 0; i < state.customEntries.length; i++) {
+            const ce = state.customEntries[i];
+            const item = parseEntry(ce.head + (ce.body ? " :- " + ce.body : ""), entries.length, true, false);
+            if (!item) continue;
+            entries.push(item);
+            counts.all++;
+            counts.custom++;
+            if (item.type === 1) counts.en_ur++;
+            else counts.ar_ur++;
+          }
+          state.entries = entries;
+          state.counts = counts;
+          state.bookCounts = bookCounts;
+          state.dbReady = true;
+          state.browseLoaded = false;
+          updateStatsUI();
+          renderBooksGrid();
+          scheduleBackgroundNorm();
+          if (onDone) onDone();
+          return;
         }
 
-        for (let i = 0; i < state.customEntries.length; i++) {
-          const ce = state.customEntries[i];
-          const item = parseEntry(ce.head + (ce.body ? " :- " + ce.body : ""), entries.length, true);
-          if (!item) continue;
-          entries.push(item);
-          counts.all++;
-          counts.custom++;
-          if (item.type === 1) counts.en_ur++;
-          else counts.ar_ur++;
+        const CHUNK_SIZE = 35000;
+        let idx = 0;
+        setLoaderProgress(0, stageLabel, "الفاظ کی درجہ بندی اور انڈیکسنگ ہو رہی ہے...", "0 / " + totalLines.toLocaleString() + " records");
+
+        function processChunk() {
+          const end = Math.min(idx + CHUNK_SIZE, totalLines);
+          for (; idx < end; idx++) {
+            const item = parseEntry(lines[idx], entries.length, false, false);
+            if (!item) continue;
+            entries.push(item);
+            counts.all++;
+            if (item.type === 0) counts.ar_ur++;
+            else if (item.type === 1) counts.en_ur++;
+            else if (item.type === 2) {
+              counts.pdf++;
+              if (item.bookIdx >= 0) bookCounts[item.bookIdx]++;
+            }
+          }
+
+          const pct = totalLines > 0 ? (idx / totalLines) * 100 : 100;
+          setLoaderProgress(
+            pct,
+            stageLabel,
+            "الفاظ کی درجہ بندی اور انڈیکسنگ ہو رہی ہے...",
+            "<span>" + idx.toLocaleString() + " / " + totalLines.toLocaleString() + " records indexed</span>"
+          );
+
+          if (idx < totalLines) {
+            setTimeout(processChunk, 0);
+            return;
+          }
+
+          for (let i = 0; i < state.customEntries.length; i++) {
+            const ce = state.customEntries[i];
+            const item = parseEntry(ce.head + (ce.body ? " :- " + ce.body : ""), entries.length, true, false);
+            if (!item) continue;
+            entries.push(item);
+            counts.all++;
+            counts.custom++;
+            if (item.type === 1) counts.en_ur++;
+            else counts.ar_ur++;
+          }
+
+          state.entries = entries;
+          state.counts = counts;
+          state.bookCounts = bookCounts;
+          state.dbReady = true;
+          state.browseLoaded = false;
+          normCursor = entries.length;
+
+          updateStatsUI();
+          renderBooksGrid();
+          if (onDone) onDone();
         }
 
-        state.entries = entries;
-        state.counts = counts;
-        state.bookCounts = bookCounts;
-        state.dbReady = true;
-
-        updateStatsUI();
-        renderBooksGrid();
-        renderBrowseAlphabet();
+        setTimeout(processChunk, 0);
       }
 
       function updateStatsUI() {
@@ -2060,101 +2239,141 @@
       }
 
       function loadDatabase() {
-        el("loaderBanner").classList.remove("hidden");
         el("loaderFallback").classList.add("hidden");
-        el("loaderProgress").style.width = "10%";
-        el("loaderText").textContent = "آف لائن کیش سے لغت لوڈ ہو رہی ہے...";
+        el("loaderBanner").classList.add("hidden");
+        el("dbStatusBadge").textContent = "کیش جانچ...";
 
-        const forceReload = safeGetLS("lughat", "") === "2";
-        if (!forceReload) {
-          localforage.getItem("Lughata").then((cached) => {
-            if (typeof cached === "string" && cached.length > 1000) {
-              el("loaderProgress").style.width = "90%";
-              el("loaderSub").textContent = "Indexing cached dictionary entries...";
-              setTimeout(() => {
-                indexDatabase(cached);
-                el("loaderProgress").style.width = "100%";
-                el("loaderBanner").classList.add("hidden");
-                el("cacheStatusText").textContent = "محفوظ (IndexedDB — " + (cached.length / (1024 * 1024)).toFixed(1) + " MB)";
-                showDiscovery();
-              }, 20);
-            } else {
-              fetchDataAM();
-            }
-          }).catch(() => {
+        localforage.getItem("Lughata").then((cached) => {
+          if (typeof cached === "string" && cached.length > 1000) {
+            safeSetLS("lughat", "3");
+            el("cacheStatusText").textContent = "محفوظ (IndexedDB — " + (cached.length / (1024 * 1024)).toFixed(1) + " MB)";
+            indexDatabaseAsync(cached, "کیش انڈیکسنگ", true, finishLoadingUI);
+          } else {
             fetchDataAM();
-          });
-        } else {
+          }
+        }).catch(() => {
           fetchDataAM();
-        }
+        });
+      }
+
+      function formatBytesMB(bytes) {
+        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      }
+
+      function saveOfflineCache(text) {
+        return localforage.setItem("Lughata", text).then(() => {
+          safeSetLS("lughat", "3");
+          el("cacheStatusText").textContent = "محفوظ (IndexedDB — " + (text.length / (1024 * 1024)).toFixed(1) + " MB)";
+        }).catch(() => {
+          el("cacheStatusText").textContent = "کیش محفوظ نہ ہو سکا (پرائیویٹ براؤزنگ یا جگہ کی کمی)";
+        });
       }
 
       function fetchDataAM() {
-        el("loaderText").textContent = "لغت کی مرکزی فائل (data.AM) لوڈ ہو رہی ہے (صرف پہلی بار)...";
-        el("loaderSub").textContent = "Downloading data.AM...";
+        el("loaderBanner").classList.remove("hidden");
+        el("loaderFallback").classList.add("hidden");
+        el("searchBtn").disabled = true;
+        setLoaderProgress(0, "مرحلہ 1/2: ڈاؤن لوڈنگ", "لغت کی مرکزی فائل (data.AM) ڈاؤن لوڈ ہو رہی ہے (صرف پہلی بار)...", "Connecting to data.AM...");
+
+        const startedAt = performance.now();
         const xhr = new XMLHttpRequest();
         xhr.open("GET", "data.AM", true);
+
         xhr.onprogress = function (evt) {
-          if (evt.lengthComputable && evt.total > 0) {
-            const pct = Math.round((evt.loaded / evt.total) * 100);
-            el("loaderProgress").style.width = pct + "%";
-            el("loaderSub").textContent = pct + "% (" + (evt.loaded / (1024 * 1024)).toFixed(1) + " MB)";
-          }
+          const loaded = evt.loaded || 0;
+          const hasValidTotal = evt.lengthComputable && evt.total > 0 && loaded <= evt.total;
+          const total = hasValidTotal ? evt.total : Math.max(DATA_AM_ESTIMATED_BYTES, loaded);
+          const rawPct = (loaded / total) * 100;
+          const pct = hasValidTotal ? Math.min(100, Math.round(rawPct)) : Math.min(99, Math.round(rawPct));
+          const elapsedSec = Math.max(0.1, (performance.now() - startedAt) / 1000);
+          const bytesPerSec = loaded / elapsedSec;
+          const speedText = (bytesPerSec / (1024 * 1024)).toFixed(1) + " MB/s";
+          const remBytes = Math.max(0, total - loaded);
+          const etaSec = bytesPerSec > 0 ? Math.ceil(remBytes / bytesPerSec) : 0;
+          const etaText = etaSec > 0 ? "ETA ~" + etaSec + "s" : "";
+
+          setLoaderProgress(
+            pct,
+            "مرحلہ 1/2: ڈاؤن لوڈنگ",
+            "لغت کی مرکزی فائل (data.AM) ڈاؤن لوڈ ہو رہی ہے (صرف پہلی بار)...",
+            "<span>" + formatBytesMB(loaded) + " / " + formatBytesMB(total) + "</span>" +
+            "<span>" + speedText + "</span>" +
+            (etaText ? "<span>" + etaText + "</span>" : "")
+          );
         };
+
         xhr.onload = function () {
           if (xhr.status >= 200 && xhr.status < 300 && xhr.responseText && xhr.responseText.length > 1000) {
             const text = xhr.responseText;
-            el("loaderProgress").style.width = "100%";
-            el("loaderSub").textContent = "Caching offline & indexing...";
-            localforage.setItem("Lughata", text).then(() => {
-              safeSetLS("lughat", "3");
-              el("cacheStatusText").textContent = "محفوظ (IndexedDB — " + (text.length / (1024 * 1024)).toFixed(1) + " MB)";
-            }).catch(() => {});
-            setTimeout(() => {
-              indexDatabase(text);
-              el("loaderBanner").classList.add("hidden");
-              showDiscovery();
-            }, 20);
+            setLoaderProgress(100, "مرحلہ 1/2 مکمل", "آف لائن محفوظ اور انڈیکسنگ کی جا رہی ہے...", "<span>" + formatBytesMB(text.length) + " loaded</span>");
+            const cachePromise = saveOfflineCache(text);
+            indexDatabaseAsync(text, "مرحلہ 2/2: انڈیکسنگ", false, () => {
+              cachePromise.then(finishLoadingUI);
+            });
           } else {
             showLoaderError("فائل data.AM لوڈ نہیں ہو سکی (Status: " + xhr.status + ")");
           }
         };
+
         xhr.onerror = function () {
           showLoaderError("براؤزر نے مقامی فائل لوڈنگ روک دی ہے (file:// CORS) یا سرور دستیاب نہیں ہے۔ نیچے دیے گئے بٹن سے data.AM منتخب کریں۔");
         };
+
         xhr.send();
       }
 
       function showLoaderError(msg) {
+        el("loaderStage").textContent = "خرابی";
         el("loaderText").textContent = msg;
+        el("loaderPercent").textContent = "0%";
         el("loaderProgress").style.width = "0%";
+        el("loaderSub").textContent = "Manual file selection available below";
         el("loaderFallback").classList.remove("hidden");
         el("cacheStatusText").textContent = "کیش موجود نہیں";
+        el("dbStatusBadge").textContent = "لوڈ نہیں ہوا";
+        el("searchBtn").disabled = false;
+        el("txt").placeholder = DEFAULT_PLACEHOLDER;
+        document.title = DEFAULT_TITLE;
       }
 
       function handleManualFile(file) {
         if (!file) return;
         const reader = new FileReader();
         el("loaderBanner").classList.remove("hidden");
-        el("loaderText").textContent = "فائل پڑھی جا رہی ہے: " + file.name;
+        el("loaderFallback").classList.add("hidden");
+        el("searchBtn").disabled = true;
+        setLoaderProgress(0, "مرحلہ 1/2: فائل لوڈنگ", "فائل پڑھی جا رہی ہے: " + file.name, "<span>0 / " + formatBytesMB(file.size) + "</span>");
+
+        reader.onprogress = function (evt) {
+          if (evt.lengthComputable && evt.total > 0) {
+            const pct = Math.round((evt.loaded / evt.total) * 100);
+            setLoaderProgress(pct, "مرحلہ 1/2: فائل لوڈنگ", "فائل پڑھی جا رہی ہے: " + file.name, "<span>" + formatBytesMB(evt.loaded) + " / " + formatBytesMB(evt.total) + "</span>");
+          }
+        };
+
         reader.onload = function (e) {
           let content = String(e.target.result || "");
           if (file.name.toLowerCase().endsWith(".csv")) {
             content = convertCsvToAm(content);
           }
           if (content.length < 10) {
+            showLoaderError("فائل خالی یا غیر موزوں ہے");
             showToast("فائل خالی یا غیر موزوں ہے");
             return;
           }
-          localforage.setItem("Lughata", content).then(() => {
-            safeSetLS("lughat", "3");
-            el("cacheStatusText").textContent = "محفوظ (IndexedDB — " + (content.length / (1024 * 1024)).toFixed(1) + " MB)";
-          }).catch(() => {});
-          indexDatabase(content);
-          el("loaderBanner").classList.add("hidden");
-          showToast("ڈیٹا کامیابی سے لوڈ ہو گیا (" + state.counts.all.toLocaleString() + " اندراجات)");
-          showDiscovery();
+          const cachePromise = saveOfflineCache(content);
+          indexDatabaseAsync(content, "مرحلہ 2/2: انڈیکسنگ", false, () => {
+            cachePromise.then(() => {
+              finishLoadingUI();
+              showToast("ڈیٹا کامیابی سے لوڈ ہو گیا (" + state.counts.all.toLocaleString() + " اندراجات)");
+            });
+          });
         };
+
+        reader.onerror = function () {
+          showLoaderError("فائل پڑھنے میں خرابی پیش آئی");
+        };
+
         reader.readAsText(file, "UTF-8");
       }
 
@@ -2397,6 +2616,7 @@
         }
 
         const t0 = performance.now();
+        ensureAllNormalized();
         let compiled;
         try {
           compiled = compileSearchQuery(raw);
@@ -2510,43 +2730,73 @@
         renderResultsPage(true);
       }
 
-      function highlightText(originalText, regexes, ignoreDiacritics, extraRegex) {
+      const AR_ONLY_RE = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0629\u0623\u0625\u0624\u0626\u0649\u0643\u064A]/;
+      const UR_ONLY_RE = /[\u0679\u0688\u0691\u06BA\u06BE\u06C1\u06C3\u06D2\u067E\u0686\u0698\u06AF\u06A9\u06CC]/;
+
+      function isArabicSegment(str) {
+        if (!str) return false;
+        if (DIACRITICS_CHAR_RE.test(str)) return true;
+        return AR_ONLY_RE.test(str) && !UR_ONLY_RE.test(str);
+      }
+
+      function renderSliceWithMarks(text, startIdx, endIdx, merged) {
+        let out = "";
+        let cursor = startIdx;
+        for (let i = 0; i < merged.length; i++) {
+          const seg = merged[i];
+          if (seg.end <= startIdx || seg.start >= endIdx) continue;
+          const mStart = Math.max(seg.start, startIdx);
+          const mEnd = Math.min(seg.end, endIdx);
+          if (mStart > cursor) {
+            out += escapeHtml(text.slice(cursor, mStart));
+          }
+          out += "<mark class='" + seg.cls + "'>" + escapeHtml(text.slice(mStart, mEnd)) + "</mark>";
+          cursor = mEnd;
+        }
+        if (cursor < endIdx) {
+          out += escapeHtml(text.slice(cursor, endIdx));
+        }
+        return out;
+      }
+
+      function formatRichText(originalText, regexes, ignoreDiacritics, extraRegex, wrapArabicRuns) {
         if (!originalText) return "";
         const ranges = [];
-        const normInfo = ignoreDiacritics ? normalizeWithMap(originalText) : null;
-        const target = normInfo ? normInfo.norm : originalText;
+        const hasRegexes = (regexes && regexes.length) || extraRegex;
+        if (hasRegexes) {
+          const normInfo = ignoreDiacritics ? normalizeWithMap(originalText) : null;
+          const target = normInfo ? normInfo.norm : originalText;
 
-        function collectRanges(regexList, cls) {
-          if (!regexList) return;
-          for (let r = 0; r < regexList.length; r++) {
-            const rx = regexList[r];
-            if (!rx) continue;
-            try {
-              const globalRx = new RegExp(rx.source, rx.flags.includes("g") ? rx.flags : rx.flags + "g");
-              let m;
-              let guard = 0;
-              while ((m = globalRx.exec(target)) !== null && guard < 30) {
-                guard++;
-                if (m[0].length === 0) {
-                  globalRx.lastIndex++;
-                  continue;
+          function collectRanges(regexList, cls) {
+            if (!regexList) return;
+            for (let r = 0; r < regexList.length; r++) {
+              const rx = regexList[r];
+              if (!rx) continue;
+              try {
+                const globalRx = new RegExp(rx.source, rx.flags.includes("g") ? rx.flags : rx.flags + "g");
+                let m;
+                let guard = 0;
+                while ((m = globalRx.exec(target)) !== null && guard < 30) {
+                  guard++;
+                  if (m[0].length === 0) {
+                    globalRx.lastIndex++;
+                    continue;
+                  }
+                  const startNorm = m.index;
+                  const endNorm = m.index + m[0].length;
+                  const origStart = normInfo ? normInfo.map[startNorm] : startNorm;
+                  const origEnd = normInfo ? normInfo.map[endNorm] : endNorm;
+                  if (origEnd > origStart) {
+                    ranges.push({ start: origStart, end: origEnd, cls });
+                  }
                 }
-                const startNorm = m.index;
-                const endNorm = m.index + m[0].length;
-                const origStart = normInfo ? normInfo.map[startNorm] : startNorm;
-                const origEnd = normInfo ? normInfo.map[endNorm] : endNorm;
-                if (origEnd > origStart) {
-                  ranges.push({ start: origStart, end: origEnd, cls });
-                }
-              }
-            } catch (e) {}
+              } catch (e) {}
+            }
           }
+
+          collectRanges(regexes, "hl");
+          if (extraRegex) collectRanges([extraRegex], "hl-filter");
         }
-
-        collectRanges(regexes, "hl");
-        if (extraRegex) collectRanges([extraRegex], "hl-filter");
-
-        if (!ranges.length) return escapeHtml(originalText);
 
         ranges.sort((a, b) => a.start - b.start || b.end - a.end);
         const merged = [];
@@ -2559,20 +2809,47 @@
           }
         }
 
-        let html = "";
-        let cursor = 0;
-        for (let i = 0; i < merged.length; i++) {
-          const seg = merged[i];
-          if (seg.start > cursor) {
-            html += escapeHtml(originalText.slice(cursor, seg.start));
-          }
-          html += "<mark class='" + seg.cls + "'>" + escapeHtml(originalText.slice(seg.start, seg.end)) + "</mark>";
-          cursor = seg.end;
+        if (!wrapArabicRuns) {
+          return renderSliceWithMarks(originalText, 0, originalText.length, merged);
         }
-        if (cursor < originalText.length) {
-          html += escapeHtml(originalText.slice(cursor));
+
+        const tokenRe = /(\S+|\s+)/g;
+        const tokens = [];
+        let tm;
+        while ((tm = tokenRe.exec(originalText)) !== null) {
+          const s = tm.index;
+          const e = s + tm[0].length;
+          const isSpace = /^\s+$/.test(tm[0]);
+          const isAr = !isSpace && isArabicSegment(tm[0]);
+          tokens.push({ s, e, isSpace, isAr });
+        }
+
+        let html = "";
+        let i = 0;
+        while (i < tokens.length) {
+          if (tokens[i].isAr) {
+            let groupEnd = i;
+            let j = i + 1;
+            while (j < tokens.length) {
+              if (tokens[j].isSpace && j + 1 < tokens.length && tokens[j + 1].isAr) {
+                groupEnd = j + 1;
+                j += 2;
+              } else {
+                break;
+              }
+            }
+            html += "<span class='ar-inline'>" + renderSliceWithMarks(originalText, tokens[i].s, tokens[groupEnd].e, merged) + "</span>";
+            i = groupEnd + 1;
+          } else {
+            html += renderSliceWithMarks(originalText, tokens[i].s, tokens[i].e, merged);
+            i++;
+          }
         }
         return html;
+      }
+
+      function highlightText(originalText, regexes, ignoreDiacritics, extraRegex) {
+        return formatRichText(originalText, regexes, ignoreDiacritics, extraRegex, false);
       }
 
       function createEntryCard(item, compiled, filterRegex) {
@@ -2582,13 +2859,11 @@
         const isSaved = state.bookmarks.has(item.raw);
         const ignoreDiacritics = compiled ? compiled.ignoreDiacritics : true;
         const hlRegexes = compiled ? compiled.highlightRegexes : null;
+        const headIsAr = item.type !== 1 && isArabicSegment(item.head);
 
-        const headHtml = hlRegexes
-          ? highlightText(item.head, hlRegexes, ignoreDiacritics, filterRegex)
-          : escapeHtml(item.head);
-
+        const headHtml = formatRichText(item.head, hlRegexes, ignoreDiacritics, filterRegex, !headIsAr && item.type !== 1);
         const bodyHtml = item.body
-          ? (hlRegexes ? highlightText(item.body, hlRegexes, ignoreDiacritics, filterRegex) : escapeHtml(item.body))
+          ? formatRichText(item.body, hlRegexes, ignoreDiacritics, filterRegex, true)
           : "";
 
         let metaHtml = "";
@@ -2606,7 +2881,7 @@
           metaHtml += "<span class='meta-tag'>ذاتی لفظ</span>";
         }
 
-        const headClass = item.type === 1 ? "entry-head is-ltr" : "entry-head";
+        const headClass = item.type === 1 ? "entry-head is-ltr" : (headIsAr ? "entry-head is-ar" : "entry-head");
 
         card.innerHTML =
           "<div class='entry-top'>" +
@@ -2689,23 +2964,31 @@
         const container = el("div");
         container.innerHTML = "";
         const frag = document.createDocumentFragment();
-        const pool = state.entries.filter((e) => filterByScope(e) && e.body);
-        const targetPool = pool.length ? pool : state.entries.filter(filterByScope);
-        if (!targetPool.length) {
+        const entries = state.entries;
+        const total = entries.length;
+        const seen = new Set();
+        const picked = [];
+        let tries = 0;
+        while (picked.length < 12 && tries < 360) {
+          tries++;
+          const item = entries[Math.floor(Math.random() * total)];
+          if (filterByScope(item) && (item.body || state.scope === "pdf" || state.scope === "custom") && !seen.has(item.id)) {
+            seen.add(item.id);
+            picked.push(item);
+          }
+        }
+        if (!picked.length) {
+          for (let i = 0; i < total && picked.length < 12; i++) {
+            const item = entries[i];
+            if (filterByScope(item)) picked.push(item);
+          }
+        }
+        if (!picked.length) {
           container.innerHTML = "<div class='panel' style='text-align:center;color:var(--text-muted);'>اس زمرے میں کوئی اندراج نہیں ہے۔</div>";
           return;
         }
-        const seen = new Set();
-        const count = Math.min(12, targetPool.length);
-        let tries = 0;
-        while (seen.size < count && tries < 100) {
-          tries++;
-          const idx = Math.floor(Math.random() * targetPool.length);
-          const item = targetPool[idx];
-          if (!seen.has(item.id)) {
-            seen.add(item.id);
-            frag.appendChild(createEntryCard(item, null, null));
-          }
+        for (let i = 0; i < picked.length; i++) {
+          frag.appendChild(createEntryCard(picked[i], null, null));
         }
         container.appendChild(frag);
       }
@@ -2779,6 +3062,7 @@
       }
 
       function openDetailModal(item) {
+        ensureAllNormalized();
         state.activeModalEntry = item;
         const savedObj = state.bookmarks.get(item.raw);
         const cleanHead = item.head.replace(DIACRITICS_RE, "");
@@ -2799,7 +3083,7 @@
         el("detailModalBody").innerHTML =
           "<div style='padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);margin-bottom:12px;'>" +
             "<div class='ar' style='font-size:26px;font-weight:700;' dir='auto'>" + escapeHtml(item.head) + "</div>" +
-            (item.body ? "<div class='ur' style='font-size:18px;margin-top:8px;color:var(--text-secondary);' dir='auto'>" + escapeHtml(item.body) + "</div>" : "") +
+            (item.body ? "<div class='ur' style='font-size:18px;margin-top:8px;color:var(--text-secondary);' dir='auto'>" + formatRichText(item.body, null, true, null, true) + "</div>" : "") +
           "</div>" +
           "<div style='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;font-size:13px;'>" +
             "<div class='stat-card' style='padding:10px;'><div class='stat-label'>بغیر اعراب</div><div class='ur' style='font-size:16px;font-weight:600;'>" + escapeHtml(cleanHead) + "</div></div>" +
@@ -2905,6 +3189,7 @@
 
       function loadBrowseLetter(ltr) {
         if (!state.dbReady) return;
+        ensureAllNormalized();
         const normLtr = normalizeText(ltr).toLowerCase();
         const matches = [];
         for (let i = 0; i < state.entries.length; i++) {
@@ -2913,7 +3198,7 @@
           const first = e.normHead[0].toLowerCase();
           if (first === normLtr) matches.push(e);
         }
-        matches.sort((a, b) => a.head.localeCompare(b.head, state.browseLang === "ar" ? "ur" : "en"));
+        matches.sort((a, b) => a.normHead < b.normHead ? -1 : a.normHead > b.normHead ? 1 : 0);
         state.browseList = matches;
         state.browseRendered = 0;
         el("browseStats").textContent = "حرف '" + ltr + "' سے شروع ہونے والے الفاظ: " + matches.length.toLocaleString();
@@ -2938,6 +3223,7 @@
       }
 
       function runRootExplorer(rootRaw) {
+        ensureAllNormalized();
         const clean = normalizeText(rootRaw).replace(/[\s\-_]+/g, "");
         const container = el("rootResults");
         container.innerHTML = "";
@@ -3074,11 +3360,13 @@
           filtered.forEach((it) => {
             const card = document.createElement("div");
             card.className = "entry-card";
+            const itIsAr = it.type !== 1 && isArabicSegment(it.head);
+            const hCls = it.type === 1 ? "entry-head is-ltr" : (itIsAr ? "entry-head is-ar" : "entry-head");
             card.innerHTML =
               "<div class='entry-top'>" +
                 "<div class='entry-content'>" +
-                  "<div class='entry-head' dir='auto'>" + escapeHtml(it.head) + "</div>" +
-                  (it.body ? "<div class='entry-body' dir='auto'>" + escapeHtml(it.body) + "</div>" : "") +
+                  "<div class='" + hCls + "' dir='auto'>" + formatRichText(it.head, null, true, null, !itIsAr && it.type !== 1) + "</div>" +
+                  (it.body ? "<div class='entry-body' dir='auto'>" + formatRichText(it.body, null, true, null, true) + "</div>" : "") +
                   (it.note ? "<div style='margin-top:6px;font-size:13px;color:var(--accent-text);background:var(--accent-soft);padding:4px 8px;border-radius:4px;'>نوٹ: " + escapeHtml(it.note) + "</div>" : "") +
                 "</div>" +
                 "<div class='entry-actions'>" +
@@ -3122,8 +3410,9 @@
           return;
         }
         const cur = state.flashPool[state.flashIdx % total];
-        el("flashWord").textContent = cur.head;
-        el("flashMeaning").textContent = cur.body || (cur.bookFile ? cur.bookFile + " (صفحہ " + cur.page + ")" : "—");
+        el("flashWord").innerHTML = formatRichText(cur.head, null, true, null, cur.type !== 1);
+        const meanText = cur.body || (cur.bookFile ? cur.bookFile + " (صفحہ " + cur.page + ")" : "—");
+        el("flashMeaning").innerHTML = formatRichText(meanText, null, true, null, true);
         el("flashMeaning").classList.toggle("hidden", !state.flashFlipped);
         el("flashCounter").textContent = ((state.flashIdx % total) + 1) + " / " + total;
       }
@@ -3181,6 +3470,10 @@
         document.querySelectorAll(".tab-view").forEach((v) => {
           v.classList.toggle("hidden", v.id !== "tab-" + tabName);
         });
+        if (tabName === "browse" && !state.browseLoaded) {
+          state.browseLoaded = true;
+          renderBrowseAlphabet();
+        }
         if (tabName === "saved") renderSavedTab();
         if (tabName === "roots") renderSynonymsList();
       }
@@ -3503,8 +3796,8 @@
         el("importDataFileInput").addEventListener("change", (e) => handleManualFile(e.target.files[0]));
 
         el("reloadDbBtn").addEventListener("click", () => {
-          safeSetLS("lughat", "2");
-          loadDatabase();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          fetchDataAM();
         });
 
         el("clearCacheBtn").addEventListener("click", () => {
@@ -3611,6 +3904,26 @@
             el("txt").focus();
           }
         });
+
+        let deferredInstallPrompt = null;
+        window.addEventListener("beforeinstallprompt", (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          el("installPwaBtn").classList.remove("hidden");
+        });
+        window.addEventListener("appinstalled", () => {
+          deferredInstallPrompt = null;
+          el("installPwaBtn").classList.add("hidden");
+          showToast("ایپ کامیابی سے انسٹال ہو گئی");
+        });
+        el("installPwaBtn").addEventListener("click", () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt.userChoice.then(() => {
+            deferredInstallPrompt = null;
+            el("installPwaBtn").classList.add("hidden");
+          }).catch(() => {});
+        });
       }
 
       applyPreferences();
@@ -3620,5 +3933,6 @@
       loadDatabase();
     })();
   </script>
+  <script type="module" src="./pwa-register.js"></script>
 </body>
 </html>
