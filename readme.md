@@ -2,9 +2,9 @@
   <img src="icon.png" alt="Maktabatullah Lughat Search Engine Logo" width="150"/>
   <h1>📖 Maktabatullah Lughat Advance Search Engine | 📖 مکتبۃ اللہ لغت ایڈوانس سرچ انجن</h1>
   <p>
-    <strong>An advanced offline-first search engine for Urdu, Arabic, and English Lughat (dictionaries/lexicons), Fiqh (Islamic jurisprudence), and Fatawa (Islamic rulings) with powerful regular expression support.</strong>
+    <strong>An advanced offline-first trilingual search engine for Arabic, Urdu, and English Lughat (dictionaries &amp; classical lexicons) with regular expression, root-based search, diacritic folding, synonym expansion, and PDF book indexing.</strong>
     <br/>
-    <strong>ایک جدید آف لائن فرسٹ سرچ انجن برائے اردو، عربی اور انگریزی لغات، فقہ اور فتاویٰ، جس میں ریگولر ایکسپریشن کی طاقتور سپورٹ موجود ہے۔</strong>
+    <strong>ایک جدید آف لائن فرسٹ سہ لسانی سرچ انجن برائے عربی، اردو اور انگریزی لغات، جس میں ریگولر ایکسپریشن، تلاشِ جذر، اعراب نظرانداز، مترادفات کی توسیع، اور مستند کتبِ لغت کے صفحہ وار حوالہ جات موجود ہیں۔</strong>
   </p>
 </div>
 
@@ -12,490 +12,216 @@
 
 ## 📜 Table of Contents | 📜 فہرست مضامین
 
-* [✨ Features | ✨ خصوصیات](#-features--خصوصیات)
-* [🖼️ Screenshots | 🖼️ اسکرین شاٹس](#️-screenshots--اسکرین-شاٹس)
+* [✨ Features & Modules | ✨ خصوصیات اور ماڈیولز](#-features--modules--خصوصیات-اور-ماڈیولز)
+* [🧭 Application Modules Walkthrough | 🧭 ایپلی کیشن کے تمام ماڈیولز کی تفصیل](#-application-modules-walkthrough--ایپلی-کیشن-کے-تمام-ماڈیولز-کی-تفصیل)
+* [🖼️ Legacy Screenshots | 🖼️ پرانے ورژن کے اسکرین شاٹس](#️-legacy-screenshots--پرانے-ورژن-کے-اسکرین-شاٹس)
 * [🛠️ Technologies Used | 🛠️ استعمال شدہ ٹیکنالوجیز](#️-technologies-used--استعمال-شدہ-ٹیکنالوجیز)
 * [🚀 Getting Started | 🚀 آغاز کیسے کریں](#-getting-started--آغاز-کیسے-کریں)
 * [📊 Data Files & Usage | 📊 ڈیٹا فائلیں اور استعمال](#-data-files--usage--ڈیٹا-فائلیں-اور-استعمال)
-    * [Words/Records Count | الفاظ/ریکارڈز کی تعداد](#wordsrecords-count--الفاظریکارڈز-کی-تعداد)
-* [⚙️ Search Options Explained | ⚙️ تلاش کے اختیارات کی وضاحت](#️-search-options-explained--تلاش-کے-اختیارات-کی-وضاحت)
+  * [Words/Records Count | الفاظ/ریکارڈز کی تعداد](#wordsrecords-count--الفاظریکارڈز-کی-تعداد)
+  * [Classical Lughat PDF Index | کتبِ لغت پی ڈی ایف انڈیکس](#classical-lughat-pdf-index--کتبِ-لغت-پی-ڈی-ایف-انڈیکس)
+* [⚙️ Search Options & Match Modes Explained | ⚙️ تلاش کے اختیارات اور انداز کی وضاحت](#️-search-options--match-modes-explained--تلاش-کے-اختیارات-اور-انداز-کی-وضاحت)
+* [🔤 Search Operators & Keyboard Shortcuts | 🔤 تلاش کے آپریٹرز اور کی بورڈ شارٹ کٹس](#-search-operators--keyboard-shortcuts--تلاش-کے-آپریٹرز-اور-کی-بورڈ-شارٹ-کٹس)
+* [💾 Offline Caching, Import & Backup | 💾 آف لائن کیش، درآمد اور بیک اپ](#-offline-caching-import--backup--آف-لائن-کیش-درآمد-اور-بیک-اپ)
+* [📄 Additional Documentation | 📄 اضافی دستاویزات](#-additional-documentation--اضافی-دستاویزات)
 * [🤝 Contributing | 🤝 اشتراک](#-contributing--اشتراک)
 * [©️ License | ©️ لائسنس](#️-license--لائسنس)
 
 ---
 
-## ✨ Features | ✨ خصوصیات
+## ✨ Features & Modules | ✨ خصوصیات اور ماڈیولز
 
-* **🔍 Advanced Regex Search | 🔍 جدید ریگولر ایکسپریشن تلاش**: Utilize complex patterns for precise searches. | عین مطابق تلاش کے لیے پیچیدہ پیٹرن استعمال کریں۔
-* **📚 Multi-Lughat Support | 📚 کثیر اللغات معاونت**: Search across Urdu, Arabic, and English dictionaries. | اردو، عربی اور انگریزی لغات میں تلاش کریں۔
-* **🕌 Islamic Knowledge Base | 🕌 اسلامی علمی ذخیرہ**: Includes Fiqh, Fatawa, Quran Tafsir, Seerat, and more. | فقہ، فتاویٰ، تفسیر قرآن، سیرت وغیرہ پر مشتمل۔
-* **💾 Offline First | 💾 آف لائن فرسٹ**: Works seamlessly without an internet connection after initial data load (using `localforage`). | ابتدائی ڈیٹا لوڈ ہونے کے بعد انٹرنیٹ کنکشن کے بغیر کام کرتا ہے (`localforage` کا استعمال کرتے ہوئے)۔
+* **🔍 Advanced Regex & Custom Lughat Search | 🔍 جدید ریگولر ایکسپریشن اور لغت سرچ**: Utilize complex patterns and Urdu/Arabic shorthand operators (`۔`, `،`, `؎`, `'`, `٭`, `؟`, `ٓ`, `؛`, `&`, `/`, `|`, `""`) for precise searches across `343,660` entries. | `343,660` اندراجات میں درست تلاش کے لیے پیچیدہ پیٹرن اور اردو/عربی علامات استعمال کریں۔
+* **📚 Trilingual Lughat Support | 📚 سہ لسانی لغات کی معاونت**: Search across Arabic–Urdu (`201,051`), English–Urdu (`116,331`), and Classical Lughat PDF Index (`26,278`) entries seamlessly. | عربی-اردو، انگریزی-اردو اور مستند کتبِ لغت کے انڈیکس میں بیک وقت تلاش کریں۔
+* **🌱 Arabic Root (Jazr) Finder | 🌱 تلاشِ جذر / ثلاثی مادہ**: Find derived Arabic forms (nouns, verbs, participles) by entering 2–4 root letters (e.g., `کتب` or `ک ت ب`). | اصل حروفِ مادہ درج کر کے تمام مشتق الفاظ تلاش کریں۔
+* **🔤 Alphabetical Dictionary Browser | 🔤 حروفِ تہجی براؤزر**: Browse dictionary entries alphabetically across Arabic/Urdu (`ا–ی`) and English (`A–Z`). | عربی، اردو اور انگریزی حروفِ تہجی کے لحاظ سے الفاظ دیکھیں۔
+* **💾 Offline First with File Fallback | 💾 آف لائن فرسٹ اور فائل لوڈر**: Caches `data.AM` in `IndexedDB` via `localforage` after initial load, and includes a manual `.AM`/`.CSV` file picker fallback if opened locally without a web server (`file://`). | پہلی لوڈنگ کے بعد بغیر انٹرنیٹ کام کرتا ہے اور مقامی فائل لوڈ کرنے کی سہولت بھی موجود ہے۔
 * **💡 Smart Search Options | 💡 ذہین تلاش کے اختیارات**:
-    * Synonyms Search (مترادف الفاظ) | مترادفات کی تلاش
-    * English Search (انگریزی سرچ) | انگریزی میں تلاش
-    * Ignore Diacritics (اعراب کو نظر انداز کریں) | اعراب کو نظر انداز کریں
-    * Ignore Word Order (ترتیب نظرانداز کریں - for specific cases) | الفاظ کی ترتیب کو نظر انداز کریں (مخصوص حالات میں)
-* **🗂️ Categorized Data | 🗂️ درجہ بند ڈیٹا**: Search within specific categories like: | مخصوص زمروں میں تلاش کریں جیسے:
-    * Lughat (لغات)
-* **⏱️ Fast & Responsive | ⏱️ تیز اور ذمہ دار**: Optimized for speed and works on various screen sizes. | رفتار کے لیے بہتر بنایا گیا اور مختلف اسکرین سائز پر کام کرتا ہے۔
-* **📜 Search History | 📜 تلاش کی تاریخ**: Quickly access your previous searches. | اپنی پچھلی تلاشوں تک فوری رسائی حاصل کریں۔
-* **🔄 Filter Results | 🔄 نتائج کو فلٹر کریں**: Narrow down search results with an additional filter. | اضافی فلٹر کے ساتھ تلاش کے نتائج کو مزید مختصر کریں۔
-* **🌗 Light/Dark Mode Friendly Styling | 🌗 روشنی/تاریکی موڈ دوستانہ اسٹائلنگ**: UI elements designed for readability. | پڑھنے میں آسانی کے لیے UI عناصر ڈیزائن کیے گئے ہیں۔
-* **🔧 Customizable Data Loading | 🔧 مرضی کے مطابق ڈیٹا لوڈنگ**: Load data from different sources/categories as needed. | ضرورت کے مطابق مختلف ذرائع/زمروں سے ڈیٹا لوڈ کریں۔
+  * **Ignore Diacritics & Letter Variants (`اعراب نظرانداز`)**: Normalizes Arabic diacritics (`َ ِ ُ ً ٍ ٌ ْ ّ ٓ ٰ ؒ`) and orthographic variants (`آ أ إ ٱ`→`ا`, `ؤ`→`و`, `ك`→`ک`, `ى ي ے`→`ی`, `ہ ھ ة ۃ ه`→`ہ`) while preserving exact diacritics inside highlighted results.
+  * **Synonyms Expansion (`مترادف الفاظ`)**: Expands standalone words cleanly via `lughat_synonyms.js` using word-boundary protection (plus custom user-defined synonym groups).
+  * **English Search & EN→UR Query Bridge (`انگریزی سرچ`)**: Searches English entries directly or translates English words to Urdu equivalents via an instant `O(1)` lookup map built from `eng_ur_db.js` (`9,974` pairs).
+  * **Ignore Word Order (`ترتیب نظرانداز`)**: Linear-time lookahead matching (`(?=.*w1)(?=.*w2)`) for multi-word queries regardless of order.
+  * **Instant Live Search (`فوری تلاش`)**: Optional debounced real-time search as you type.
+* **🎯 Match Modes & Relevance Sorting | 🎯 تلاش کے انداز اور موزونیت کی ترتیب**:
+  * Match Anywhere (Smart Regex), Headword Only (`صرف لفظ/عنوان`), Starts With (`شروع سے`), Whole Word (`مکمل لفظ`), Root (`جذر / مادہ`), and Literal Text (`سادہ متن`).
+  * Sort by Relevance (Headword matches prioritized), Alphabetical (`Intl.Collator`), or Database Order.
+* **🔄 Secondary Result Filter | 🔄 نتائج کو مزید فلٹر کریں**: Filter all matched results in real time with dual-color highlighting (`#txtR`), without losing formatting or pagination.
+* **⌨️ Virtual Arabic/Urdu & Operator Pad | ⌨️ ورچوئل حروف و علامات پیڈ**: One-click insertion of special Arabic/Urdu characters (`آ أ إ ؤ ئ ة ى گ چ پ ژ ڈ ڑ ں ے`) and search operators.
+* **📜 Search History | 📜 تلاش کی تاریخ**: Recent query chips (up to 14 items) with one-click re-run, individual deletion, and Clear All support.
+* **🔖 Bookmarks, Study Notes, Custom Dictionary & Flashcards | 🔖 محفوظ الفاظ، ذاتی نوٹس، ذاتی لغت اور فلیش کارڈز**:
+  * Bookmark any entry, attach personal study notes, add custom dictionary entries (`ذاتی لفظ`), listen to pronunciation (`speechSynthesis`), and study via interactive flip-card Flashcards.
+* **📖 Word Detail Inspector | 📖 لفظ کی تفصیل ونڈو**: Shows clean typography, diacritic-stripped form, letter-by-letter breakdown, personal note editor, and clickable related dictionary entries.
+* **📤 Export & Print | 📤 برآمد اور پرنٹ**: Export search results to **CSV** (UTF-8 BOM) or **TXT**, copy entries in one click, or print using clean print stylesheets.
+* **🎨 Flat Minimalist Industry-Standard UI | 🎨 سادہ، جدید اور پیشہ ورانہ انٹرفیس**:
+  * Light & Dark theme toggle, Nastaleeq / Naskh script toggle, adjustable entry font size (`A-` / `A+`), responsive mobile-first layout, and chunked pagination (50 per page + cross-browser infinite scroll).
 
 ---
 
-## 🖼️ Screenshots | 🖼️ اسکرین شاٹس
+## 🧭 Application Modules Walkthrough | 🧭 ایپلی کیشن کے تمام ماڈیولز کی تفصیل
 
-<div align="center">
-  <img src="pic (1).png" alt="Screenshot 1" width="30%"/>
-  <img src="pic (2).png" alt="Screenshot 2" width="30%"/>
-  <img src="pic (3).png" alt="Screenshot 3" width="30%"/>
-</div>
-<br/>
-<div align="center">
-  <img src="pic (4).png" alt="Screenshot 4" width="30%"/>
-  <img src="pic (5).png" alt="Screenshot 5" width="30%"/>
-  <img src="pic (6).png" alt="Screenshot 6" width="30%"/>
-</div>
-<br/>
-<div align="center">
-  <img src="pic (7).png" alt="Screenshot 7" width="30%"/>
-  <img src="pic (8).png" alt="Screenshot 8" width="30%"/>
-  <img src="pic (9).png" alt="Screenshot 9" width="30%"/>
-</div>
+| Tab / Module | Urdu Name | Purpose & Capabilities |
+|---|---|---|
+| **Search Workbench** | **تلاش** | Scope tabs (`تمام لغات`, `عربی و اردو لغات`, `انگریزی اردو لغت`, `کتب حوالہ جات PDF`, `ذاتی لغت`), search & filter bars, match mode selector, options strip, virtual pad, history chips, result toolbar (sort/CSV/TXT/Print), word discovery cards, and paginated results. |
+| **Alphabetical Index** | **حروفِ تہجی** | Browse all headwords alphabetically across Arabic/Urdu (`ا–ی`) and English (`A–Z`) with instant counts and pagination. |
+| **Roots & Synonyms** | **جذر و مترادفات** | Two-column workspace: (1) Arabic Trilateral/Quadrilateral Root Explorer (`تلاشِ جذر`) with sample chips; (2) Synonym Dictionary browser (`مترادفات کا ذخیرہ`) with filter, click-to-search, and custom synonym group creator. |
+| **Lughat Books Library** | **کتبِ لغت** | Directory of the 8 classical Lughat PDF books with entry counts, direct book-filtered browsing, PDF opening, and configurable PDF base folder path. |
+| **Saved & Flashcards** | **ذخیرہ و مشق** | Manage bookmarked entries and personal notes, filter saved words, add custom entries (`+ ذاتی لفظ`), export bookmarks as JSON, and study using interactive flip-card Flashcards (from Saved or Random entries). |
+| **Settings & Data** | **ترتیبات و ڈیٹا** | Database statistics (`Total`, `AR/UR`, `EN & PDF`), `IndexedDB` cache status, reload `data.AM`, manual `.AM`/`.CSV` file import, full JSON Backup & Restore, and Clear Search History. |
+| **Interactive Guide** | **رہنمائی** | Bilingual operator reference table with clickable one-click `Try Now` examples. |
+
+---
+
+## 🖼️ Legacy Screenshots | 🖼️ پرانے ورژن کے اسکرین شاٹس
+
+> [!NOTE]
+> The `main` branch contains the redesigned flat minimalist UI without the legacy v1 screenshots. All original v1 screenshots (`pic (1).png` – `pic (12).png`) and the original v1 code are preserved on the `v1-legacy-screenshots` branch.
+> پرانے ورژن کے تمام اسکرین شاٹس اور پرانا کوڈ `v1-legacy-screenshots` برانچ میں محفوظ ہیں۔
 
 ---
 
 ## 🛠️ Technologies Used | 🛠️ استعمال شدہ ٹیکنالوجیز
 
-* **뼈 HTML5 | 뼈 HTML5**
-* **🎨 CSS3 | 🎨 CSS3**
-* **💻 JavaScript (ES6+) | 💻 جاوا اسکرپٹ (ES6+)**
-* **🔩 jQuery | 🔩 جے کوئیری**
-* **📦 localForage | 📦 لوکل فوریج** (for offline data storage | آف لائن ڈیٹا اسٹوریج کے لیے)
+* **HTML5 & Semantic Markup | HTML5**: Accessible RTL/LTR layout with `dir="auto"` per entry.
+* **Modern Flat CSS3 | جدید CSS3**: CSS custom properties for Light/Dark themes, Nastaleeq/Naskh font switching, responsive grids, and `@media print` rules (zero external CSS framework dependency for true offline use).
+* **Vanilla JavaScript (ES6+) | جاوا اسکرپٹ**: Pre-indexed in-memory search engine across `343,660` entries, character-offset diacritic-preserving highlighter, `Intl.Collator` sorting, Web Speech API (`speechSynthesis`), and Blob file exports.
+* **localForage (`localforage.js`) | لوکل فوریج**: Offline `IndexedDB` persistence for `data.AM`.
+* **Modular Data Files**: `data.AM`, `data.csv`, `eng_ur_db.js`, and `lughat_synonyms.js`.
 
 ---
 
 ## 🚀 Getting Started | 🚀 آغاز کیسے کریں
 
-1.  **📥 Clone or download this repository. | 📥 اس ریپوزٹری کو کلون یا ڈاؤن لوڈ کریں۔**
-2.  **📁 Navigate to the project directory. | 📁 پروجیکٹ ڈائریکٹری میں جائیں۔**
-3.  **🌐 Open `index.html` in your web browser. | 🌐 اپنے ویب براؤزر میں `index.html` کھولیں۔**
-4.  **⏳ Wait for the initial data to load (progress will be shown). This happens only once. | ⏳ ابتدائی ڈیٹا لوڈ ہونے کا انتظار کریں (پیشرفت دکھائی جائے گی)۔ یہ صرف ایک بار ہوگا۔**
-5.  **🔍 Start searching! | 🔍 تلاش شروع کریں!**
+1. **Clone or download this repository. | اس ریپوزٹری کو کلون یا ڈاؤن لوڈ کریں۔**
+2. **Navigate to the project directory. | پروجیکٹ ڈائریکٹری میں جائیں۔**
+3. **Serve via local web server (e.g. `http://localhost/Lughat/`) or open `index.html` in a modern browser. | لوکل سرور کے ذریعے کھولیں یا جدید براؤزر میں `index.html` کھولیں۔**
+   * *Note for `file://` users*: If your browser blocks `XHR` for `data.AM` on `file://`, simply click **"مقامی data.AM فائل منتخب کریں"** on the loader card once—it will cache the data offline in `IndexedDB` for all future visits.
+4. **Optional PDFs**: Place the 8 Lughat PDF files (listed in `the pdfs needed for this app.png`) in the app folder or set a custom PDF folder path under **کتبِ لغت (Lughat Books)**.
+5. **Start searching! | تلاش شروع کریں!**
 
 ---
 
 ## 📊 Data Files & Usage | 📊 ڈیٹا فائلیں اور استعمال
 
-The application uses `.AM` files (e.g., `data.AM`, `quran.AM`, `lughat.AM`) to store its data. These are plain text files.
+The application uses `data.AM` (and optionally `data.csv` via import) to store dictionary entries.
 
-* **Format | فارمیٹ**: Data entries are typically separated by a newline character (`\n`) or a custom delimiter like `--1--`. Some entries might use `--2--` or `&des` to separate a term from its description.
-* **Primary Data File | بنیادی ڈیٹا فائل**: `data.AM` is loaded by default when the application starts for the first time if no specific category page (like `Lughat.html`, `Quran.html`) is accessed.
-* **Categorical Data Files | زمرہ وار ڈیٹا فائلیں**: When you select a category from the "تلاش کا دائرہ منتحب کریں" (Select Search Scope) section (if on a page that shows categories, e.g., `Select.html`), the corresponding `.AM` file is loaded (e.g., `lughat.AM` for Lughat).
-* **Freedom to Use | استعمال کی آزادی**: The data files, once obtained or structured in this format, can be freely used and modified for personal or non-commercial projects. The search engine logic itself is designed to parse these structures.
-* **How to Use with Your Data | اپنے ڈیٹا کے ساتھ کیسے استعمال کریں**:
-    1.  Prepare your data in plain text files.
-    2.  Ensure each record (searchable item) is on a new line or separated by `--1--`.
-    3.  If you have terms and descriptions, you can use a separator like `--2--` or `&des` within a record. The application's JavaScript (`clmm` function) handles rendering these.
-    4.  Name your data files with the `.AM` extension.
-    5.  Update the `url` in the AJAX calls within the JavaScript if you change file names or add new categories. For example, in the `dataC(elem)` function or the initial data loading logic.
-
----
-
-ایپلی کیشن اپنے ڈیٹا کو اسٹور کرنے کے لیے `.AM` فائلیں (مثلاً `data.AM`، `quran.AM`، `lughat.AM`) استعمال کرتی ہے۔ یہ سادہ ٹیکسٹ فائلیں ہیں۔
-
-* **فارمیٹ**: ڈیٹا اندراجات عام طور پر ایک نئی لائن (`\n`) یا ایک مخصوص ڈیلیمیٹر جیسے `--1--` سے الگ ہوتے ہیں۔ کچھ اندراجات اصطلاح کو اس کی تفصیل سے الگ کرنے کے لیے `--2--` یا `&des` استعمال کر سکتے ہیں۔
-* **بنیادی ڈیٹا فائل**: `data.AM` پہلے سے طے شدہ طور پر لوڈ ہوتی ہے جب ایپلی کیشن پہلی بار شروع ہوتی ہے اگر کسی مخصوص زمرے کا صفحہ (جیسے `Lughat.html`، `Quran.html`) رسائی نہ کیا گیا ہو۔
-* **زمرہ وار ڈیٹا فائلیں**: جب آپ "تلاش کا دائرہ منتحب کریں" سیکشن سے ایک زمرہ منتخب کرتے ہیں (اگر ایسے صفحے پر ہوں جو زمرے دکھاتا ہے، مثلاً `Select.html`)، تو متعلقہ `.AM` فائل لوڈ ہوتی ہے (مثلاً لغت کے لیے `lughat.AM`)۔
-* **استعمال کی آزادی**: ڈیٹا فائلیں، ایک بار اس فارمیٹ میں حاصل یا ترتیب دینے کے بعد، ذاتی یا غیر تجارتی منصوبوں کے لیے آزادانہ طور پر استعمال اور تبدیل کی جا سکتی ہیں۔ سرچ انجن کی منطق خود ان ڈھانچوں کو پارس کرنے کے لیے ڈیزائن کی گئی ہے۔
-* **اپنے ڈیٹا کے ساتھ کیسے استعمال کریں**:
-    1.  اپنا ڈیٹا سادہ ٹیکسٹ فائلوں میں تیار کریں۔
-    2.  یقینی بنائیں کہ ہر ریکارڈ (تلاش کے قابل آئٹم) نئی لائن پر ہو یا `--1--` سے الگ ہو۔
-    3.  اگر آپ کے پاس اصطلاحات اور تفصیلات ہیں، تو آپ ریکارڈ کے اندر `--2--` یا `&des` جیسا جداکار استعمال کر سکتے ہیں۔ ایپلی کیشن کا جاوا اسکرپٹ (`clmm` فنکشن) ان کی رینڈرنگ کو سنبھالتا ہے۔
-    4.  اپنی ڈیٹا فائلوں کو `.AM` ایکسٹینشن کے ساتھ نام دیں۔
-    5.  اگر آپ فائل کے نام تبدیل کرتے ہیں یا نئے زمرے شامل کرتے ہیں تو جاوا اسکرپٹ میں AJAX کالز میں `url` کو اپ ڈیٹ کریں۔ مثال کے طور پر، `dataC(elem)` فنکشن میں یا ابتدائی ڈیٹا لوڈنگ منطق میں۔
+* **Format | فارمیٹ**:
+  * Each record is separated by `\n` (or `--1--` for custom `.AM` files).
+  * Text entries use `:-`, `:۔`, `ترجمہ:`, or ` ۔ ` to separate headword from definition.
+  * PDF index entries use `<a href='BOOK.pdf#page=N'>WORD</a>`.
+* **Supporting Scripts**:
+  * `lughat_synonyms.js`: Clean bidirectional synonym groups (`window.LUGHAT_SYNONYMS`).
+  * `eng_ur_db.js`: `9,974` English-to-Urdu search query mappings parsed once into an `O(1)` `Map`.
+  * `localforage.js`: Offline storage engine.
 
 ### Words/Records Count | الفاظ/ریکارڈز کی تعداد
 
-* **Words | الفاظ**: The application indicates it contains approximately **~343,700 words** (as seen in the help tooltip: "Total words ~343700"). | ایپلی کیشن میں تقریباً **~۳۴۳٬۷۰۰ الفاظ** ہیں (جیسا کہ مدد کے ٹول ٹپ میں دیکھا گیا ہے: "Total words ~343700")۔
-* **Records/Lines | ریکارڈز/لائنیں**: The number of records or lines varies per data file. Each line (separated by `\n`) or segment (separated by `--1--`) is treated as a distinct searchable record. The total number of records across all `.AM` files would be the sum of lines/segments in each. | ریکارڈز یا لائنوں کی تعداد ہر ڈیٹا فائل کے لحاظ سے مختلف ہوتی ہے۔ ہر لائن (جو `\n` سے الگ ہوتی ہے) یا ہر حصہ (جو `--1--` سے الگ ہوتا ہے) ایک علیحدہ قابلِ تلاش ریکارڈ سمجھا جاتا ہے۔ تمام `.AM` فائلوں میں ریکارڈز کی کل تعداد ہر فائل میں لائنوں/حصوں کا مجموعہ ہوگی۔
+* **Total Entries | کل اندراجات**: **`343,660`**
+  * **Arabic & Urdu Text Lughat | عربی و اردو لغات**: **`201,051`**
+  * **English–Urdu Dictionary | انگریزی اردو لغت**: **`116,331`**
+  * **Classical Lughat PDF Index | کتبِ لغت حوالہ جات**: **`26,278`**
+  * **English→Urdu Query Dictionary (`eng_ur_db.js`)**: **`9,974` pairs**
+
+### Classical Lughat PDF Index | کتبِ لغت پی ڈی ایف انڈیکس
+
+| PDF Filename | Urdu Title | English Title | Indexed Entries |
+|---|---|---|---|
+| `QAMOS_UL_WAHEED.pdf` | القاموس الوحید | Al-Qamos ul Waheed | `10,319` |
+| `MISBAH_UL_LUGHAT.pdf` | مصباح اللغات | Misbah ul Lughat | `8,617` |
+| `AL_MUNJID.pdf` | المنجد | Al-Munjid | `2,853` |
+| `QAMOS_UL_JADEED.pdf` | القاموس الجدید | Al-Qamos ul Jadeed | `2,286` |
+| `MUFRADAAT_UL_QURAAN_2.pdf` | مفردات القرآن (جلد ۲) | Mufradaat ul Quran Vol 2 | `847` |
+| `MUFRADAAT_UL_QURAAN_1.pdf` | مفردات القرآن (جلد ۱) | Mufradaat ul Quran Vol 1 | `798` |
+| `FEROZ_UL_LUGHAAT.pdf` | فیروز اللغات | Feroz ul Lughat | `521` |
+| `LUGHAAT_UL_QURAN_VOL_1.pdf` | لغات القرآن (جلد ۱) | Lughat ul Quran Vol 1 | `37` |
 
 ---
 
-## ⚙️ Search Options Explained | ⚙️ تلاش کے اختیارات کی وضاحت
+## ⚙️ Search Options & Match Modes Explained | ⚙️ تلاش کے اختیارات اور انداز کی وضاحت
 
-Located under the "Options" fieldset: | "آپشنز" فیلڈ سیٹ کے تحت موجود ہیں:
+### Search Options (`اختیارات`)
 
-* **مترادف الفاظ (Synonyms) | مترادف الفاظ (Synonyms)**:
-    * `id="dpsrch"`
-    * When checked, the search may expand to include synonyms of your search terms (logic for this would be in `synonoms()` and related functions if implemented).
-    * جب چیک کیا جائے تو، تلاش آپ کی تلاش کی اصطلاحات کے مترادفات کو شامل کرنے کے لیے پھیل سکتی ہے (اس کی منطق `synonoms()` اور متعلقہ فنکشنز میں ہوگی اگر لاگو ہو)۔
-* **انگریزی سرچ (English Search) | انگریزی سرچ (English Search)**:
-    * `id="engsrch"`
-    * When checked, allows searching using English terms and potentially loads English-specific data or applies English-language processing. Unchecking it might filter out English characters from the query.
-    * جب چیک کیا جائے تو، انگریزی اصطلاحات کا استعمال کرتے ہوئے تلاش کی اجازت دیتا ہے اور ممکنہ طور پر انگریزی مخصوص ڈیٹا لوڈ کرتا ہے یا انگریزی زبان کی پروسیسنگ لاگو کرتا ہے۔ اسے غیر چیک کرنے سے استفسار سے انگریزی حروف فلٹر ہو سکتے ہیں۔
-* **اعراب کو نظر (Ignore Diacritics) | اعراب کو نظر (اعراب کو نظر انداز کریں)**:
-    * `id="ch"`
-    * Checked by default. Removes diacritics/اعراب (like زبر، زیر، پیش) from both the search query and the data before matching. This makes searching more flexible.
-    * پہلے سے چیک شدہ۔ تلاش کے استفسار اور ڈیٹا دونوں سے اعراب (جیسے زبر، زیر، پیش) کو ملاپ سے پہلے ہٹا دیتا ہے۔ یہ تلاش کو مزید لچکدار بناتا ہے۔
-* **ترتیب نظرانداز (Ignore Order) | ترتیب نظرانداز (الفاظ کی ترتیب کو نظر انداز کریں)**:
-    * `id="od"` (hidden by default in your provided code, but functionality exists)
-    * If enabled and for multi-word queries, the search engine might find results even if the words appear in a different order than typed.
-    * اگر فعال ہو اور کثیر الفاظ کے استفسارات کے لیے، سرچ انجن نتائج تلاش کر سکتا ہے چاہے الفاظ ٹائپ کردہ ترتیب سے مختلف ترتیب میں ظاہر ہوں۔
-* **سرچ رزلٹ ختم (Clear Search Results/History - button functionality) | سرچ رزلٹ ختم (تلاش کے نتائج/تاریخ صاف کریں - بٹن کی فعالیت)**:
-    * Associated with `localStorage.removeItem('searchT')`
-    * This clears the saved search history displayed in the dropdown/context menu.
-    * یہ ڈراپ ڈاؤن/سیاق و سباق مینو میں دکھائی جانے والی محفوظ شدہ تلاش کی تاریخ کو صاف کرتا ہے۔
+* **اعراب نظرانداز (Ignore Diacritics — `id="ch"`)**: Checked by default. Strips Arabic/Urdu diacritics and normalizes `آ أ إ ٱ`→`ا`, `ؤ`→`و`, `ك`→`ک`, `ى ي ے`→`ی`, `ہ ھ ة ۃ ه`→`ہ`. Matching preserves original diacritics in highlighted cards.
+* **مترادف الفاظ (Synonyms — `id="dpsrch"`)**: Checked by default. Expands whole Arabic/Urdu words using `lughat_synonyms.js` and user-added custom synonym groups with word-boundary protection.
+* **انگریزی سرچ (English Search — `id="engsrch"`)**: When ON, searches English text directly in `data.AM` (and suggests Urdu equivalents if found in `eng_ur_db.js`). When OFF, translates known English words to Urdu via `eng_ur_db.js` first; unknown English words still search directly instead of being dropped.
+* **ترتیب نظرانداز (Ignore Word Order — `id="od"`)**: Matches all space-separated words in any order using linear regex lookaheads.
+* **فوری تلاش (Live Instant Search — `id="instantSearch"`)**: Searches automatically 220ms after typing stops.
+
+### Match Modes
+
+| Mode | Urdu Label | Behavior |
+|---|---|---|
+| `anywhere` | کہیں بھی (Regex / عام) | Matches pattern anywhere in headword or meaning. |
+| `headword` | صرف لفظ / عنوان | Matches only the headword (before `:-` / `:۔`). |
+| `starts` | لفظ کے شروع سے | Matches entries whose headword starts with the pattern. |
+| `exact` | مکمل لفظ (Whole Word) | Matches whole word bounded by punctuation/whitespace. |
+| `root` | جذر / مادہ (Root) | Matches words containing the entered letters in sequence (`ک ت ب` → `کَاتِب`, `مَکْتُوب`). |
+| `literal` | سادہ متن (Literal) | Escapes all regex special characters for exact substring search. |
+
+---
+
+## 🔤 Search Operators & Keyboard Shortcuts | 🔤 تلاش کے آپریٹرز اور کی بورڈ شارٹ کٹس
+
+### Search Operators | تلاش کے آپریٹرز
+
+| Operator | Function | استعمال | Example |
+|---|---|---|---|
+| `&` | AND (intersection across clauses) | دونوں الفاظ لازمی موجود ہوں | `کتاب&علم` |
+| `/` or `\|` | OR (alternation) | ان میں سے کوئی ایک لفظ | `شمس/قمر` |
+| `۔` | Multi-char wildcard (`.*`) | درمیان میں کوئی بھی حروف | `رحم۔ن` |
+| `X۔Y` | Quantified wildcard (`.{X,Y}`) | مخصوص تعداد کے حروف | `ع1۔3م` |
+| `،` | One or more chars (`.+`) | کم از کم ایک حرف | `عل،م` |
+| `؎` | Single char wildcard (`.`) | صرف ایک کوئی بھی حرف | `قل؎` |
+| `'` | Optional char (`.?`) | اختیاری حرف | `زکو'ۃ` |
+| `٭` | Starts with anchor (`^`) | لفظ کے بالکل شروع سے | `٭الکتاب` |
+| `؟` | 0 to 2 chars (`.{0,2}`) | صفر سے دو حروف | `علم؟` |
+| `ٓ` | Fuzzy letter spacing | حروف کے درمیان اختیاری فاصلہ | `کتبٓ` |
+| `؛` | Optional word suffix | اختیاری لفظ | `الکتاب؛` |
+| `a:b` | Character class (`[ab]`) | دو حروف میں سے کوئی ایک | `ک:قلب` |
+| `""` | Exact phrase | عین مطابق جملہ | `"علم النحو"` |
+| `!` | Force English search | انگریزی تلاش خودکار فعال | `!knowledge` |
+
+### Keyboard Shortcuts | کی بورڈ شارٹ کٹس
+
+* **`/`** or **`Ctrl + K`** (`Cmd + K`): Focus main search input from anywhere.
+* **`Enter`**: Execute search immediately.
+* **`Esc`**: Close open Detail or Custom Entry modal.
+
+---
+
+## 💾 Offline Caching, Import & Backup | 💾 آف لائن کیش، درآمد اور بیک اپ
+
+* **IndexedDB Cache**: Managed automatically via `localforage` (`Lughata` key). Inspect size, reload `data.AM`, or clear cache in **ترتیبات و ڈیٹا (Settings & Data)**.
+* **Local File Import**: Load custom `.AM`, `.txt`, or `.csv` (`Book_Name,Page,Word`) dictionary files directly from disk.
+* **JSON Full Backup & Restore**: Export and restore bookmarks, study notes, custom dictionary entries, custom synonym groups, search history, and PDF base path as a single `.json` file.
+* **Results Export**: Export any search result set to **CSV** (Excel-ready UTF-8 with BOM), **TXT**, or **Print**.
+
+---
+
+## 📄 Additional Documentation | 📄 اضافی دستاویزات
+
+* **[CLIENT-README.md](file:///C:/phpserver/www/Lughat/CLIENT-README.md)**: Complete, pure-Urdu, non-technical end-user handbook with step-by-step workflows, examples, glossary, checklists, and full FAQ.
+* **[FEATURES-REPORT.md](file:///C:/phpserver/www/Lughat/FEATURES-REPORT.md)**: Comprehensive structured feature and module capability report.
 
 ---
 
 ## 🤝 Contributing | 🤝 اشتراک
 
-Contributions are welcome! If you have suggestions for improvement or find a bug, please feel free to:
-1.  Fork the Project | پروجیکٹ کو فورک کریں
-2.  Create your Feature Branch (`git checkout -b feature/AmazingFeature`) | اپنی فیچر برانچ بنائیں (`git checkout -b feature/AmazingFeature`)
-3.  Commit your Changes (`git commit -m 'Add some AmazingFeature'`) | اپنی تبدیلیاں کمٹ کریں (`git commit -m 'Add some AmazingFeature'`)
-4.  Push to the Branch (`git push origin feature/AmazingFeature`) | برانچ میں پش کریں (`git push origin feature/AmazingFeature`)
-5.  Open a Pull Request | پل کی درخواست کھولیں
-
----
-
-اشتراک کا خیرمقدم ہے! اگر آپ کے پاس بہتری کے لیے تجاویز ہیں یا کوئی بگ ملتا ہے، تو براہ کرم بلا جھجھک:
-۱۔ پروجیکٹ کو فورک کریں۔
-۲۔ اپنی فیچر برانچ بنائیں (`git checkout -b feature/AmazingFeature`)۔
-۳۔ اپنی تبدیلیاں کمٹ کریں (`git commit -m 'Add some AmazingFeature'`)۔
-۴۔ برانچ میں پش کریں (`git push origin feature/AmazingFeature`)۔
-۵۔ پل کی درخواست کھولیں۔
+Contributions are welcome! | تعاون کا خیرمقدم ہے:
+1. Fork the repository | ریپوزٹری فورک کریں
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes | تبدیلیاں کمٹ کریں
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request | پل ریکویسٹ جمع کریں
 
 ---
 
 ## ©️ License | ©️ لائسنس
 
-This project is free to use and modify for personal and commercial purposes. 
----
-
-یہ پروجیکٹ ذاتی اور غیر تجارتی مقاصد کے لیے استعمال اور ترمیم کرنے کے لیے آزاد ہے۔ ڈیٹا فائلوں کے استعمال پر مزید تفصیلات کے لیے براہ کرم ڈیٹا کے استعمال کا سیکشن دیکھیں۔ اگر کوئی مخصوص لائسنس مقصود ہو تو براہ کرم اسے یہاں شامل کریں (مثلاً MIT لائسنس)۔
+This project is open for personal, educational, and scholarly use under the MIT License.
 
 ---
 
 <div align="center">
-  Made with ❤️ and ☕ by Yasin Ullah!
+  <strong>Created by: Yasin Ullah – Bannu Software Solutions</strong><br/>
+  🌐 Website: <a href="https://www.yasinbss.com">https://www.yasinbss.com</a> · 📱 WhatsApp: 0336-1593533
 </div>
-
-
-
------Part 2--------
-
-
-# 📖 Maktabatullah Lughat | مکتبہ اللہ لغات
-### Advanced Islamic Dictionary Search Engine with Regular Expression Support | ریگیکس سپورٹ کے ساتھ جدید اسلامی لغت سرچ انجن
-
-## 🌟 Features | خصوصیات
-
-### 🔍 Advanced Search Capabilities | جدید تلاش کی سہولات
-- **🔤 Regex Support** | **ریگیکس سپورٹ** - Complex pattern matching for precise dictionary search | لغت کی درست تلاش کے لیے پیچیدہ پیٹرن میچنگ
-- **🔄 Synonym Search** | **مترادف تلاش** - Find related words and meanings automatically | متعلقہ الفاظ اور معانی خودکار تلاش
-- **🌐 Multi-Language** | **کثیر لسانی** - Arabic, Urdu, and English dictionary support | عربی، اردو، اور انگریزی لغت کی سہولت
-- **✨ Diacritic Aware** | **اعراب کا خیال** - Search with or without Arabic diacritical marks | عربی اعراب کے ساتھ یا بغیر تلاش
-
-### 📚 Comprehensive Dictionary Collections | جامع لغت کے مجموعے
-- **📖 Arabic-Urdu Dictionary** | **عربی اردو لغت** - Classical Arabic to Urdu translations | کلاسیکی عربی سے اردو ترجمے
-- **🔤 Urdu Dictionary** | **اردو لغت** - Complete Urdu word meanings and usage | مکمل اردو الفاظ کے معانی اور استعمال
-- **🌍 English-Urdu Dictionary** | **انگریزی اردو لغت** - English to Urdu translations | انگریزی سے اردو ترجمے
-- **📝 Etymology Support** | **اشتقاق کی سہولت** - Word origins and root analysis | الفاظ کی اصل اور جڑوں کا تجزیہ
-
-### 🎯 Specialized Features | خصوصی خصوصیات
-- **🕌 Islamic Terms** | **اسلامی اصطلاحات** - Religious and scholarly terminology | مذہبی اور علمی اصطلاحات
-- **📚 Classical Literature** | **کلاسیکی ادب** - References from classical works | کلاسیکی تصانیف سے حوالہ جات
-- **🎓 Academic Support** | **تعلیمی سہولت** - Perfect for students and researchers | طلبہ اور محققین کے لیے مثالی
-- **🔖 Historical Context** | **تاریخی سیاق** - Word usage in historical contexts | تاریخی سیاق میں الفاظ کا استعمال
-
-### 💡 Smart Features | ذہین خصوصیات
-- **⚡ Real-time Search** | **فوری تلاش** - Instant results as you type | ٹائپ کرتے ہی فوری نتائج
-- **💾 Offline Support** | **آف لائن سہولت** - Access dictionary without internet | بغیر انٹرنیٹ کے لغت تک رسائی
-- **📱 Responsive Design** | **موثر ڈیزائن** - Perfect experience on all devices | تمام آلات پر بہترین تجربہ
-- **🎨 Beautiful UI** | **خوبصورت انٹرفیس** - Clean Islamic-themed interface | صاف اسلامی طرز کا انٹرفیس
-
-## 📸 Screenshots | تصاویر
-
-<div align="center">
-
-### Main Dictionary Interface | اصل لغت انٹرفیس
-<img src="pic (1).png" width="300"/> <img src="pic (2).png" width="300"/> <img src="pic (3).png" width="300"/>
-
-### Search Results & Definitions | تلاش کے نتائج اور معانی  
-<img src="pic (4).png" width="300"/> <img src="pic (5).png" width="300"/> <img src="pic (6).png" width="300"/>
-
-### Advanced Search Options | جدید تلاش کے اختیارات
-<img src="pic (7).png" width="300"/> <img src="pic (8).png" width="300"/> <img src="pic (9).png" width="300"/>
-
-</div>
-
-## 🚀 Getting Started | شروعات
-
-### Prerequisites | ضروری چیزیں
-
-
-
-# Modern web browser with Unicode support | یونیکوڈ سپورٹ کے ساتھ جدید ویب براؤزر
-
-# Internet connection for initial data download | ابتدائی ڈیٹا ڈاؤن لوڈ کے لیے انٹرنیٹ کنکشن
-
-
-
-### Installation | انسٹالیشن
-
-
-
-# Clone the repository | ریپوزٹری کلون کریں
-
-
-# Navigate to project directory | پروجیکٹ ڈائرکٹری میں جائیں
-
-
-# Open index.html in browser | index.html کو براؤزر میں کھولیں
-
-open index.html
-
-
-
-## 🔧 Usage | استعمال
-
-### Basic Dictionary Search | بنیادی لغت کی تلاش
-
-
-Simple word search | سادہ لفظ کی تلاش
-Example: کتاب | مثال: کتاب
-
-Arabic word search | عربی لفظ کی تلاش
-Example: کتاب | مثال: کتاب
-
-English word search | انگریزی لفظ کی تلاش
-Example: book | مثال: book
-
-
-
-### Advanced Search Patterns | جدید تلاش کے نمونے
-
-
-Regex patterns | ریگیکس پیٹرن
-Example: کتاب.* | مثال: کتاب.*
-
-Root-based search | جڑ پر مبنی تلاش
-Example: کتب* | مثال: کتب*
-
-Wildcard search | وائلڈ کارڈ تلاش
-Example: کتا؟ | مثال: کتا؟
-
-Multiple word search | متعدد الفاظ کی تلاش
-Example: کتاب\&علم | مثال: کتاب\&علم
-
-
-
-### Search Operators | تلاش کے آپریٹر
-| Operator | Function | استعمال | Example | مثال |
-|----------|----------|---------|---------|-------|
-| `*` | Wildcard | وائلڈ کارڈ | علم* | علم* |
-| `&` | AND operator | اور آپریٹر | کتاب&علم | کتاب&علم |
-| `\|` | OR operator | یا آپریٹر | کتاب\|علم | کتاب\|علم |
-| `""` | Exact match | عین مطابق | "علم النحو" | "علم النحو" |
-| `۔` | Fuzzy search | مبہم تلاش | کتا۔ب | کتا۔ب |
-| `؟` | Variable length | متغیر لمبائی | علم؟ | علم؟ |
-
-### Special Search Features | خصوصی تلاش کی خصوصیات
-| Feature | Symbol | Function | استعمال |
-|---------|---------|----------|---------|
-| **Diacritic Toggle** | Toggle Button | Search with/without diacritics | اعراب کے ساتھ/بغیر تلاش |
-| **Synonym Search** | Checkbox | Find related meanings | متعلقہ معانی تلاش |
-| **English Search** | Checkbox | Enable English dictionary | انگریزی لغت فعال |
-| **Order Ignore** | Hidden Option | Ignore word order | الفاظ کی ترتیب نظرانداز |
-
-## 📚 Dictionary Data Structure | لغت کی ڈیٹا ساخت
-
-### Word Entry Format | لفظ کی انٹری فارمیٹ
-
-
-{
-"word": "Main entry word | اصل لفظ",
-"pronunciation": "Phonetic guide | تلفظ کی رہنمائی",
-"meaning": "Definition and explanation | تعریف اور وضاحت",
-"etymology": "Word origin | لفظ کی اصل",
-"examples": "Usage examples | استعمال کی مثالیں",
-"related_words": "Synonyms and related terms | مترادفات اور متعلقہ الفاظ"
-}
-
-
-
-### Search Categories | تلاش کی اقسام
-- **📖 Quran & Tafseer** | **قرآن و تفسیر** - Quranic terminology and interpretations | قرآنی اصطلاحات اور تفاسیر
-- **⚖️ Fiqh & Fatawa** | **فقہ و فتاویٰ** - Islamic jurisprudence terms | اسلامی فقہ کی اصطلاحات  
-- **📚 General Dictionary** | **عمومی لغت** - General vocabulary and meanings | عمومی الفاظ اور معانی
-- **🎓 Academic Terms** | **تعلیمی اصطلاحات** - Scholarly and technical terminology | علمی اور فنی اصطلاحات
-
-## 🎨 Customization | اپنی پسند کے مطابق
-
-### Search Options | تلاش کے اختیارات
-- **🔄 Synonym Search** | **مترادف تلاش** - Include related words in results | نتائج میں متعلقہ الفاظ شامل
-- **🌍 English Search** | **انگریزی تلاش** - Enable English-Urdu dictionary | انگریزی اردو لغت فعال
-- **✨ Diacritic Sensitivity** | **اعراب کی حساسیت** - Consider Arabic diacritics | عربی اعراب کا خیال
-- **🔀 Order Independence** | **ترتیب کی آزادی** - Match words in any order | کسی بھی ترتیب میں الفاظ ملائیں
-
-### Interface Settings | انٹرفیس کی ترتیبات
-- **📱 Mobile Optimized** | **موبائل آپٹمائزڈ** - Touch-friendly mobile interface | ٹچ فرینڈلی موبائل انٹرفیس
-- **⚙️ Settings Panel** | **سیٹنگز پینل** - Customizable search preferences | قابل تبدیل تلاش کی ترجیحات
-- **💾 Auto-save** | **خودکار محفوظی** - Remember search history | تلاش کی تاریخ یاد رکھیں
-- **🎯 Quick Access** | **فوری رسائی** - Recent searches for quick access | فوری رسائی کے لیے حالیہ تلاشیں
-
-## 🔧 Technical Specifications | تکنیکی تفصیلات
-
-### Technologies Used | استعمال شدہ ٹیکنالوجیز
-- **HTML5** | **HTML5** - Semantic markup for accessibility | رسائی کے لیے معنی خیز مارک اپ
-- **CSS3** | **CSS3** - Modern styling with responsive design | ریسپانسو ڈیزائن کے ساتھ جدید اسٹائلنگ
-- **JavaScript ES6+** | **جاوا اسکرپٹ ES6+** - Advanced search algorithms | جدید تلاش کی الگورتھم
-- **jQuery** | **jQuery** - DOM manipulation and AJAX | DOM میں تبدیلی اور AJAX
-- **LocalForage** | **لوکل فوریج** - Offline data storage | آف لائن ڈیٹا اسٹوریج
-
-### Performance Features | کارکردگی کی خصوصیات
-- **⚡ Lazy Loading** | **لیزی لوڈنگ** - Load dictionary data as needed | ضرورت کے مطابق لغت کا ڈیٹا لوڈ
-- **💾 Intelligent Caching** | **ذہین کیشنگ** - Smart data caching for speed | رفتار کے لیے سمارٹ ڈیٹا کیشنگ
-- **🗜️ Data Compression** | **ڈیٹا کمپریشن** - Optimized file sizes | بہتر فائل سائز
-- **🔍 Fast Search** | **تیز تلاش** - Optimized search algorithms | بہتر تلاش کی الگورتھم
-
-### Browser Compatibility | براؤزر کی مطابقت
-- **Chrome/Edge** | **کروم/ایج** - Full feature support | مکمل فیچر سپورٹ
-- **Firefox** | **فائرفاکس** - Complete compatibility | مکمل مطابقت  
-- **Safari** | **سفاری** - iOS and macOS support | iOS اور macOS سپورٹ
-- **Mobile Browsers** | **موبائل براؤزرز** - Optimized mobile experience | بہتر موبائل تجربہ
-
-## 📖 Dictionary Statistics | لغت کی شماریات
-
-### Content Overview | مواد کا جائزہ
-- **📊 Total Words** | **کل الفاظ** - ~343,700 dictionary entries | تقریباً 343,700 لغت کی انٹریاں
-- **🌐 Languages** | **زبانیں** - Arabic, Urdu, English coverage | عربی، اردو، انگریزی کوریج
-- **📚 Sources** | **ذرائع** - Classical and modern dictionaries | کلاسیکی اور جدید لغات
-- **🔄 Updates** | **اپڈیٹس** - Regular content updates | باقاعدہ مواد کی اپڈیٹس
-
-### Search Performance | تلاش کی کارکردگی
-- **⚡ Speed** | **رفتار** - Real-time search results | فوری تلاش کے نتائج
-- **🎯 Accuracy** | **درستگی** - Precise pattern matching | درست پیٹرن میچنگ
-- **💾 Efficiency** | **کارکردگی** - Optimized memory usage | بہتر میموری کا استعمال
-- **📱 Responsiveness** | **جوابدہی** - Smooth user experience | ہموار صارف تجربہ
-
-## 🤝 Contributing | تعاون
-
-We welcome contributions to improve the dictionary! | لغت کو بہتر بنانے میں ہم تعاون کا خیرمقدم کرتے ہیں!
-
-### How to Contribute | تعاون کا طریقہ
-1. **🍴 Fork the repository** | **ریپوزٹری فورک کریں**
-2. **🌿 Create feature branch** | **فیچر برانچ بنائیں**
-3. **💻 Add dictionary entries** | **لغت کی انٹریاں شامل کریں**
-4. **🧪 Test thoroughly** | **اچھی طرح ٹیسٹ کریں**
-5. **📝 Submit pull request** | **پل ریکویسٹ جمع کریں**
-
-### Contribution Guidelines | تعاون کی رہنمائی
-- Ensure accuracy of dictionary definitions | لغت کی تعریفات کی درستگی یقینی بنائیں
-- Follow Islamic principles in content | مواد میں اسلامی اصولوں کی پیروی کریں
-- Maintain consistent formatting | مستقل فارمیٹنگ برقرار رکھیں
-- Test across different devices | مختلف آلات پر ٹیسٹ کریں
-
-### Areas for Contribution | تعاون کے شعبے
-- **📚 Dictionary Expansion** | **لغت کی توسیع** - Add new words and meanings | نئے الفاظ اور معانی شامل کریں
-- **🔧 Technical Improvements** | **تکنیکی بہتری** - Enhance search algorithms | تلاش کی الگورتھم بہتر بنائیں
-- **🌍 Translation** | **ترجمہ** - Add support for more languages | مزید زبانوں کی سہولت شامل کریں
-- **📱 Mobile Experience** | **موبائل تجربہ** - Improve mobile interface | موبائل انٹرفیس بہتر بنائیں
-
-## 📄 License | لائسنس
-
-This project is licensed under MIT License | یہ پروجیکٹ MIT لائسنس کے تحت ہے
-
-## 🙏 Acknowledgments | تشکرات
-
-- **🕌 Islamic Scholars** | **اسلامی علماء** - For their guidance in lexicography | لغت نگاری میں رہنمائی کے لیے
-- **📚 Classical Lexicographers** | **کلاسیکی لغت نویس** - For foundational dictionary work | بنیادی لغت کے کام کے لیے
-- **💻 Open Source Community** | **اوپن سورس کمیونٹی** - For tools and inspiration | ٹولز اور الہام کے لیے
-- **🌐 Maktaba Jibreel** | **مکتبہ جبریل** - For providing authentic Islamic texts | مستند اسلامی متون فراہم کرنے کے لیے
-
-## 📞 Support | مدد
-
-For support and queries: | مدد اور سوالات کے لیے:
-- 📧 **Email** | **ای میل**: support@maktabatullah.com
-- 🐛 **Issues** | **مسائل**: Create GitHub issue | گٹ ہب مسئلہ بنائیں
-- 💬 **Discussions** | **بحث**: GitHub Discussions | گٹ ہب ڈسکشنز
-- 📺 **Video Help** | **ویڈیو مدد**: YouTube tutorials available | یوٹیوب ٹیوٹوریلز دستیاب
-
-## 🔗 Related Projects | متعلقہ پروجیکٹس
-
-- **🕌 Islamic Search Engine** | **اسلامی سرچ انجن** - Comprehensive Islamic literature search | جامع اسلامی ادب کی تلاش
-- **📖 Quran App** | **قرآن ایپ** - Digital Quran with advanced features | جدید خصوصیات کے ساتھ ڈیجیٹل قرآن
-- **📚 Hadith Collection** | **حدیث کا مجموعہ** - Authentic hadith database | مستند احادیث کا ڈیٹابیس
-
----
-
-**Author: Yasin Ullah** | **مصنف: یاسین اللہ**  
-**🇵🇰 Pakistani Developer** | **پاکستانی ڈیولپر**
-
----
-
-*"And it is He who has taught the Quran. He created man and taught him eloquence." - Quran 55:2-4*  
-*"اور اسی نے قرآن سکھایا۔ اس نے انسان کو پیدا کیا اور اسے بیان سکھایا۔" - قرآن 55:2-4*
-
-
-
-# Post
-
-**🌟 Introducing Maktabatullah Lughat - Advanced Islamic Dictionary with AI-Powered Search! | مکتبہ اللہ لغات کا تعارف - AI طاقت سے بھرپور جدید اسلامی لغت! 📚**
-
-Proud to unveil my latest project - a comprehensive Islamic dictionary search engine that revolutionizes how we explore Arabic, Urdu, and English linguistic treasures! | فخر سے اپنے تازہ ترین پروجیکٹ کا اعلان کر رہا ہوں - ایک جامع اسلامی لغت سرچ انجن جو عربی، اردو، اور انگریزی لسانی خزانوں کی تلاش میں انقلاب لاتا ہے!
-
-## ✨ Revolutionary Features | انقلابی خصوصیات:
-
-🔍 **Advanced Regex Search** | **جدید ریگیکس تلاش** - Find words with complex patterns and variations | پیچیدہ پیٹرن اور تغیرات کے ساتھ الفاظ تلاش کریں
-
-📚 **343,700+ Dictionary Entries** | **343,700+ لغت انٹریاں** - Massive collection from classical and modern sources | کلاسیکی اور جدید ذرائع سے بھرپور مجموعہ
-
-🌐 **Trilingual Support** | **تین لسانی سہولت** - Seamless Arabic-Urdu-English integration | بے تکلف عربی-اردو-انگریزی انضمام
-
-💾 **Offline Capability** | **آف لائن صلاحیت** - Access entire dictionary without internet | بغیر انٹرنیٹ کے مکمل لغت تک رسائی
-
-🎯 **Smart Synonyms** | **ذہین مترادفات** - Intelligent word relationship mapping | ذہین الفاظ کے رشتوں کی نقشہ کاری
-
-## 🛠️ Technical Excellence | تکنیکی بہترینی:
-
-- **Real-time Search Algorithm** | **فوری تلاش الگورتھم** - Millisecond response time | ملی سیکنڈ میں جواب
-- **Progressive Web App** | **پروگریسو ویب ایپ** - Native app-like experience | مقامی ایپ جیسا تجربہ
-- **Intelligent Caching** | **ذہین کیشنگ** - Smart memory management | سمارٹ میموری منیجمنٹ
-- **Mobile-First Design** | **موبائل فرسٹ ڈیزائن** - Optimized for all devices | تمام آلات کے لیے بہتر
-
-
-## 🎯 Impact \& Applications | اثرات اور استعمال:
-
-**📖 For Students** | **طلبہ کے لیے** - Perfect companion for Islamic studies | اسلامی علوم کے لیے بہترین ساتھی
-
-**🎓 For Researchers** | **محققین کے لیے** - Advanced research capabilities | جدید تحقیقی صلاحیات
-
-**🕌 For Scholars** | **علماء کے لیے** - Classical text analysis tools | کلاسیکی متن کے تجزیاتی ٹولز
-
-**🌍 For Everyone** | **سب کے لیے** - Bridge between languages and cultures | زبانوں اور ثقافتوں کے درمیان پل
-
-## 🚀 Innovation Highlights | اختراع کی خصوصیات:
-
-✅ **Pattern Recognition** | **پیٹرن پہچان** - Advanced linguistic pattern matching | جدید لسانی پیٹرن میچنگ
-
-✅ **Context Awareness** | **سیاق کی آگاہی** - Understanding word usage contexts | الفاظ کے استعمال کے سیاق کی سمجھ
-
-✅ **Cross-Reference System** | **کراس ریفرنس سسٹم** - Interconnected word relationships | باہمی جڑے ہوئے الفاظ کے رشتے
-
-✅ **Etymology Tracking** | **اشتقاق کا سراغ** - Word origin and development history | الفاظ کی اصل اور ترقی کی تاریخ
-
-## 🔗 Open Source Impact:
-
-This project demonstrates how modern technology can preserve and enhance classical Islamic scholarship while making it accessible to global audiences. | یہ پروجیکٹ ظاہر کرتا ہے کہ جدید ٹیکنالوجی کس طرح کلاسیکی اسلامی علوم کو محفوظ اور بہتر بناتے ہوئے عالمی سامعین کے لیے قابل رسائی بنا سکتی ہے۔
-
-The complete source code is available on GitHub, inviting the global developer community to contribute to this noble cause of knowledge preservation and dissemination. | مکمل سورس کوڈ گٹ ہب پر دستیاب ہے، عالمی ڈیولپر کمیونٹی کو علم کے تحفظ اور تقسیم کے اس عظیم مقصد میں تعاون کی دعوت دے رہا ہے۔
-
-\#IslamicTech \#Dictionary \#Linguistics \#OpenSource \#JavaScript \#WebDevelopment \#ArabicLanguage \#UrduLanguage \#TechForEducation \#Pakistan \#AI \#MachineLearning
-
-**Author: Yasin Ullah | مصنف: یاسین اللہ**
-**Pakistani Developer | پاکستانی ڈیولپر** 🇵🇰

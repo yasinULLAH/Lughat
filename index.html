@@ -1,1175 +1,3624 @@
-<html manifest="maktab.appcache">
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
 <head>
-<title>Maktabatullah Lughat Advance Search Engine with Regular expression</title>
-<meta name="Description" content="Maktabatullah regex(regular expression) searching engine for Maktaba Jibreel لغت سرچ (تلاش)">
-<meta name="Keywords" content="Maktabatullah,Lughat, Urdu Lughat, Arabic Lughat, English Lughat, Dictionary and fiqha search,maktaba jibreel search engine,islamic search engine,fatwa search,fatawa' fatwa and fiqha advance with regex search engine">
-<script src="jquery.min.js"></script>
-<meta content="text/html; charset=utf-8" http-equiv=Content-Type>
-<script src="localforage.js"></script>
-<link rel="icon" type="image/ico" href="icon.png" />
-<style>
-.jml {
-    display: inline-block;
-    font-family: 'jameel noori nastaleeq';
-    word-spacing: 4px;
-    background: #54b9544d;
-    padding-left: 4px !important;
-    padding-right: 4px;
-}
-.hidden{
-	display:none;
-}
-#txt,#txtR{
-	font-size:120%;
-	text-align:center;
-}
-#txt{
-    width: 50%;
-    height: 48px;
-    margin-left: 9px;
-}
-.theQ {
-	font-size:22px;
-	background: #c8e9be;
-	display: inline-block;
-	width: 100%;
-	text-align: center;
-	border-bottom-left-radius: 24px;
-	border-bottom-right-radius: 24px;
-	margin-top: -1px;
-	border-bottom: 1px solid red;
-	border-left: 1px solid red;
-	border-right: 1px solid red;
-	font-family:muhammadi quranic font;
-}
-p {
-    margin-top: -16px !important;
-    padding-right: 15px;
-    padding-left: 17px;
-    border-radius: 14px;
-    word-spacing: 2px;
-    font-size: 1.5vw;
-    border: 1px solid #ff0606;
-	 background: #f0ececb3;
-}
-
-#div {
-	margin-top: 22px;
-	direction: rtl;
-	margin-right: 8px;
-}
-#div a {
-    text-decoration: none !important;
-}
-#searchT {
-	direction: rtl;
-		word-break:keep-all;
-}
-
-* {
-	transition: all .5s;
-}
-
-input {
-	background: rgba(0, 200, 0, 0.5) none repeat scroll 0 0;
-	box-shadow: 0 0 8px rgba(0, 0, 0, 0.1) inset, 0 0 16px rgba(0, 0, 0, 0.1);
-}
-
-Label, legend {
-	display: block;
-	margin-left: 3px;
-	padding-top: 2px;
-	text-shadow: 2px 2px 3px rgba(150, 150, 150, 0.75);
-	font-family: Verdana, Geneva, sans-serif;
-	font-size: .9em;
-}
-#cnt {
-    position: absolute;
-    width: 96%;
-    left: 1%;
-}
-.st {
-	background: yellow;
-	text-decoration: none !important;
-	font-family: inherit !important;
-}
-
-.inline, legend {
-	display: inline-block;
-	padding: 0px !important;
-	margin: 0px;
-}
-
-fieldset {
-	direction: rtl !important;
-	padding: 0px !important;
-}
-
-legend {
-    border-bottom: 5px solid #009;
-    tex-align: center;
-    width: 100.1%;
-    text-shadow: 2px 2px 3px rgba(150, 150, 150, 0.75);
-    font-family: Verdana, Geneva, sans-serif;
-    font-size: 1.4em;
-    border-top: 2px solid #009;
-    border-left: 2px solid #009;
-    border-right: 2px solid #009;
-    border-radius: 10px;
-    -webkit-box-shadow: 4px 4px 5px rgba(50, 50, 50, 0.75);
-    -moz-box-shadow: 4px 4px 5px rgba(50, 50, 50, 0.75);
-    box-shadow: 4px 4px 5px rgba(50, 50, 50, 0.75);
-    padding: 3px;
-}
-
-fieldset {
-    font-family: Jameel Noori Nastaleeq;
-    border: 2px solid #009;
-    -webkit-border-radius: 10px;
-    -moz-border-radius: 10px;
-    border-radius: 10px;
-    -webkit-box-shadow: 4px 4px 5px rgba(50, 50, 50, 0.75);
-    -moz-box-shadow: 4px 4px 5px rgba(50, 50, 50, 0.75);
-    box-shadow: 4px 4px 5px rgba(50, 50, 50, 0.75);
-    margin-bottom: 12px;
-    margin-top: 9px;
-}
-
-::placeholder {
-	color: red;
-	opacity: 1 !important;
-	font-size: 120% !important;
-}
-
-#hrf {
-	color: blue;
-	cursor: pointer;
-	padding-left:6px;
-	font-weight:bold;
-	border-bottom: 1px dotted #605252;
-}
-
-.chkbb {
-    border: 1px solid #605555 !important;
-    padding-left: 14 !important;
-    cursor: pointer !important;
-    background: rgba(9, 3, 4, .1);
-    box-shadow: 5px 2px 8px;
-    padding-right: 14px;
-    border-radius: 20px;
-    margin-left: -10;
-    background: #e6dddd;
-}
-
-#shC {
-    cursor: pointer;
-    font-size: 13;
-    font: bold !important;
-    border-radius: 16px;
-    background: #09ef09;
-    top: -3px;
-    position: relative;
-}
-
-@media screen and (max-width: 1100px) {
-	#settings{
-		display: none;
-	}
-	#div {
-		width: 100% !important;
-		 margin-top: 23px !important;
-	}
-	.theQ {
-		font-size: 4.5vw !important;
-	}
-	::placeholder {
-			color: red;
-			font-weight: normal !important;
-			opacity: 1 !important;
-			font-size: 90% !important;
-		}
-	#div {
-    margin-top: 5vw !important;
-	}
-	#txt{
-		width:100% !important;
-		height:80px !important;
-		font-size:5vw !important;
-		font-weight:bold;
-		margin-left:0px !important;
-		font-family: 'jameel noori nastaleeq',serif !important;
-		word-spacing:1px;
-	}
-	p{
-		font-size:4.5vw !important;
-		margin-top: -4vw !important;
-		text-align:center !important;
-		font-family: 'jameel noori nastaleeq',serif !important;
-		word-spacing:1px;
-	}
-	
-	 #txtR	{
-        display:none !important;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مکتبۃ اللہ لغات | Maktabatullah Lughat — Advanced Dictionary Search Engine</title>
+  <meta name="description" content="Maktabatullah Lughat: Offline-first trilingual Arabic, Urdu, and English dictionary search engine with regular expression, root search, diacritic folding, and synonym expansion.">
+  <meta name="keywords" content="Maktabatullah, Lughat, Urdu Lughat, Arabic Lughat, English Urdu Dictionary, Regex Dictionary, Qamos ul Waheed, Misbah ul Lughat, Al Munjid, Feroz ul Lughat">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="localforage.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --surface-hover: #e2e8f0;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0f766e;
+      --accent-hover: #0d9488;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --accent-text: #115e59;
+      --hl-bg: #fef08a;
+      --hl-text: #713f12;
+      --hl2-bg: #bfdbfe;
+      --hl2-text: #1e3a8a;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --radius-sm: 6px;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --font-ui: 'Inter', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-ur: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Mehr Nastaliq Web', 'Alvi Nastaleeq', serif;
+      --font-ar: 'Amiri', 'Traditional Arabic', 'Scheherazade New', 'Segoe UI', serif;
+      --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+      --entry-scale: 1;
     }
-	fieldset{
-		display:none !important;
-	}
-	#searchT{
-		display:none !important;
-	}
-	h3{
-		display:none !important;
-	}
-}
-#div > p{
-	tex-align:right;
-}
 
-#hrf::before {
-    content: "{ ";
-}
-#hrf::after {
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --surface-hover: #334155;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #14b8a6;
+      --accent-hover: #2dd4bf;
+      --accent-soft: rgba(20, 184, 166, 0.12);
+      --accent-border: rgba(45, 212, 191, 0.35);
+      --accent-text: #5eead4;
+      --hl-bg: #854d0e;
+      --hl-text: #fef9c3;
+      --hl2-bg: #1e3a8a;
+      --hl2-text: #dbeafe;
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.12);
+    }
 
-    content: " }";
+    [data-script="naskh"] {
+      --font-ur: 'Amiri', 'Segoe UI', Tahoma, sans-serif;
+    }
 
-}
-.theOther {
-    font-size: 110%;
-}
-/* Hide Long Text
-#div a:hover {
-    overflow: visible;
-    white-space: nowrap;
-}
-#div a {
-    width: 250px;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    white-space: nowrap;
-    display: inline-block;
-}
-*/
-#hlp {
-    position: relative;
-    left: 87%;
-    top: -2px;
-}
-#hlp a {
-    font-size: 125%;
-}
-#theitems {
-    padding: 5px;
-    display: inline-block;
-    font-size: 18px;
-	 text-align:center;
-}
-#srch span {
-    margin-right: 0.3%;
-    position: relative;
-}
-.some:hover,.chkbb:hover {
-    background: rgb(13, 233, 13) !important;
-}
-.some{
-	  border: 1px solid #605555 !important;
-    padding-left: 14 !important;
-    cursor: pointer !important;
-    background: rgba(9, 3, 4, .1);
-    box-shadow: 5px 2px 8px;
-    padding-right: 14px;
-    border-radius: 20px;
-    margin-left: -10;
-    background: #e6dddd;
-	 white-space:nowrap;
-}
-#srch-info {
-    position: absolute !important;
-    top: -40px;
-    right: -0.4%;
-    font-size: 23px;
-    background: white;
-    border: 1px solid black;
-    border-bottom: none !important;
-    border-radius: 7px;
-    border-bottom-right-radius: 0px !important;
-    padding-left: 14;
-    padding-right: 12;
-}
-#srch {
-    display: inline-block;
-    position: relative;
-    margin-right: 19px;
-    border: 1px solid black;
-    padding-right: 8px;
-    padding-top: 2px;
-    padding-bottom: 3px;
-    width: 95%;
-}
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-div#searchT {
-    display: none !important;
-}
-select, input, div#more, #cnt{
-	font-family: 'jameel noori nastaleeq' !important;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-div#more {
-    text-underline-position: under;
-}
-span#settings {
-    position: absolute;
-    left: 6rem;
-    top: 2rem;
-	z-index: 1000000;
-}
- </style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      line-height: 1.75;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
 
- 
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .ur {
+      font-family: var(--font-ur);
+      line-height: 2;
+    }
+
+    .ar {
+      font-family: var(--font-ar);
+      line-height: 1.85;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-family: var(--font-ur);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .nav-tab:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--accent-border);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      min-width: 36px;
+      height: 36px;
+      padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--accent-border);
+    }
+
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      direction: ltr;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 16px 36px;
+      flex: 1;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .loader-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 520px;
+      height: 8px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      margin: 12px auto;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .scope-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .scope-pill {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      transition: all 0.15s;
+    }
+
+    .scope-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .scope-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .scope-pill.active .scope-num {
+      background: rgba(255,255,255,0.2);
+      color: #ffffff;
+    }
+
+    .scope-num {
+      font-size: 11px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-muted);
+      direction: ltr;
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 8px 42px 8px 78px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      font-family: var(--font-ur);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .input-icon-right {
+      position: absolute;
+      right: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .input-actions-left {
+      position: absolute;
+      left: 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 4px;
+      padding: 1px 6px;
+      pointer-events: none;
+    }
+
+    .btn {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      min-height: 46px;
+      padding: 0 22px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-sm {
+      min-height: 32px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: var(--border);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .secondary-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .filter-input {
+      width: 100%;
+      min-height: 38px;
+      padding: 6px 34px 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      font-size: 14px;
+      font-family: var(--font-ur);
+      outline: none;
+    }
+
+    .filter-input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .filter-input:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .select-control {
+      min-height: 38px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .select-control:focus {
+      border-color: var(--accent);
+    }
+
+    .options-panel {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 4px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .toggle-chip input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .toggle-chip.checked {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .toggle-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .toggle-chip.checked .toggle-dot {
+      background: var(--accent);
+    }
+
+    .vpad {
+      margin-top: 10px;
+      padding: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vpad-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .vpad-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-left: 6px;
+      font-weight: 600;
+    }
+
+    .vkey {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vkey:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .history-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .history-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .history-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 999px;
+      font-size: 13px;
+      font-family: var(--font-ur);
+      color: var(--text-secondary);
+      cursor: pointer;
+      max-width: 220px;
+    }
+
+    .history-chip:hover {
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+
+    .history-chip-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .history-chip-del {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .history-chip-del:hover {
+      color: var(--danger);
+    }
+
+    .results-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+    }
+
+    .results-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .results-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hint-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      border-radius: var(--radius);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 13px;
+    }
+
+    .error-banner {
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: var(--radius);
+      border: 1px solid var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .entry-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      transition: border-color 0.15s;
+    }
+
+    .entry-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .entry-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .entry-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .entry-head {
+      font-family: var(--font-ur);
+      font-size: calc(19px * var(--entry-scale));
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .entry-head.is-ltr {
+      font-family: var(--font-ui);
+      font-size: calc(16px * var(--entry-scale));
+      direction: ltr;
+      text-align: left;
+    }
+
+    .entry-body {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-ur);
+      font-size: calc(17px * var(--entry-scale));
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .entry-meta {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .meta-tag.pdf-link {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+      cursor: pointer;
+    }
+
+    .meta-tag.pdf-link:hover {
+      text-decoration: underline;
+    }
+
+    .entry-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .card-btn {
+      width: 30px;
+      height: 30px;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .card-btn.saved {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    mark.hl {
+      background: var(--hl-bg);
+      color: var(--hl-text);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    mark.hl-filter {
+      background: var(--hl2-bg);
+      color: var(--hl2-text);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .load-more-wrap {
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    .alpha-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .alpha-btn {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius);
+      font-size: 16px;
+      font-family: var(--font-ur);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .alpha-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    .alpha-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 2px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .syn-group-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .syn-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .syn-word-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 2px 10px;
+      font-family: var(--font-ur);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .syn-word-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin: 12px 0;
+    }
+
+    .flashcard-word {
+      font-size: 28px;
+      font-weight: 700;
+      font-family: var(--font-ur);
+    }
+
+    .flashcard-meaning {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 19px;
+      font-family: var(--font-ur);
+      color: var(--text-secondary);
+      width: 100%;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .input-ctrl {
+      width: 100%;
+      min-height: 38px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input-ctrl:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    textarea.input-ctrl {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 120;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scroll-top-btn.show {
+      display: inline-flex;
+    }
+
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .guide-table th, .guide-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    .guide-table th {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .example-chip {
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-radius: var(--radius-sm);
+      padding: 2px 8px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      direction: ltr;
+    }
+
+    .footer a {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    @media (max-width: 820px) {
+      .topbar-inner {
+        height: auto;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+      }
+      .nav-tabs {
+        order: 3;
+        width: 100%;
+        padding-top: 6px;
+        border-top: 1px solid var(--border);
+      }
+      .search-grid {
+        grid-template-columns: 1fr;
+      }
+      .secondary-row {
+        grid-template-columns: 1fr;
+      }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .kbd-hint {
+        display: none;
+      }
+    }
+
+    @media print {
+      .topbar, .scope-bar, .search-panel-controls, .results-toolbar, .entry-actions, .load-more-wrap, .scroll-top-btn, .footer, .toast, .modal-backdrop {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .entry-card {
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+        margin-bottom: 8px;
+      }
+    }
+  </style>
 </head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="icon.png" alt="Maktabatullah Lughat">
+        <div>
+          <div class="brand-title">مکتبۃ اللہ لغات <span class="brand-sub">Maktabatullah Lughat</span></div>
+        </div>
+        <span class="badge-count" id="dbStatusBadge">Loading...</span>
+      </div>
 
-<body onload="searchTT();firstME();">
-<h1 style="display:none">Allaahh Ho Akbar اللہ اکبر </h1>
-<div style="text-align:center;display:none" id="searchT">
-</div>
-<div id="demo">
-<span id="settings" ><input Type="checkbox" checked="true" title="Show & Hide Settings Panel" onclick="thachka()"/>
-</span>
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <button class="nav-tab active" data-tab="search" type="button">تلاش</button>
+        <button class="nav-tab" data-tab="browse" type="button">حروفِ تہجی</button>
+        <button class="nav-tab" data-tab="roots" type="button">جذر و مترادفات</button>
+        <button class="nav-tab" data-tab="books" type="button">کتبِ لغت</button>
+        <button class="nav-tab" data-tab="saved" type="button">ذخیرہ و مشق</button>
+        <button class="nav-tab" data-tab="settings" type="button">ترتیبات و ڈیٹا</button>
+        <button class="nav-tab" data-tab="guide" type="button">رہنمائی</button>
+      </nav>
 
-    <fieldset>
-        <legend dir="ltr">&nbsp; Options <span style="text-align: center" id="cnt">Maktabatullah a Lughat search Engine</span>
-		<span id="hlp"><a target="_blank" title="مدد حاصل کرنے کیلئے یہاں کلک کریں|Toal words ~343700" onmouseover="document.getElementById('cnt').textContent='مدد حاصل کرنے کیلئے یہاں کلک کریں|Total words ~343700'" onmouseleave="document.getElementById('cnt').textContent='Maktabatullah a Lughat search Engine'" href="https://www.youtube.com/playlist?list=PLo3sP1OMxs0gpMhm7PHuhZvWV38xV3XwH">?</a></span>
-		</legend>
-			<span id="theitems">
-            <span class="chkbb"><input style="display:none" id="dpsrch" onclick="rns2()" checked="checked" type="checkbox">مترادف الفاظ </span>
-            <span class="chkbb"><input style="display:none" id="engsrch" onclick="clr();" type="checkbox">انگریزی سرچ </span>
-            <span class="chkbb"><input style="display:none" id="ch" checked="" onclick="rns2()" type="checkbox">اعراب کو نظر </span>
-            <span class="chkbb" style="display:none"><input style="display:none" id="od" onclick="rns2()" type="checkbox">ترتیب نظرانداز </span>
-            <span class="chkbb" style="padding-left: 14px !important;display:none;"><button id="shC" value="سرچ رزلٹ ختم" style="display:none;" onclick="localStorage.removeItem('searchT')"><b>سرچ رزلٹ ختم </b></button><b>سرچ رزلٹ ختم </b></span>
-            <div id="srch">
-				<span id="srch-info">تلاش کا دائرہ منتحب کریں</span>
-				<span class="some" data-load="quran.AM" onclick="dataC(this)">قرآن تفسیر</span>
-				<span class="some" data-load="data.AM" onclick="dataC(this)" style="background:rgb(13, 233, 13)">فتاوی فقہ</span>
-				<span class="some" data-load="lughat.AM" onclick="dataC(this)">لغات</span>
-				<span class="some" data-load="funoon.AM" onclick="dataC(this)">فنون عصریہ</span>
-				<span class="some" data-load="aqaid.AM" onclick="dataC(this)">عقائد و علم الکلام</span>
-				<span class="some" data-load="seerat.AM" onclick="dataC(this)">سیرت</span>
-				<span class="some" data-load="zuban.AM" onclick="dataC(this)">زبان و  ادب</span>
-				<span class="some" data-load="rasail.AM" onclick="dataC(this)">رسائل جرائد مجلات اخبارات</span>
-				<span class="some" data-load="dua.AM" onclick="dataC(this)">دعائیں وظائف و عملیات</span>
-				<span class="some" data-load="dNizami.AM" onclick="dataC(this)">درس نظامی</span>
-				<span class="some" data-load="tareekh.AM" onclick="dataC(this)">تاریخ جغرافیہ و ممالک</span>
-				<span class="some" data-load="arabi.AM" onclick="dataC(this)">الکتب العربیۃ</span>
-				<span class="some" data-load="Aslah.AM" onclick="dataC(this)">اصلاحی کتب</span>
-				<span class="some" data-load="khatmeNabuwat.AM" onclick="dataC(this)">ختم نبوت</span>
-				<span class="some" data-load="deoband.AM" onclick="dataC(this)">دیوبند آف لائن</span>
-				<span class="some" data-load="jtr.AM" onclick="dataC(this)">ویڈیوں جامعۃ الرشید</span>
-				<span class="some" data-load="All.AM" onclick="dataC(this)">تمام کتب</span>
-				</div>
-			</span>
-    </fieldset>
-	<div id="theInputs" style="margin-left: 9;">
-    <input type="text" id="txtR" onclick="checka()" dir="auto" placeholder=" Filter تلاش شدہ رزلٹس کو فلٹر کریں" style="width: 48%; height: 48px;opacity:0.4" disabled="disabled" oninput="rns3()"/>
-    <input type="text" id="txt" contextmenu="mymenu" dir="auto" autofocus placeholder=" Loading صرف کچھ سیکنڈ انتظار" style="opacity:0.7" onchange="rns2();searchTT();"/>
-	<menu type="context" id="mymenu" class="searchTTE">
-  </menu>
-</menu>
-	</div>
-	<input type="hidden" id="txtH"/>
-<h3 style="text-align:center;display:none;">Maktabatullah a maktab jibreel search. advance searching engine with regex(modified) support</h3>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="fontDownBtn" type="button" title="فونٹ چھوٹا کریں">A-</button>
+        <button class="icon-btn" id="fontUpBtn" type="button" title="فونٹ بڑا کریں">A+</button>
+        <button class="icon-btn" id="scriptToggleBtn" type="button" title="خط تبدیل کریں (نستعلیق / نسخ)">خط</button>
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="تھیم تبدیل کریں (Dark / Light)">
+          <span id="themeIcon">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-   <div id="div"></div>
-</div>
+  <main class="container">
+    <div id="loaderBanner" class="loader-banner">
+      <div id="loaderText" class="ur" style="font-size:17px;font-weight:600;">لغت کا ڈیٹا لوڈ ہو رہا ہے، براہِ کرم انتظار فرمائیں...</div>
+      <div class="progress-track">
+        <div id="loaderProgress" class="progress-fill"></div>
+      </div>
+      <div id="loaderSub" style="font-size:12px;color:var(--text-muted);direction:ltr;">Initializing offline dictionary database...</div>
+      <div id="loaderFallback" class="hidden" style="margin-top:14px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" id="retryLoadBtn" type="button">دوبارہ کوشش کریں</button>
+        <label class="btn btn-sm" style="cursor:pointer;">
+          مقامی data.AM فائل منتخب کریں
+          <input type="file" id="manualFileInput" accept=".AM,.am,.txt,.csv" class="hidden">
+        </label>
+      </div>
+    </div>
+
+    <section id="tab-search" class="tab-view">
+      <div class="panel search-panel-controls">
+        <div class="scope-bar" id="scopeBar">
+          <button class="scope-pill active" data-scope="all" type="button">تمام لغات <span class="scope-num" id="cntScopeAll">0</span></button>
+          <button class="scope-pill" data-scope="ar_ur" type="button">عربی و اردو لغات <span class="scope-num" id="cntScopeArUr">0</span></button>
+          <button class="scope-pill" data-scope="en_ur" type="button">انگریزی اردو لغت <span class="scope-num" id="cntScopeEnUr">0</span></button>
+          <button class="scope-pill" data-scope="pdf" type="button">کتب حوالہ جات (PDF) <span class="scope-num" id="cntScopePdf">0</span></button>
+          <button class="scope-pill" data-scope="custom" type="button">ذاتی لغت <span class="scope-num" id="cntScopeCustom">0</span></button>
+        </div>
+
+        <div class="search-grid">
+          <div class="search-input-wrap">
+            <span class="input-icon-right">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input type="text" id="txt" class="search-input" dir="auto" autocomplete="off" autofocus placeholder="تلاش یہاں سے شروع کریں (مثال: علم، کتاب&حکمت، زقوم، book)...">
+            <span class="input-actions-left">
+              <button type="button" id="clearSearchBtn" class="clear-btn hidden" title="صاف کریں">×</button>
+              <span class="kbd-hint">/</span>
+            </span>
+          </div>
+          <button type="button" id="searchBtn" class="btn btn-primary">تلاش کریں</button>
+        </div>
+
+        <div class="secondary-row">
+          <div class="search-input-wrap">
+            <span class="input-icon-right">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            </span>
+            <input type="text" id="txtR" class="filter-input" dir="auto" disabled placeholder="تلاش شدہ نتائج کو مزید فلٹر کریں...">
+          </div>
+
+          <select id="matchMode" class="select-control" title="تلاش کا انداز">
+            <option value="anywhere">کہیں بھی (Regex / عام)</option>
+            <option value="headword">صرف لفظ / عنوان</option>
+            <option value="starts">لفظ کے شروع سے</option>
+            <option value="exact">مکمل لفظ (Whole Word)</option>
+            <option value="root">جذر / مادہ (Root)</option>
+            <option value="literal">سادہ متن (Literal)</option>
+          </select>
+
+          <div style="display:flex;gap:6px;align-items:center;">
+            <select id="bookFilter" class="select-control hidden" title="کتاب منتخب کریں">
+              <option value="all">تمام 8 کتبِ لغت</option>
+            </select>
+            <button type="button" id="toggleOptionsBtn" class="btn btn-sm">اختیارات</button>
+            <button type="button" id="togglePadBtn" class="btn btn-sm">حروف/علامات</button>
+          </div>
+        </div>
+
+        <div id="optionsPanel" class="options-panel">
+          <div class="options-row">
+            <label class="toggle-chip checked" id="chipDiacritics">
+              <input type="checkbox" id="ch" checked>
+              <span class="toggle-dot"></span>
+              <span>اعراب نظرانداز</span>
+            </label>
+            <label class="toggle-chip checked" id="chipSynonyms">
+              <input type="checkbox" id="dpsrch" checked>
+              <span class="toggle-dot"></span>
+              <span>مترادف الفاظ</span>
+            </label>
+            <label class="toggle-chip" id="chipEnglish">
+              <input type="checkbox" id="engsrch">
+              <span class="toggle-dot"></span>
+              <span>انگریزی سرچ</span>
+            </label>
+            <label class="toggle-chip" id="chipOrder">
+              <input type="checkbox" id="od">
+              <span class="toggle-dot"></span>
+              <span>ترتیب نظرانداز</span>
+            </label>
+            <label class="toggle-chip" id="chipInstant">
+              <input type="checkbox" id="instantSearch">
+              <span class="toggle-dot"></span>
+              <span>فوری تلاش (Live)</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="vpadPanel" class="vpad hidden">
+          <div class="vpad-group">
+            <span class="vpad-label">عربی / اردو حروف:</span>
+            <button type="button" class="vkey" data-ins="آ">آ</button>
+            <button type="button" class="vkey" data-ins="أ">أ</button>
+            <button type="button" class="vkey" data-ins="إ">إ</button>
+            <button type="button" class="vkey" data-ins="ؤ">ؤ</button>
+            <button type="button" class="vkey" data-ins="ئ">ئ</button>
+            <button type="button" class="vkey" data-ins="ة">ة</button>
+            <button type="button" class="vkey" data-ins="ى">ى</button>
+            <button type="button" class="vkey" data-ins="گ">گ</button>
+            <button type="button" class="vkey" data-ins="چ">چ</button>
+            <button type="button" class="vkey" data-ins="پ">پ</button>
+            <button type="button" class="vkey" data-ins="ژ">ژ</button>
+            <button type="button" class="vkey" data-ins="ڈ">ڈ</button>
+            <button type="button" class="vkey" data-ins="ڑ">ڑ</button>
+            <button type="button" class="vkey" data-ins="ں">ں</button>
+            <button type="button" class="vkey" data-ins="ے">ے</button>
+          </div>
+          <div class="vpad-group">
+            <span class="vpad-label">لغت علامات:</span>
+            <button type="button" class="vkey mono" data-ins="&" title="AND (دونوں الفاظ)">&amp;</button>
+            <button type="button" class="vkey mono" data-ins="/" title="OR (یا)">/</button>
+            <button type="button" class="vkey mono" data-ins="۔" title="کوئی بھی حروف (.*)">۔</button>
+            <button type="button" class="vkey mono" data-ins="،" title="کم از کم ایک حرف (.+)">،</button>
+            <button type="button" class="vkey mono" data-ins="؎" title="ایک حرف (.)">؎</button>
+            <button type="button" class="vkey mono" data-ins="'" title="اختیاری حرف (.?)">'</button>
+            <button type="button" class="vkey mono" data-ins="٭" title="شروع سے (^)">٭</button>
+            <button type="button" class="vkey mono" data-ins="؟" title="0 سے 2 حروف (.{0,2})">؟</button>
+            <button type="button" class="vkey mono" data-ins="ٓ" title="حروف کے درمیان فاصلہ">ٓ</button>
+            <button type="button" class="vkey mono" data-ins="؛" title="اختیاری لفظ">؛</button>
+            <button type="button" class="vkey mono" data-ins='""' title="عین جملہ">""</button>
+          </div>
+        </div>
+
+        <div id="historyBar" class="history-bar"></div>
+      </div>
+
+      <div id="queryErrorBanner" class="error-banner hidden"></div>
+      <div id="queryHintBanner" class="hint-banner hidden"></div>
+
+      <div id="resultsToolbar" class="results-toolbar hidden">
+        <div class="results-stats">
+          <strong id="cnt">کل نتائج: 0</strong>
+          <span id="searchTimeBadge" class="badge-count">0 ms</span>
+        </div>
+        <div class="results-actions">
+          <select id="sortMode" class="select-control" style="min-height:32px;font-size:12px;">
+            <option value="relevance">ترتیب: موزونیت (عنوان اول)</option>
+            <option value="default">ترتیب: اصل ڈیٹابیس</option>
+            <option value="alpha">ترتیب: حروفِ تہجی</option>
+          </select>
+          <button type="button" class="btn btn-sm" id="exportCsvBtn">CSV</button>
+          <button type="button" class="btn btn-sm" id="exportTxtBtn">TXT</button>
+          <button type="button" class="btn btn-sm" id="printResultsBtn">پرنٹ</button>
+        </div>
+      </div>
+
+      <div id="discoverHeader" class="results-toolbar">
+        <div class="results-stats">
+          <strong>منتخب و تصادفی الفاظ (Word Discovery)</strong>
+          <span style="font-size:12px;color:var(--text-muted);">لغت سے منتخب اندراجات</span>
+        </div>
+        <div class="results-actions">
+          <button type="button" class="btn btn-sm" id="refreshDiscoverBtn">نئے الفاظ دکھائیں</button>
+        </div>
+      </div>
+
+      <div id="div" class="results-list"></div>
+
+      <div id="loadMoreWrap" class="load-more-wrap hidden">
+        <button type="button" id="loadMoreBtn" class="btn">مزید نتائج دکھائیں</button>
+      </div>
+    </section>
+
+    <section id="tab-browse" class="tab-view hidden">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;font-size:18px;">حروفِ تہجی کے مطابق لغت (Alphabetical Index)</h2>
+            <div style="font-size:12px;color:var(--text-muted);">کسی بھی حرف پر کلک کر کے اس سے شروع ہونے والے الفاظ دیکھیں</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-sm" id="browseArBtn">عربی / اردو</button>
+            <button type="button" class="btn btn-sm" id="browseEnBtn">English A–Z</button>
+          </div>
+        </div>
+        <div id="alphaGrid" class="alpha-grid"></div>
+        <div id="browseStats" style="font-size:13px;color:var(--text-secondary);margin-bottom:10px;"></div>
+        <div id="browseResults" class="results-list"></div>
+        <div id="browseMoreWrap" class="load-more-wrap hidden">
+          <button type="button" id="browseMoreBtn" class="btn">مزید دکھائیں</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-roots" class="tab-view hidden">
+      <div class="grid-2">
+        <div class="panel">
+          <h2 style="margin:0 0 6px;font-size:18px;">تلاشِ جذر / ثلاثی مادہ (Arabic Root Finder)</h2>
+          <p style="margin:0 0 12px;font-size:13px;color:var(--text-secondary);">عربی حروفِ اصلی (مثلاً: <span class="example-chip" data-root="کتب">کتب</span> <span class="example-chip" data-root="علم">علم</span> <span class="example-chip" data-root="حمد">حمد</span> <span class="example-chip" data-root="نصر">نصر</span>) درج کریں تاکہ اس مادہ سے بننے والے تمام مشتقات (اسم، فعل، صیغے) تلاش ہوں۔</p>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <input type="text" id="rootInput" class="input-ctrl ur" dir="rtl" placeholder="تین یا چار حروف لکھیں (مثلاً: ک ت ب یا کتب)...">
+            <button type="button" id="rootSearchBtn" class="btn btn-primary" style="min-height:38px;">جذر تلاش</button>
+          </div>
+          <div id="rootResults" class="results-list"></div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <div>
+              <h2 style="margin:0;font-size:18px;">مترادفات کا ذخیرہ (Synonyms Manager)</h2>
+              <div style="font-size:12px;color:var(--text-muted);">تلاش کے دوران خودکار مترادف توسیع</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+            <input type="text" id="synFilterInput" class="input-ctrl" style="flex:1;min-width:160px;" placeholder="مترادفات تلاش کریں...">
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+            <input type="text" id="newSynInput" class="input-ctrl ur" style="flex:1;min-width:180px;" placeholder="نیا گروپ شامل کریں (الفاظ کو - سے الگ کریں مثلاً: کتاب-صحیفہ)">
+            <button type="button" id="addSynBtn" class="btn btn-sm">شامل کریں</button>
+          </div>
+          <div id="synonymsList" style="display:flex;flex-direction:column;gap:8px;max-height:520px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-books" class="tab-view hidden">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0;font-size:18px;">کتبِ لغت PDF انڈیکس (Classical Lughat Library)</h2>
+            <div style="font-size:13px;color:var(--text-secondary);">لغت کی 8 مستند کتب کے 26,278 صفحہ وار حوالہ جات</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label style="font-size:12px;color:var(--text-muted);">PDF فولڈر / پاتھ:</label>
+            <input type="text" id="pdfBaseInput" class="input-ctrl mono" style="width:220px;min-height:34px;" placeholder="./">
+            <button type="button" id="savePdfBaseBtn" class="btn btn-sm">محفوظ کریں</button>
+          </div>
+        </div>
+        <div id="booksGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <section id="tab-saved" class="tab-view hidden">
+      <div class="grid-2">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+            <div>
+              <h2 style="margin:0;font-size:18px;">محفوظ الفاظ و ذاتی نوٹس (Bookmarks)</h2>
+              <div style="font-size:12px;color:var(--text-muted);" id="savedCountLabel">0 محفوظ اندراجات</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-sm" id="addCustomEntryOpenBtn">+ ذاتی لفظ</button>
+              <button type="button" class="btn btn-sm" id="exportBookmarksBtn">برآمد (JSON)</button>
+            </div>
+          </div>
+          <input type="text" id="savedFilterInput" class="input-ctrl" style="margin-bottom:10px;" placeholder="محفوظ الفاظ میں تلاش کریں...">
+          <div id="savedList" class="results-list"></div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div>
+              <h2 style="margin:0;font-size:18px;">ذخیرہ الفاظ کی مشق (Flashcard Study)</h2>
+              <div style="font-size:12px;color:var(--text-muted);">کارڈ پر کلک کر کے معنی دیکھیں</div>
+            </div>
+            <select id="flashSourceSelect" class="select-control" style="min-height:32px;font-size:12px;">
+              <option value="saved">محفوظ الفاظ سے</option>
+              <option value="random">لغت سے تصادفی</option>
+            </select>
+          </div>
+          <div id="flashcardBox" class="flashcard">
+            <div id="flashWord" class="flashcard-word">مشق شروع کریں</div>
+            <div id="flashMeaning" class="flashcard-meaning hidden"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span id="flashCounter" class="badge-count">0 / 0</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-sm" id="flashFlipBtn">معنی دکھائیں</button>
+              <button type="button" class="btn btn-sm" id="flashNextBtn">اگلا لفظ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="tab-view hidden">
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="stat-card">
+          <div class="stat-label">کل اندراجات (Total Entries)</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">عربی / اردو لغات</div>
+          <div class="stat-value" id="statArUr">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">انگریزی و کتب انڈیکس</div>
+          <div class="stat-value" id="statEnPdf">0</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h2 style="margin:0 0 12px;font-size:18px;">ڈیٹابیس و کیش مینجمنٹ (Database &amp; Cache)</h2>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="font-size:13px;color:var(--text-secondary);">
+              آف لائن کیش کی حالت: <strong id="cacheStatusText">جانچ جاری...</strong>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn btn-sm" id="reloadDbBtn">data.AM دوبارہ لوڈ کریں</button>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                مقامی .AM یا .CSV فائل لوڈ کریں
+                <input type="file" id="importDataFileInput" accept=".AM,.am,.txt,.csv" class="hidden">
+              </label>
+              <button type="button" class="btn btn-sm btn-danger" id="clearCacheBtn">کیش صاف کریں</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 style="margin:0 0 12px;font-size:18px;">بیک اپ و بحالی (Backup &amp; Restore)</h2>
+          <p style="margin:0 0 12px;font-size:13px;color:var(--text-secondary);">اپنے محفوظ الفاظ، ذاتی لغت، کسٹم مترادفات، تاریخِ تلاش اور ترتیبات کا JSON بیک اپ لیں یا بحال کریں۔</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-sm" id="backupAllBtn">مکمل بیک اپ ڈاؤن لوڈ</button>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              بیک اپ بحال کریں (JSON)
+              <input type="file" id="restoreAllInput" accept=".json" class="hidden">
+            </label>
+            <button type="button" class="btn btn-sm btn-danger" id="clearHistoryAllBtn">تلاش کی تاریخ صاف کریں</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-guide" class="tab-view hidden">
+      <div class="panel">
+        <h2 style="margin:0 0 8px;font-size:18px;">لغت سرچ اور ریگولر ایکسپریشن رہنمائی (Search Guide)</h2>
+        <p style="margin:0 0 14px;font-size:13px;color:var(--text-secondary);">کسی بھی مثال پر کلک کر کے فوراً تلاش آزمائیں:</p>
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>علامت / طریقہ</th>
+              <th>فنکشن (وضاحت)</th>
+              <th>مثال (کلک کریں)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">&amp;</td>
+              <td>دونوں الفاظ کی موجودگی (AND)</td>
+              <td><button type="button" class="example-chip" data-try="کتاب&علم">کتاب&amp;علم</button></td>
+            </tr>
+            <tr>
+              <td class="mono">/ یا |</td>
+              <td>کوئی ایک لفظ (OR)</td>
+              <td><button type="button" class="example-chip" data-try="شمس/قمر">شمس/قمر</button></td>
+            </tr>
+            <tr>
+              <td class="mono">۔</td>
+              <td>درمیان میں کوئی بھی حروف (.*)</td>
+              <td><button type="button" class="example-chip" data-try="رحم۔ن">رحم۔ن</button></td>
+            </tr>
+            <tr>
+              <td class="mono">،</td>
+              <td>درمیان میں کم از کم ایک حرف (.+)</td>
+              <td><button type="button" class="example-chip" data-try="عل،م">عل،م</button></td>
+            </tr>
+            <tr>
+              <td class="mono">؎</td>
+              <td>صرف ایک کوئی بھی حرف (.)</td>
+              <td><button type="button" class="example-chip" data-try="قل؎">قل؎</button></td>
+            </tr>
+            <tr>
+              <td class="mono">'</td>
+              <td>اختیاری حرف (.?)</td>
+              <td><button type="button" class="example-chip" data-try="زکو'ۃ">زکو'ۃ</button></td>
+            </tr>
+            <tr>
+              <td class="mono">٭</td>
+              <td>لفظ کے بالکل شروع سے (^)</td>
+              <td><button type="button" class="example-chip" data-try="٭الکتاب">٭الکتاب</button></td>
+            </tr>
+            <tr>
+              <td class="mono">ٓ</td>
+              <td>حروف کے درمیان اختیاری فاصلہ</td>
+              <td><button type="button" class="example-chip" data-try="کتبٓ">کتبٓ</button></td>
+            </tr>
+            <tr>
+              <td class="mono">!</td>
+              <td>انگریزی سرچ خودکار فعال</td>
+              <td><button type="button" class="example-chip" data-try="!knowledge">!knowledge</button></td>
+            </tr>
+            <tr>
+              <td class="mono">1۔3</td>
+              <td>مخصوص تعداد کے حروف (.{1,3})</td>
+              <td><button type="button" class="example-chip" data-try="ع1۔3م">ع1۔3م</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="detailModal" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div class="modal-title" id="detailModalTitle">تفصیلِ لفظ</div>
+        <button type="button" class="icon-btn" id="closeDetailModalBtn">×</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sm" id="detailSpeakBtn">تلفظ سنیں</button>
+        <button type="button" class="btn btn-sm" id="detailCopyBtn">کاپی کریں</button>
+        <button type="button" class="btn btn-sm" id="detailSaveBtn">محفوظ کریں</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="customEntryModal" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div class="modal-title">ذاتی لغت میں نیا لفظ شامل کریں</div>
+        <button type="button" class="icon-btn" id="closeCustomModalBtn">×</button>
+      </div>
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label class="field-label" for="customHeadInput">لفظ / عنوان (Headword)</label>
+          <input type="text" id="customHeadInput" class="input-ctrl ur" dir="auto" placeholder="مثلاً: استقامت">
+        </div>
+        <div>
+          <label class="field-label" for="customBodyInput">معنی و تشریح (Definition)</label>
+          <textarea id="customBodyInput" class="input-ctrl ur" dir="auto" placeholder="معنی، مثال یا تشریح لکھیں..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sm" id="cancelCustomModalBtn">منسوخ</button>
+        <button type="button" class="btn btn-sm btn-primary" style="min-height:34px;" id="saveCustomEntryBtn">محفوظ کریں</button>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn" title="اوپر جائیں">↑</button>
+  <div id="toast" class="toast"></div>
+
+  <footer class="footer">
+    Created by: <strong>Yasin Ullah</strong> – Bannu Software Solutions ·
+    <a href="https://www.yasinbss.com" target="_blank" rel="noopener">https://www.yasinbss.com</a> ·
+    WhatsApp: <a href="https://wa.me/923361593533" target="_blank" rel="noopener">03361593533</a>
+  </footer>
+
+  <script src="lughat_synonyms.js"></script>
+  <script src="eng_ur_db.js"></script>
+  <script>
+    (function () {
+      const BOOKS_META = [
+        { file: "QAMOS_UL_WAHEED.pdf", titleUr: "القاموس الوحید", titleEn: "Al-Qamos ul Waheed", lang: "عربی ← اردو" },
+        { file: "MISBAH_UL_LUGHAT.pdf", titleUr: "مصباح اللغات", titleEn: "Misbah ul Lughat", lang: "عربی ← اردو" },
+        { file: "AL_MUNJID.pdf", titleUr: "المنجد", titleEn: "Al-Munjid", lang: "عربی ← اردو" },
+        { file: "QAMOS_UL_JADEED.pdf", titleUr: "القاموس الجدید", titleEn: "Al-Qamos ul Jadeed", lang: "اردو ← عربی" },
+        { file: "MUFRADAAT_UL_QURAAN_2.pdf", titleUr: "مفردات القرآن (جلد ۲)", titleEn: "Mufradaat ul Quran Vol 2", lang: "قرآنی لغت" },
+        { file: "MUFRADAAT_UL_QURAAN_1.pdf", titleUr: "مفردات القرآن (جلد ۱)", titleEn: "Mufradaat ul Quran Vol 1", lang: "قرآنی لغت" },
+        { file: "FEROZ_UL_LUGHAAT.pdf", titleUr: "فیروز اللغات", titleEn: "Feroz ul Lughat", lang: "اردو ← اردو" },
+        { file: "LUGHAAT_UL_QURAN_VOL_1.pdf", titleUr: "لغات القرآن (جلد ۱)", titleEn: "Lughat ul Quran Vol 1", lang: "قرآنی لغت" }
+      ];
+      const BOOK_FILE_MAP = new Map(BOOKS_META.map((b, idx) => [b.file.toLowerCase(), idx]));
+
+      const DEFAULT_HISTORY = ["علم", "کتاب&حکمت", "زقوم", "شمس/قمر", "!knowledge"];
+      const DIACRITICS_RE = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0610-\u061A\u0640\u06E1\u06E5-\u06E8\u06EA-\u06ED\u0612]/g;
+      const DIACRITICS_CHAR_RE = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0610-\u061A\u0640\u06E1\u06E5-\u06E8\u06EA-\u06ED\u0612]/;
+      const AR_ALPHABET = ["ا", "ب", "پ", "ت", "ٹ", "ث", "ج", "چ", "ح", "خ", "د", "ڈ", "ذ", "ر", "ڑ", "ز", "ژ", "س", "ش", "ص", "ض", "ط", "ظ", "ع", "غ", "ف", "ق", "ک", "گ", "ل", "م", "ن", "و", "ہ", "ی"];
+      const EN_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      const PAGE_SIZE = 50;
+
+      const state = {
+        entries: [],
+        counts: { all: 0, ar_ur: 0, en_ur: 0, pdf: 0, custom: 0 },
+        bookCounts: new Array(BOOKS_META.length).fill(0),
+        scope: "all",
+        bookFilter: "all",
+        activeTab: "search",
+        results: [],
+        filteredResults: [],
+        renderedCount: 0,
+        lastQuery: "",
+        lastCompiled: null,
+        lastFilterRegex: null,
+        history: [],
+        bookmarks: new Map(),
+        customEntries: [],
+        customSynonyms: [],
+        synonymMap: new Map(),
+        engUrMap: new Map(),
+        pdfBase: "./",
+        scale: 1,
+        theme: "light",
+        script: "nastaliq",
+        browseLang: "ar",
+        browseLetter: "ا",
+        browseList: [],
+        browseRendered: 0,
+        flashPool: [],
+        flashIdx: 0,
+        flashFlipped: false,
+        activeModalEntry: null,
+        dbReady: false
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function safeGetLS(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val === null ? fallback : val;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSetLS(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      function safeJsonParse(str, fallback) {
+        if (!str) return fallback;
+        try {
+          return JSON.parse(str);
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function foldChar(ch) {
+        if (ch === "ؤ") return "و";
+        if (ch === "ك") return "ک";
+        if (ch === "آ" || ch === "أ" || ch === "إ" || ch === "ٱ") return "ا";
+        if (ch === "ى" || ch === "ي" || ch === "ے") return "ی";
+        if (ch === "ھ" || ch === "ة" || ch === "ۃ" || ch === "ه") return "ہ";
+        return ch;
+      }
+
+      function normalizeText(str) {
+        if (!str) return "";
+        const stripped = str.replace(DIACRITICS_RE, "");
+        let out = "";
+        for (let i = 0; i < stripped.length; i++) {
+          out += foldChar(stripped[i]);
+        }
+        return out;
+      }
+
+      function normalizeWithMap(str) {
+        let norm = "";
+        const map = [];
+        for (let i = 0; i < str.length; i++) {
+          const ch = str[i];
+          if (DIACRITICS_CHAR_RE.test(ch)) continue;
+          norm += foldChar(ch);
+          map.push(i);
+        }
+        map.push(str.length);
+        return { norm, map };
+      }
+
+      function normalizePatternArabic(pattern) {
+        let out = "";
+        let escaped = false;
+        for (let i = 0; i < pattern.length; i++) {
+          const ch = pattern[i];
+          if (escaped) {
+            out += ch;
+            escaped = false;
+            continue;
+          }
+          if (ch === "\\") {
+            out += ch;
+            escaped = true;
+            continue;
+          }
+          if (DIACRITICS_CHAR_RE.test(ch)) continue;
+          out += foldChar(ch);
+        }
+        return out;
+      }
+
+      function sanitizeLine(line) {
+        if (!line) return "";
+        return line
+          .replace(/<[\u064B-\u065F\u0670\/]*ar>/gi, "")
+          .replace(/<ar/gi, "")
+          .replace(/\/ar>/gi, "")
+          .trim();
+      }
+
+      function showToast(msg) {
+        const t = el("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove("show"), 2400);
+      }
+
+      function buildEngUrMap() {
+        state.engUrMap.clear();
+        if (typeof window.a !== "string" || !window.a.length) return;
+        const pairs = window.a.split("|");
+        for (let i = 0; i < pairs.length; i++) {
+          const idx = pairs[i].indexOf("-");
+          if (idx <= 0) continue;
+          const keys = pairs[i].slice(0, idx).split("/");
+          const val = pairs[i].slice(idx + 1).trim();
+          if (!val) continue;
+          for (let k = 0; k < keys.length; k++) {
+            const key = keys[k].trim().toLowerCase();
+            if (key && !state.engUrMap.has(key)) {
+              state.engUrMap.set(key, val);
+            }
+          }
+        }
+      }
+
+      function buildSynonymMap() {
+        state.synonymMap.clear();
+        const base = Array.isArray(window.LUGHAT_SYNONYMS) ? window.LUGHAT_SYNONYMS : [];
+        const allGroups = [...base, ...state.customSynonyms];
+        for (let g = 0; g < allGroups.length; g++) {
+          const group = allGroups[g];
+          if (!Array.isArray(group) || group.length < 2) continue;
+          const cleaned = [];
+          for (let i = 0; i < group.length; i++) {
+            const w = String(group[i]).trim();
+            if (w) cleaned.push(w);
+          }
+          if (cleaned.length < 2) continue;
+          for (let i = 0; i < cleaned.length; i++) {
+            const keyRaw = cleaned[i];
+            const keyNorm = normalizeText(keyRaw);
+            for (const k of [keyRaw, keyNorm]) {
+              if (!k) continue;
+              if (!state.synonymMap.has(k)) state.synonymMap.set(k, new Set());
+              const set = state.synonymMap.get(k);
+              for (let j = 0; j < cleaned.length; j++) {
+                set.add(cleaned[j]);
+              }
+            }
+          }
+        }
+      }
+
+      function parseEntry(rawLine, id, isCustom) {
+        const line = sanitizeLine(rawLine);
+        if (!line) return null;
+
+        const linkMatch = line.match(/^<a\s+href=['"]([^#'"]+)(?:#page=(\d+))?['"]>(.*?)<\/a>$/i);
+        if (linkMatch) {
+          const bookFile = linkMatch[1].trim();
+          const page = linkMatch[2] ? parseInt(linkMatch[2], 10) : 0;
+          const head = linkMatch[3].trim();
+          const bookIdx = BOOK_FILE_MAP.has(bookFile.toLowerCase()) ? BOOK_FILE_MAP.get(bookFile.toLowerCase()) : -1;
+          return {
+            id,
+            raw: head,
+            head,
+            body: "",
+            norm: normalizeText(head),
+            normHead: normalizeText(head),
+            type: 2,
+            bookIdx,
+            bookFile,
+            page,
+            custom: Boolean(isCustom)
+          };
+        }
+
+        let head = "";
+        let body = "";
+        let sepIdx = line.indexOf(":-");
+        let sepLen = 2;
+        if (sepIdx === -1) {
+          sepIdx = line.indexOf(":۔");
+          sepLen = 2;
+        }
+        if (sepIdx === -1 && line.includes("ترجمہ:")) {
+          sepIdx = line.indexOf("ترجمہ:");
+          sepLen = 6;
+        }
+        if (sepIdx === -1) {
+          sepIdx = line.indexOf(" ۔ ");
+          sepLen = 3;
+        }
+
+        if (sepIdx > 0) {
+          head = line.slice(0, sepIdx).trim();
+          body = line.slice(sepIdx + sepLen).trim();
+        } else {
+          head = line;
+          body = "";
+        }
+
+        const isEn = /^[a-zA-Z]/.test(head) && !/[\u0600-\u06FF]/.test(head);
+        const type = isEn ? 1 : 0;
+        const fullText = body ? head + " " + body : head;
+
+        return {
+          id,
+          raw: line,
+          head,
+          body,
+          norm: normalizeText(fullText),
+          normHead: normalizeText(head),
+          type,
+          bookIdx: -1,
+          bookFile: "",
+          page: 0,
+          custom: Boolean(isCustom)
+        };
+      }
+
+      function indexDatabase(rawText) {
+        const lines = rawText.includes("--1--") ? rawText.split("--1--") : rawText.split(/\r?\n/);
+        const entries = [];
+        const counts = { all: 0, ar_ur: 0, en_ur: 0, pdf: 0, custom: 0 };
+        const bookCounts = new Array(BOOKS_META.length).fill(0);
+
+        for (let i = 0; i < lines.length; i++) {
+          const item = parseEntry(lines[i], entries.length, false);
+          if (!item) continue;
+          entries.push(item);
+          counts.all++;
+          if (item.type === 0) counts.ar_ur++;
+          else if (item.type === 1) counts.en_ur++;
+          else if (item.type === 2) {
+            counts.pdf++;
+            if (item.bookIdx >= 0) bookCounts[item.bookIdx]++;
+          }
+        }
+
+        for (let i = 0; i < state.customEntries.length; i++) {
+          const ce = state.customEntries[i];
+          const item = parseEntry(ce.head + (ce.body ? " :- " + ce.body : ""), entries.length, true);
+          if (!item) continue;
+          entries.push(item);
+          counts.all++;
+          counts.custom++;
+          if (item.type === 1) counts.en_ur++;
+          else counts.ar_ur++;
+        }
+
+        state.entries = entries;
+        state.counts = counts;
+        state.bookCounts = bookCounts;
+        state.dbReady = true;
+
+        updateStatsUI();
+        renderBooksGrid();
+        renderBrowseAlphabet();
+      }
+
+      function updateStatsUI() {
+        el("cntScopeAll").textContent = state.counts.all.toLocaleString();
+        el("cntScopeArUr").textContent = state.counts.ar_ur.toLocaleString();
+        el("cntScopeEnUr").textContent = state.counts.en_ur.toLocaleString();
+        el("cntScopePdf").textContent = state.counts.pdf.toLocaleString();
+        el("cntScopeCustom").textContent = state.counts.custom.toLocaleString();
+
+        el("statTotal").textContent = state.counts.all.toLocaleString();
+        el("statArUr").textContent = state.counts.ar_ur.toLocaleString();
+        el("statEnPdf").textContent = (state.counts.en_ur + state.counts.pdf).toLocaleString();
+
+        el("dbStatusBadge").textContent = state.counts.all.toLocaleString() + " الفاظ";
+      }
+
+      function loadDatabase() {
+        el("loaderBanner").classList.remove("hidden");
+        el("loaderFallback").classList.add("hidden");
+        el("loaderProgress").style.width = "10%";
+        el("loaderText").textContent = "آف لائن کیش سے لغت لوڈ ہو رہی ہے...";
+
+        const forceReload = safeGetLS("lughat", "") === "2";
+        if (!forceReload) {
+          localforage.getItem("Lughata").then((cached) => {
+            if (typeof cached === "string" && cached.length > 1000) {
+              el("loaderProgress").style.width = "90%";
+              el("loaderSub").textContent = "Indexing cached dictionary entries...";
+              setTimeout(() => {
+                indexDatabase(cached);
+                el("loaderProgress").style.width = "100%";
+                el("loaderBanner").classList.add("hidden");
+                el("cacheStatusText").textContent = "محفوظ (IndexedDB — " + (cached.length / (1024 * 1024)).toFixed(1) + " MB)";
+                showDiscovery();
+              }, 20);
+            } else {
+              fetchDataAM();
+            }
+          }).catch(() => {
+            fetchDataAM();
+          });
+        } else {
+          fetchDataAM();
+        }
+      }
+
+      function fetchDataAM() {
+        el("loaderText").textContent = "لغت کی مرکزی فائل (data.AM) لوڈ ہو رہی ہے (صرف پہلی بار)...";
+        el("loaderSub").textContent = "Downloading data.AM...";
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", "data.AM", true);
+        xhr.onprogress = function (evt) {
+          if (evt.lengthComputable && evt.total > 0) {
+            const pct = Math.round((evt.loaded / evt.total) * 100);
+            el("loaderProgress").style.width = pct + "%";
+            el("loaderSub").textContent = pct + "% (" + (evt.loaded / (1024 * 1024)).toFixed(1) + " MB)";
+          }
+        };
+        xhr.onload = function () {
+          if (xhr.status >= 200 && xhr.status < 300 && xhr.responseText && xhr.responseText.length > 1000) {
+            const text = xhr.responseText;
+            el("loaderProgress").style.width = "100%";
+            el("loaderSub").textContent = "Caching offline & indexing...";
+            localforage.setItem("Lughata", text).then(() => {
+              safeSetLS("lughat", "3");
+              el("cacheStatusText").textContent = "محفوظ (IndexedDB — " + (text.length / (1024 * 1024)).toFixed(1) + " MB)";
+            }).catch(() => {});
+            setTimeout(() => {
+              indexDatabase(text);
+              el("loaderBanner").classList.add("hidden");
+              showDiscovery();
+            }, 20);
+          } else {
+            showLoaderError("فائل data.AM لوڈ نہیں ہو سکی (Status: " + xhr.status + ")");
+          }
+        };
+        xhr.onerror = function () {
+          showLoaderError("براؤزر نے مقامی فائل لوڈنگ روک دی ہے (file:// CORS) یا سرور دستیاب نہیں ہے۔ نیچے دیے گئے بٹن سے data.AM منتخب کریں۔");
+        };
+        xhr.send();
+      }
+
+      function showLoaderError(msg) {
+        el("loaderText").textContent = msg;
+        el("loaderProgress").style.width = "0%";
+        el("loaderFallback").classList.remove("hidden");
+        el("cacheStatusText").textContent = "کیش موجود نہیں";
+      }
+
+      function handleManualFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        el("loaderBanner").classList.remove("hidden");
+        el("loaderText").textContent = "فائل پڑھی جا رہی ہے: " + file.name;
+        reader.onload = function (e) {
+          let content = String(e.target.result || "");
+          if (file.name.toLowerCase().endsWith(".csv")) {
+            content = convertCsvToAm(content);
+          }
+          if (content.length < 10) {
+            showToast("فائل خالی یا غیر موزوں ہے");
+            return;
+          }
+          localforage.setItem("Lughata", content).then(() => {
+            safeSetLS("lughat", "3");
+            el("cacheStatusText").textContent = "محفوظ (IndexedDB — " + (content.length / (1024 * 1024)).toFixed(1) + " MB)";
+          }).catch(() => {});
+          indexDatabase(content);
+          el("loaderBanner").classList.add("hidden");
+          showToast("ڈیٹا کامیابی سے لوڈ ہو گیا (" + state.counts.all.toLocaleString() + " اندراجات)");
+          showDiscovery();
+        };
+        reader.readAsText(file, "UTF-8");
+      }
+
+      function convertCsvToAm(csvText) {
+        const lines = csvText.split(/\r?\n/);
+        const out = [];
+        for (let i = 0; i < lines.length; i++) {
+          const row = lines[i].trim();
+          if (!row) continue;
+          if (i === 0 && row.toLowerCase().startsWith("book_name")) continue;
+          const firstComma = row.indexOf(",");
+          const secondComma = firstComma > -1 ? row.indexOf(",", firstComma + 1) : -1;
+          if (firstComma > 0 && secondComma > firstComma) {
+            const bk = row.slice(0, firstComma).trim();
+            const pg = row.slice(firstComma + 1, secondComma).trim();
+            const wd = row.slice(secondComma + 1).trim();
+            out.push("<a href='" + bk + "#page=" + pg + "'>" + wd + "</a>");
+          } else {
+            out.push(row);
+          }
+        }
+        return out.join("\n");
+      }
+
+      function translateEnglishQuery(raw) {
+        const lower = raw.trim().toLowerCase();
+        if (state.engUrMap.has(lower)) {
+          return { text: state.engUrMap.get(lower), translated: true };
+        }
+        const tokens = raw.split(/(\s+|&|\||\/)/);
+        let changed = false;
+        const mapped = tokens.map((tok) => {
+          const clean = tok.trim().toLowerCase();
+          if (/^[a-z]+$/.test(clean) && state.engUrMap.has(clean)) {
+            changed = true;
+            const tr = state.engUrMap.get(clean);
+            return tr.includes("/") ? "(" + tr + ")" : tr;
+          }
+          return tok;
+        });
+        return { text: mapped.join(""), translated: changed };
+      }
+
+      function expandSynonymsInPattern(pattern, ignoreDiacritics) {
+        if (!state.synonymMap.size) return pattern;
+        return pattern.replace(/[\u0600-\u06FF]+/g, (word, offset, fullStr) => {
+          const prevChar = offset > 0 ? fullStr[offset - 1] : "";
+          const nextChar = offset + word.length < fullStr.length ? fullStr[offset + word.length] : "";
+          if (prevChar === "[" || nextChar === "]") return word;
+          const key = ignoreDiacritics ? normalizeText(word) : word;
+          const syns = state.synonymMap.get(key) || state.synonymMap.get(word);
+          if (!syns || syns.size <= 1) return word;
+          const origToken = ignoreDiacritics ? normalizeText(word) : word;
+          const alts = [];
+          const seen = new Set([origToken]);
+          syns.forEach((s) => {
+            const val = ignoreDiacritics ? normalizeText(s) : s;
+            if (val && !seen.has(val)) {
+              seen.add(val);
+              alts.push(escapeRegex(val));
+            }
+          });
+          if (!alts.length) return word;
+          return "(?:" + escapeRegex(origToken) + "|(?<![\\u0600-\\u06FF])(?:ال)?(?:" + alts.join("|") + ")(?![\\u0600-\\u06FF]))";
+        });
+      }
+
+      function applyCustomOperators(str) {
+        let s = str;
+        s = s.replace(/([^\s&|\/]+)ٓ(?=\s|$|&|\||\/)/g, (_, word) => {
+          return word.split("").map((c) => escapeRegex(c)).join(".?");
+        });
+        s = s.replace(/ٓ/g, "");
+        s = s.replace(/(\d+)\u06D4(\d*)/g, ".{$1,$2}");
+        s = s.replace(/\u06D4/g, ".*");
+        s = s.replace(/\u066D/g, "^");
+        s = s.replace(/(^|[\s&|\/(])([^\s:()[\]&|\/?=!<>]):([^\s:()[\]&|\/?=!<>])(?=$|[\s&|\/)])/g, "$1[$2$3]");
+        s = s.replace(/\u060C/g, ".+");
+        s = s.replace(/'/g, ".?");
+        s = s.replace(/\u060E/g, ".");
+        s = s.replace(/([^\s&|\/]+)\u061B/g, "($1)?");
+        s = s.replace(/\u061F/g, ".{0,2}");
+        s = s.replace(/([^\s&|()[\]]+(?:\/[^\s&|()[\]]+)+)/g, (_, grp) => "(?:" + grp.replace(/\//g, "|") + ")");
+        s = s.replace(/\//g, "|");
+        return s;
+      }
+
+      function compileSearchQuery(rawInput) {
+        let query = rawInput.trim();
+        let forceEn = false;
+        if (/^\s*!|!\s*$/.test(query)) {
+          query = query.replace(/^\s*!+|!+\s*$/g, "").trim();
+          forceEn = true;
+          el("engsrch").checked = true;
+          syncToggleChips();
+        }
+        if (!query) return null;
+
+        const ignoreDiacritics = el("ch").checked;
+        const useSynonyms = el("dpsrch").checked;
+        const engSearch = el("engsrch").checked || forceEn;
+        const ignoreOrder = el("od").checked;
+        const matchMode = el("matchMode").value;
+        let hint = "";
+
+        if (matchMode === "literal") {
+          const lit = ignoreDiacritics ? normalizeText(query) : query;
+          const regex = new RegExp(escapeRegex(lit), "i");
+          return {
+            clauses: [regex],
+            highlightRegexes: [regex],
+            ignoreDiacritics,
+            matchMode,
+            hint
+          };
+        }
+
+        if (matchMode === "root") {
+          const cleanRoot = normalizeText(query).replace(/[\s\-_]+/g, "");
+          if (!cleanRoot) return null;
+          const chars = cleanRoot.split("").map((c) => escapeRegex(c));
+          const pat = "\\b[^\\s]*" + chars.join("[^\\s]*") + "[^\\s]*\\b";
+          const regex = new RegExp(chars.join("[^\\s]*"), "i");
+          const hlRegex = new RegExp("[^\\s]*" + chars.join("[^\\s]*") + "[^\\s]*", "i");
+          return {
+            clauses: [regex],
+            highlightRegexes: [hlRegex],
+            ignoreDiacritics: true,
+            matchMode,
+            hint: "تلاشِ جذر: " + cleanRoot.split("").join(" - ")
+          };
+        }
+
+        if (!engSearch && /[a-zA-Z]/.test(query)) {
+          const tr = translateEnglishQuery(query);
+          if (tr.translated) {
+            hint = "انگریزی سے اردو متبادل: " + tr.text;
+            query = tr.text;
+          } else {
+            hint = "انگریزی الفاظ براہِ راست انگریزی لغت میں تلاش کیے گئے";
+          }
+        } else if (engSearch && /^[a-zA-Z\s]+$/.test(query)) {
+          const tr = translateEnglishQuery(query);
+          if (tr.translated) {
+            hint = "اردو متبادل بھی موجود ہے: " + tr.text;
+          }
+        }
+
+        const rawClauses = query.split("&").map((c) => c.trim()).filter(Boolean);
+        const clauses = [];
+        const highlightRegexes = [];
+
+        for (let c = 0; c < rawClauses.length; c++) {
+          let part = rawClauses[c];
+          const quotedPhrases = [];
+          part = part.replace(/"([^"]+)"/g, (_, inner) => {
+            const token = "__QPHRASE" + quotedPhrases.length + "__";
+            quotedPhrases.push(inner.trim().replace(/\s+/g, "\\s+"));
+            return token;
+          });
+
+          part = applyCustomOperators(part);
+          if (ignoreDiacritics) {
+            part = normalizePatternArabic(part);
+          }
+          if (useSynonyms) {
+            part = expandSynonymsInPattern(part, ignoreDiacritics);
+          }
+
+          for (let q = 0; q < quotedPhrases.length; q++) {
+            let qp = quotedPhrases[q];
+            if (ignoreDiacritics) qp = normalizePatternArabic(qp);
+            part = part.replace("__QPHRASE" + q + "__", qp);
+          }
+
+          const hasTopWhitespace = /\s/.test(part);
+          if (ignoreOrder && hasTopWhitespace && !/[|()]/.test(part)) {
+            const words = part.split(/\s+/).filter(Boolean);
+            const lookaheads = words.map((w) => "(?=.*" + w + ")").join("");
+            clauses.push(new RegExp(lookaheads, "i"));
+            for (let w = 0; w < words.length; w++) {
+              highlightRegexes.push(new RegExp(words[w], "i"));
+            }
+          } else {
+            let patternStr = part.replace(/\s+/g, ".*");
+            if (matchMode === "starts") {
+              patternStr = "^(?:" + patternStr + ")";
+            } else if (matchMode === "exact") {
+              patternStr = "(?:^|[\\s،؛:۔\\(\\)\\[\\]\"'])(" + patternStr + ")(?=$|[\\s،؛:۔\\(\\)\\[\\]\"'])";
+            }
+            const regex = new RegExp(patternStr, "i");
+            clauses.push(regex);
+            const hlParts = part.split(".*").filter(Boolean);
+            for (let h = 0; h < hlParts.length; h++) {
+              try {
+                highlightRegexes.push(new RegExp(hlParts[h], "i"));
+              } catch (e) {}
+            }
+          }
+        }
+
+        return {
+          clauses,
+          highlightRegexes: highlightRegexes.length ? highlightRegexes : clauses,
+          ignoreDiacritics,
+          matchMode,
+          hint
+        };
+      }
+
+      function filterByScope(item) {
+        if (state.scope === "ar_ur" && item.type !== 0) return false;
+        if (state.scope === "en_ur" && item.type !== 1) return false;
+        if (state.scope === "pdf") {
+          if (item.type !== 2) return false;
+          if (state.bookFilter !== "all" && String(item.bookIdx) !== state.bookFilter) return false;
+        }
+        if (state.scope === "custom" && !item.custom) return false;
+        return true;
+      }
+
+      function executeSearch() {
+        if (!state.dbReady) return;
+        const raw = el("txt").value.trim();
+        el("queryErrorBanner").classList.add("hidden");
+        el("queryErrorBanner").innerHTML = "";
+        el("queryHintBanner").classList.add("hidden");
+        el("queryHintBanner").innerHTML = "";
+
+        if (!raw) {
+          state.results = [];
+          state.filteredResults = [];
+          state.lastQuery = "";
+          state.lastCompiled = null;
+          el("resultsToolbar").classList.add("hidden");
+          el("txtR").value = "";
+          el("txtR").disabled = true;
+          showDiscovery();
+          return;
+        }
+
+        const t0 = performance.now();
+        let compiled;
+        try {
+          compiled = compileSearchQuery(raw);
+        } catch (err) {
+          el("queryErrorBanner").innerHTML =
+            "<span>پیٹرن (Regex) میں نحوی غلطی ہے: <code class='mono'>" + escapeHtml(err.message) + "</code></span>" +
+            "<button type='button' class='btn btn-sm' id='fallbackLiteralBtn'>سادہ متن (Literal) میں تلاش کریں</button>";
+          el("queryErrorBanner").classList.remove("hidden");
+          el("fallbackLiteralBtn").onclick = function () {
+            el("matchMode").value = "literal";
+            executeSearch();
+          };
+          return;
+        }
+
+        if (!compiled || !compiled.clauses.length) return;
+
+        addHistory(raw);
+
+        if (compiled.hint) {
+          el("queryHintBanner").innerHTML = "<span>" + escapeHtml(compiled.hint) + "</span>";
+          el("queryHintBanner").classList.remove("hidden");
+        }
+
+        const matches = [];
+        const entries = state.entries;
+        const clauses = compiled.clauses;
+        const clLen = clauses.length;
+        const useNorm = compiled.ignoreDiacritics;
+        const headOnly = compiled.matchMode === "headword" || compiled.matchMode === "starts";
+
+        for (let i = 0; i < entries.length; i++) {
+          const item = entries[i];
+          if (!filterByScope(item)) continue;
+          const target = headOnly
+            ? (useNorm ? item.normHead : item.head)
+            : (useNorm ? item.norm : item.raw);
+          let ok = true;
+          for (let c = 0; c < clLen; c++) {
+            if (!clauses[c].test(target)) {
+              ok = false;
+              break;
+            }
+          }
+          if (ok) matches.push(item);
+        }
+
+        sortMatches(matches, compiled);
+
+        const elapsed = Math.round(performance.now() - t0);
+        state.results = matches;
+        state.lastQuery = raw;
+        state.lastCompiled = compiled;
+
+        el("discoverHeader").classList.add("hidden");
+        el("resultsToolbar").classList.remove("hidden");
+        el("searchTimeBadge").textContent = elapsed + " ms";
+
+        applySecondaryFilter(false);
+      }
+
+      const UR_COLLATOR = typeof Intl !== "undefined" && Intl.Collator ? new Intl.Collator("ur") : null;
+
+      function sortMatches(arr, compiled) {
+        const mode = el("sortMode").value;
+        if (mode === "default") return;
+        if (mode === "alpha") {
+          arr.sort((a, b) => UR_COLLATOR ? UR_COLLATOR.compare(a.head, b.head) : (a.head < b.head ? -1 : a.head > b.head ? 1 : 0));
+          return;
+        }
+        if (compiled && compiled.clauses.length) {
+          const primary = compiled.clauses[0];
+          const useNorm = compiled.ignoreDiacritics;
+          arr.sort((a, b) => {
+            const aHead = primary.test(useNorm ? a.normHead : a.head) ? 0 : 1;
+            const bHead = primary.test(useNorm ? b.normHead : b.head) ? 0 : 1;
+            if (aHead !== bHead) return aHead - bHead;
+            if (aHead === 0) return a.head.length - b.head.length;
+            return 0;
+          });
+        }
+      }
+
+      function applySecondaryFilter(reSort) {
+        const filterVal = el("txtR").value.trim();
+        if (reSort && state.results.length) {
+          sortMatches(state.results, state.lastCompiled);
+        }
+
+        if (!filterVal) {
+          state.filteredResults = state.results;
+          state.lastFilterRegex = null;
+        } else {
+          try {
+            let fPat = applyCustomOperators(filterVal);
+            fPat = normalizePatternArabic(fPat).replace(/\s+/g, ".*");
+            const fReg = new RegExp(fPat, "i");
+            state.lastFilterRegex = fReg;
+            state.filteredResults = state.results.filter((item) => fReg.test(item.norm));
+          } catch (e) {
+            const litReg = new RegExp(escapeRegex(normalizeText(filterVal)), "i");
+            state.lastFilterRegex = litReg;
+            state.filteredResults = state.results.filter((item) => litReg.test(item.norm));
+          }
+        }
+
+        const total = state.filteredResults.length;
+        el("cnt").textContent = "کل نتائج: " + total.toLocaleString();
+        el("txtR").disabled = state.results.length === 0;
+
+        renderResultsPage(true);
+      }
+
+      function highlightText(originalText, regexes, ignoreDiacritics, extraRegex) {
+        if (!originalText) return "";
+        const ranges = [];
+        const normInfo = ignoreDiacritics ? normalizeWithMap(originalText) : null;
+        const target = normInfo ? normInfo.norm : originalText;
+
+        function collectRanges(regexList, cls) {
+          if (!regexList) return;
+          for (let r = 0; r < regexList.length; r++) {
+            const rx = regexList[r];
+            if (!rx) continue;
+            try {
+              const globalRx = new RegExp(rx.source, rx.flags.includes("g") ? rx.flags : rx.flags + "g");
+              let m;
+              let guard = 0;
+              while ((m = globalRx.exec(target)) !== null && guard < 30) {
+                guard++;
+                if (m[0].length === 0) {
+                  globalRx.lastIndex++;
+                  continue;
+                }
+                const startNorm = m.index;
+                const endNorm = m.index + m[0].length;
+                const origStart = normInfo ? normInfo.map[startNorm] : startNorm;
+                const origEnd = normInfo ? normInfo.map[endNorm] : endNorm;
+                if (origEnd > origStart) {
+                  ranges.push({ start: origStart, end: origEnd, cls });
+                }
+              }
+            } catch (e) {}
+          }
+        }
+
+        collectRanges(regexes, "hl");
+        if (extraRegex) collectRanges([extraRegex], "hl-filter");
+
+        if (!ranges.length) return escapeHtml(originalText);
+
+        ranges.sort((a, b) => a.start - b.start || b.end - a.end);
+        const merged = [];
+        for (let i = 0; i < ranges.length; i++) {
+          const cur = ranges[i];
+          if (!merged.length || cur.start >= merged[merged.length - 1].end) {
+            merged.push({ ...cur });
+          } else if (cur.end > merged[merged.length - 1].end) {
+            merged[merged.length - 1].end = cur.end;
+          }
+        }
+
+        let html = "";
+        let cursor = 0;
+        for (let i = 0; i < merged.length; i++) {
+          const seg = merged[i];
+          if (seg.start > cursor) {
+            html += escapeHtml(originalText.slice(cursor, seg.start));
+          }
+          html += "<mark class='" + seg.cls + "'>" + escapeHtml(originalText.slice(seg.start, seg.end)) + "</mark>";
+          cursor = seg.end;
+        }
+        if (cursor < originalText.length) {
+          html += escapeHtml(originalText.slice(cursor));
+        }
+        return html;
+      }
+
+      function createEntryCard(item, compiled, filterRegex) {
+        const card = document.createElement("article");
+        card.className = "entry-card";
+
+        const isSaved = state.bookmarks.has(item.raw);
+        const ignoreDiacritics = compiled ? compiled.ignoreDiacritics : true;
+        const hlRegexes = compiled ? compiled.highlightRegexes : null;
+
+        const headHtml = hlRegexes
+          ? highlightText(item.head, hlRegexes, ignoreDiacritics, filterRegex)
+          : escapeHtml(item.head);
+
+        const bodyHtml = item.body
+          ? (hlRegexes ? highlightText(item.body, hlRegexes, ignoreDiacritics, filterRegex) : escapeHtml(item.body))
+          : "";
+
+        let metaHtml = "";
+        if (item.type === 2) {
+          const bookInfo = item.bookIdx >= 0 ? BOOKS_META[item.bookIdx] : null;
+          const label = bookInfo ? bookInfo.titleUr : item.bookFile;
+          metaHtml += "<button type='button' class='meta-tag pdf-link' data-pdf='" + escapeHtml(item.bookFile) + "' data-page='" + item.page + "'>" +
+            escapeHtml(label) + " · صفحہ " + item.page + "</button>";
+        } else if (item.type === 1) {
+          metaHtml += "<span class='meta-tag'>انگریزی ← اردو</span>";
+        } else {
+          metaHtml += "<span class='meta-tag'>عربی / اردو لغت</span>";
+        }
+        if (item.custom) {
+          metaHtml += "<span class='meta-tag'>ذاتی لفظ</span>";
+        }
+
+        const headClass = item.type === 1 ? "entry-head is-ltr" : "entry-head";
+
+        card.innerHTML =
+          "<div class='entry-top'>" +
+            "<div class='entry-content'>" +
+              "<div class='" + headClass + "' dir='auto'>" + headHtml + "</div>" +
+              (bodyHtml ? "<div class='entry-body' dir='auto'>" + bodyHtml + "</div>" : "") +
+              "<div class='entry-meta'>" + metaHtml + "</div>" +
+            "</div>" +
+            "<div class='entry-actions'>" +
+              "<button type='button' class='card-btn' data-action='copy' title='کاپی کریں'>" +
+                "<svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='9' y='9' width='13' height='13' rx='2'/><path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/></svg>" +
+              "</button>" +
+              "<button type='button' class='card-btn" + (isSaved ? " saved" : "") + "' data-action='save' title='محفوظ کریں'>" +
+                "<svg width='15' height='15' viewBox='0 0 24 24' fill='" + (isSaved ? "currentColor" : "none") + "' stroke='currentColor' stroke-width='2'><path d='m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/></svg>" +
+              "</button>" +
+              "<button type='button' class='card-btn' data-action='detail' title='تفصیل دیکھیں'>" +
+                "<svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><path d='M12 16v-4'/><path d='M12 8h.01'/></svg>" +
+              "</button>" +
+            "</div>" +
+          "</div>";
+
+        const pdfBtn = card.querySelector(".pdf-link");
+        if (pdfBtn) {
+          pdfBtn.addEventListener("click", () => openPdfReference(item.bookFile, item.page));
+        }
+
+        card.querySelectorAll(".card-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const act = btn.getAttribute("data-action");
+            if (act === "copy") copyEntry(item);
+            else if (act === "save") {
+              toggleBookmark(item);
+              const nowSaved = state.bookmarks.has(item.raw);
+              btn.classList.toggle("saved", nowSaved);
+              btn.querySelector("svg").setAttribute("fill", nowSaved ? "currentColor" : "none");
+            } else if (act === "detail") {
+              openDetailModal(item);
+            }
+          });
+        });
+
+        return card;
+      }
+
+      function renderResultsPage(reset) {
+        const container = el("div");
+        if (reset) {
+          container.innerHTML = "";
+          state.renderedCount = 0;
+        }
+
+        if (!state.filteredResults.length) {
+          container.innerHTML = "<div class='panel' style='text-align:center;color:var(--text-muted);'>کوئی نتیجہ نہیں ملا۔ الفاظ یا اختیارات بدل کر دوبارہ کوشش کریں۔</div>";
+          el("loadMoreWrap").classList.add("hidden");
+          return;
+        }
+
+        const nextEnd = Math.min(state.renderedCount + PAGE_SIZE, state.filteredResults.length);
+        const frag = document.createDocumentFragment();
+        for (let i = state.renderedCount; i < nextEnd; i++) {
+          frag.appendChild(createEntryCard(state.filteredResults[i], state.lastCompiled, state.lastFilterRegex));
+        }
+        container.appendChild(frag);
+        state.renderedCount = nextEnd;
+
+        if (state.renderedCount < state.filteredResults.length) {
+          el("loadMoreWrap").classList.remove("hidden");
+          el("loadMoreBtn").textContent = "مزید دکھائیں (" + (state.filteredResults.length - state.renderedCount).toLocaleString() + " باقی)";
+        } else {
+          el("loadMoreWrap").classList.add("hidden");
+        }
+      }
+
+      function showDiscovery() {
+        if (!state.dbReady || !state.entries.length) return;
+        el("discoverHeader").classList.remove("hidden");
+        el("resultsToolbar").classList.add("hidden");
+        el("loadMoreWrap").classList.add("hidden");
+
+        const container = el("div");
+        container.innerHTML = "";
+        const frag = document.createDocumentFragment();
+        const pool = state.entries.filter((e) => filterByScope(e) && e.body);
+        const targetPool = pool.length ? pool : state.entries.filter(filterByScope);
+        if (!targetPool.length) {
+          container.innerHTML = "<div class='panel' style='text-align:center;color:var(--text-muted);'>اس زمرے میں کوئی اندراج نہیں ہے۔</div>";
+          return;
+        }
+        const seen = new Set();
+        const count = Math.min(12, targetPool.length);
+        let tries = 0;
+        while (seen.size < count && tries < 100) {
+          tries++;
+          const idx = Math.floor(Math.random() * targetPool.length);
+          const item = targetPool[idx];
+          if (!seen.has(item.id)) {
+            seen.add(item.id);
+            frag.appendChild(createEntryCard(item, null, null));
+          }
+        }
+        container.appendChild(frag);
+      }
+
+      function openPdfReference(file, page) {
+        const base = state.pdfBase.endsWith("/") || state.pdfBase.endsWith("\\") ? state.pdfBase : state.pdfBase + "/";
+        const url = base + file + (page ? "#page=" + page : "");
+        const win = window.open(url, "_blank", "noopener");
+        if (!win) {
+          showToast("پاپ اپ بلاک ہو گیا؛ براؤزر میں اجازت دیں۔ حوالہ: " + file + " صفحہ " + page);
+        }
+      }
+
+      function copyEntry(item) {
+        const text = item.body ? item.head + " :- " + item.body : item.head;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast("کاپی ہو گیا")).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("کاپی ہو گیا");
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function speakText(text, isEn) {
+        if (!("speechSynthesis" in window)) {
+          showToast("یہ براؤزر صوتی تلفظ سپورٹ نہیں کرتا");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(text);
+        utt.lang = isEn ? "en-US" : "ar-SA";
+        window.speechSynthesis.speak(utt);
+      }
+
+      function toggleBookmark(item) {
+        if (state.bookmarks.has(item.raw)) {
+          state.bookmarks.delete(item.raw);
+          showToast("محفوظ فہرست سے ہٹا دیا گیا");
+        } else {
+          state.bookmarks.set(item.raw, {
+            raw: item.raw,
+            head: item.head,
+            body: item.body,
+            type: item.type,
+            bookFile: item.bookFile,
+            page: item.page,
+            note: "",
+            savedAt: Date.now()
+          });
+          showToast("محفوظ الفاظ میں شامل ہو گیا");
+        }
+        persistBookmarks();
+        renderSavedTab();
+      }
+
+      function persistBookmarks() {
+        safeSetLS("lughat_bookmarks", JSON.stringify(Array.from(state.bookmarks.values())));
+      }
+
+      function openDetailModal(item) {
+        state.activeModalEntry = item;
+        const savedObj = state.bookmarks.get(item.raw);
+        const cleanHead = item.head.replace(DIACRITICS_RE, "");
+        const letters = cleanHead.replace(/[^\u0600-\u06FFa-zA-Z]/g, "").split("").join(" · ");
+
+        const related = [];
+        const normH = item.normHead;
+        if (normH.length >= 2) {
+          for (let i = 0; i < state.entries.length && related.length < 6; i++) {
+            const e = state.entries[i];
+            if (e.id !== item.id && e.normHead.includes(normH)) {
+              related.push(e);
+            }
+          }
+        }
+
+        el("detailModalTitle").textContent = item.head;
+        el("detailModalBody").innerHTML =
+          "<div style='padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);margin-bottom:12px;'>" +
+            "<div class='ar' style='font-size:26px;font-weight:700;' dir='auto'>" + escapeHtml(item.head) + "</div>" +
+            (item.body ? "<div class='ur' style='font-size:18px;margin-top:8px;color:var(--text-secondary);' dir='auto'>" + escapeHtml(item.body) + "</div>" : "") +
+          "</div>" +
+          "<div style='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;font-size:13px;'>" +
+            "<div class='stat-card' style='padding:10px;'><div class='stat-label'>بغیر اعراب</div><div class='ur' style='font-size:16px;font-weight:600;'>" + escapeHtml(cleanHead) + "</div></div>" +
+            "<div class='stat-card' style='padding:10px;'><div class='stat-label'>تحلیلِ حروف</div><div style='font-size:14px;font-weight:600;'>" + escapeHtml(letters || "-") + "</div></div>" +
+          "</div>" +
+          "<div style='margin-bottom:12px;'>" +
+            "<label class='field-label' for='detailNoteInput'>ذاتی مطالعہ نوٹ (Study Note)</label>" +
+            "<textarea id='detailNoteInput' class='input-ctrl ur' placeholder='اس لفظ کے متعلق اپنا نوٹ لکھیں...'>" + escapeHtml(savedObj ? savedObj.note || "" : "") + "</textarea>" +
+            "<button type='button' class='btn btn-sm' id='saveNoteBtn' style='margin-top:6px;'>نوٹ محفوظ کریں</button>" +
+          "</div>" +
+          (related.length ? "<div><div class='field-label'>متعلقہ الفاظ</div><div style='display:flex;flex-wrap:wrap;gap:6px;'>" +
+            related.map((r) => "<button type='button' class='example-chip related-jump' data-word='" + escapeHtml(r.head) + "'>" + escapeHtml(r.head) + "</button>").join("") +
+          "</div></div>" : "");
+
+        el("detailSaveBtn").textContent = savedObj ? "محفوظ شدہ ہے (ہٹائیں)" : "محفوظ کریں";
+        el("detailModal").classList.remove("hidden");
+
+        el("saveNoteBtn").onclick = function () {
+          const noteVal = el("detailNoteInput").value.trim();
+          if (!state.bookmarks.has(item.raw)) {
+            toggleBookmark(item);
+          }
+          const rec = state.bookmarks.get(item.raw);
+          if (rec) {
+            rec.note = noteVal;
+            persistBookmarks();
+            renderSavedTab();
+            showToast("نوٹ محفوظ ہو گیا");
+          }
+        };
+
+        el("detailModalBody").querySelectorAll(".related-jump").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            el("detailModal").classList.add("hidden");
+            el("txt").value = btn.getAttribute("data-word");
+            switchTab("search");
+            executeSearch();
+          });
+        });
+      }
+
+      function addHistory(query) {
+        if (!query) return;
+        state.history = [query, ...state.history.filter((h) => h !== query)].slice(0, 14);
+        safeSetLS("lughat_history", JSON.stringify(state.history));
+        renderHistory();
+      }
+
+      function renderHistory() {
+        const bar = el("historyBar");
+        if (!state.history.length) {
+          bar.innerHTML = "";
+          return;
+        }
+        bar.innerHTML = "<span class='history-label'>حالیہ تلاش:</span>";
+        state.history.forEach((term, idx) => {
+          const chip = document.createElement("span");
+          chip.className = "history-chip";
+          const txt = document.createElement("span");
+          txt.className = "history-chip-text";
+          txt.textContent = term;
+          txt.title = term;
+          txt.onclick = () => {
+            el("txt").value = term;
+            el("clearSearchBtn").classList.remove("hidden");
+            executeSearch();
+          };
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "history-chip-del";
+          del.textContent = "×";
+          del.title = "حذف کریں";
+          del.onclick = (e) => {
+            e.stopPropagation();
+            state.history.splice(idx, 1);
+            safeSetLS("lughat_history", JSON.stringify(state.history));
+            renderHistory();
+          };
+          chip.appendChild(txt);
+          chip.appendChild(del);
+          bar.appendChild(chip);
+        });
+      }
+
+      function renderBrowseAlphabet() {
+        const grid = el("alphaGrid");
+        const letters = state.browseLang === "ar" ? AR_ALPHABET : EN_ALPHABET;
+        grid.innerHTML = "";
+        letters.forEach((ltr) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "alpha-btn" + (state.browseLetter === ltr ? " active" : "");
+          btn.textContent = ltr;
+          btn.onclick = () => {
+            state.browseLetter = ltr;
+            renderBrowseAlphabet();
+            loadBrowseLetter(ltr);
+          };
+          grid.appendChild(btn);
+        });
+        loadBrowseLetter(state.browseLetter);
+      }
+
+      function loadBrowseLetter(ltr) {
+        if (!state.dbReady) return;
+        const normLtr = normalizeText(ltr).toLowerCase();
+        const matches = [];
+        for (let i = 0; i < state.entries.length; i++) {
+          const e = state.entries[i];
+          if (!e.normHead) continue;
+          const first = e.normHead[0].toLowerCase();
+          if (first === normLtr) matches.push(e);
+        }
+        matches.sort((a, b) => a.head.localeCompare(b.head, state.browseLang === "ar" ? "ur" : "en"));
+        state.browseList = matches;
+        state.browseRendered = 0;
+        el("browseStats").textContent = "حرف '" + ltr + "' سے شروع ہونے والے الفاظ: " + matches.length.toLocaleString();
+        el("browseResults").innerHTML = "";
+        renderMoreBrowse();
+      }
+
+      function renderMoreBrowse() {
+        const container = el("browseResults");
+        const nextEnd = Math.min(state.browseRendered + PAGE_SIZE, state.browseList.length);
+        const frag = document.createDocumentFragment();
+        for (let i = state.browseRendered; i < nextEnd; i++) {
+          frag.appendChild(createEntryCard(state.browseList[i], null, null));
+        }
+        container.appendChild(frag);
+        state.browseRendered = nextEnd;
+        if (state.browseRendered < state.browseList.length) {
+          el("browseMoreWrap").classList.remove("hidden");
+        } else {
+          el("browseMoreWrap").classList.add("hidden");
+        }
+      }
+
+      function runRootExplorer(rootRaw) {
+        const clean = normalizeText(rootRaw).replace(/[\s\-_]+/g, "");
+        const container = el("rootResults");
+        container.innerHTML = "";
+        if (!clean || clean.length < 2) {
+          container.innerHTML = "<div style='font-size:13px;color:var(--text-muted);'>کم از کم 2 یا 3 حروف درج کریں۔</div>";
+          return;
+        }
+        const pattern = new RegExp(clean.split("").map(escapeRegex).join("[^\\s]*"), "i");
+        const matches = [];
+        for (let i = 0; i < state.entries.length && matches.length < 150; i++) {
+          const e = state.entries[i];
+          if (e.type !== 1 && pattern.test(e.normHead)) {
+            matches.push(e);
+          }
+        }
+        if (!matches.length) {
+          container.innerHTML = "<div style='font-size:13px;color:var(--text-muted);'>کوئی مشتق لفظ نہیں ملا۔</div>";
+          return;
+        }
+        const frag = document.createDocumentFragment();
+        matches.forEach((m) => frag.appendChild(createEntryCard(m, { highlightRegexes: [pattern], ignoreDiacritics: true }, null)));
+        container.appendChild(frag);
+      }
+
+      function renderSynonymsList() {
+        const container = el("synonymsList");
+        const q = normalizeText(el("synFilterInput").value.trim());
+        const base = Array.isArray(window.LUGHAT_SYNONYMS) ? window.LUGHAT_SYNONYMS : [];
+        const combined = [
+          ...state.customSynonyms.map((g, idx) => ({ group: g, customIdx: idx })),
+          ...base.map((g) => ({ group: g, customIdx: -1 }))
+        ];
+        container.innerHTML = "";
+        let shown = 0;
+        for (let i = 0; i < combined.length; i++) {
+          const row = combined[i];
+          if (q && !row.group.some((w) => normalizeText(w).includes(q))) continue;
+          shown++;
+          const card = document.createElement("div");
+          card.className = "syn-group-card";
+          const wordsDiv = document.createElement("div");
+          wordsDiv.className = "syn-words";
+          row.group.forEach((w) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "syn-word-btn";
+            btn.textContent = w;
+            btn.onclick = () => {
+              el("txt").value = w;
+              el("dpsrch").checked = true;
+              syncToggleChips();
+              switchTab("search");
+              executeSearch();
+            };
+            wordsDiv.appendChild(btn);
+          });
+          card.appendChild(wordsDiv);
+          if (row.customIdx >= 0) {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn btn-sm btn-danger";
+            delBtn.textContent = "حذف";
+            delBtn.onclick = () => {
+              state.customSynonyms.splice(row.customIdx, 1);
+              safeSetLS("lughat_custom_synonyms", JSON.stringify(state.customSynonyms));
+              buildSynonymMap();
+              renderSynonymsList();
+              showToast("مترادف گروپ حذف ہو گیا");
+            };
+            card.appendChild(delBtn);
+          }
+          container.appendChild(card);
+        }
+        if (!shown) {
+          container.innerHTML = "<div style='font-size:13px;color:var(--text-muted);'>کوئی مترادف گروپ نہیں ملا۔</div>";
+        }
+      }
+
+      function renderBooksGrid() {
+        const grid = el("booksGrid");
+        const select = el("bookFilter");
+        grid.innerHTML = "";
+        select.innerHTML = "<option value='all'>تمام 8 کتبِ لغت</option>";
+
+        BOOKS_META.forEach((bk, idx) => {
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = bk.titleUr + " (" + state.bookCounts[idx].toLocaleString() + ")";
+          select.appendChild(opt);
+
+          const card = document.createElement("div");
+          card.className = "stat-card";
+          card.innerHTML =
+            "<div style='display:flex;justify-content:space-between;align-items:flex-start;gap:8px;'>" +
+              "<div>" +
+                "<div class='ur' style='font-size:18px;font-weight:700;'>" + escapeHtml(bk.titleUr) + "</div>" +
+                "<div style='font-size:12px;color:var(--text-muted);direction:ltr;text-align:right;'>" + escapeHtml(bk.titleEn) + "</div>" +
+              "</div>" +
+              "<span class='badge-count'>" + state.bookCounts[idx].toLocaleString() + "</span>" +
+            "</div>" +
+            "<div style='margin-top:8px;font-size:12px;color:var(--text-secondary);display:flex;justify-content:space-between;align-items:center;'>" +
+              "<span>" + escapeHtml(bk.lang) + "</span>" +
+              "<span class='mono' style='font-size:11px;color:var(--text-muted);'>" + escapeHtml(bk.file) + "</span>" +
+            "</div>" +
+            "<div style='margin-top:10px;display:flex;gap:6px;'>" +
+              "<button type='button' class='btn btn-sm browse-book-btn' data-idx='" + idx + "'>الفاظ دیکھیں</button>" +
+              "<button type='button' class='btn btn-sm open-book-btn' data-file='" + escapeHtml(bk.file) + "'>PDF کھولیں</button>" +
+            "</div>";
+
+          card.querySelector(".browse-book-btn").onclick = () => {
+            setScope("pdf");
+            el("bookFilter").value = String(idx);
+            state.bookFilter = String(idx);
+            switchTab("search");
+            if (el("txt").value.trim()) executeSearch();
+            else showDiscovery();
+          };
+          card.querySelector(".open-book-btn").onclick = () => openPdfReference(bk.file, 1);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderSavedTab() {
+        const list = el("savedList");
+        const q = normalizeText(el("savedFilterInput").value.trim());
+        const items = Array.from(state.bookmarks.values()).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+        el("savedCountLabel").textContent = items.length + " محفوظ اندراجات · " + state.customEntries.length + " ذاتی الفاظ";
+
+        list.innerHTML = "";
+        const filtered = q ? items.filter((it) => normalizeText(it.raw + " " + (it.note || "")).includes(q)) : items;
+        if (!filtered.length) {
+          list.innerHTML = "<div style='font-size:13px;color:var(--text-muted);padding:12px 0;'>کوئی محفوظ لفظ نہیں ہے۔ تلاش کے نتائج میں بک مارک آئیکن پر کلک کر کے الفاظ محفوظ کریں۔</div>";
+        } else {
+          filtered.forEach((it) => {
+            const card = document.createElement("div");
+            card.className = "entry-card";
+            card.innerHTML =
+              "<div class='entry-top'>" +
+                "<div class='entry-content'>" +
+                  "<div class='entry-head' dir='auto'>" + escapeHtml(it.head) + "</div>" +
+                  (it.body ? "<div class='entry-body' dir='auto'>" + escapeHtml(it.body) + "</div>" : "") +
+                  (it.note ? "<div style='margin-top:6px;font-size:13px;color:var(--accent-text);background:var(--accent-soft);padding:4px 8px;border-radius:4px;'>نوٹ: " + escapeHtml(it.note) + "</div>" : "") +
+                "</div>" +
+                "<div class='entry-actions'>" +
+                  "<button type='button' class='btn btn-sm btn-danger remove-bm-btn'>حذف</button>" +
+                "</div>" +
+              "</div>";
+            card.querySelector(".remove-bm-btn").onclick = () => {
+              state.bookmarks.delete(it.raw);
+              persistBookmarks();
+              renderSavedTab();
+              loadFlashcards();
+            };
+            list.appendChild(card);
+          });
+        }
+        loadFlashcards();
+      }
+
+      function loadFlashcards() {
+        const mode = el("flashSourceSelect").value;
+        if (mode === "saved") {
+          state.flashPool = Array.from(state.bookmarks.values());
+        } else {
+          const withBody = state.entries.filter((e) => e.body);
+          state.flashPool = [];
+          for (let i = 0; i < 20 && withBody.length; i++) {
+            state.flashPool.push(withBody[Math.floor(Math.random() * withBody.length)]);
+          }
+        }
+        state.flashIdx = 0;
+        state.flashFlipped = false;
+        renderFlashcard();
+      }
+
+      function renderFlashcard() {
+        const total = state.flashPool.length;
+        if (!total) {
+          el("flashWord").textContent = "پہلے کچھ الفاظ محفوظ کریں یا 'لغت سے تصادفی' منتخب کریں";
+          el("flashMeaning").classList.add("hidden");
+          el("flashCounter").textContent = "0 / 0";
+          return;
+        }
+        const cur = state.flashPool[state.flashIdx % total];
+        el("flashWord").textContent = cur.head;
+        el("flashMeaning").textContent = cur.body || (cur.bookFile ? cur.bookFile + " (صفحہ " + cur.page + ")" : "—");
+        el("flashMeaning").classList.toggle("hidden", !state.flashFlipped);
+        el("flashCounter").textContent = ((state.flashIdx % total) + 1) + " / " + total;
+      }
+
+      function exportResults(format) {
+        const rows = state.filteredResults;
+        if (!rows.length) {
+          showToast("برآمد کرنے کے لیے کوئی نتائج موجود نہیں");
+          return;
+        }
+        let content = "";
+        let mime = "text/plain;charset=utf-8";
+        let filename = "lughat-results." + format;
+        if (format === "csv") {
+          mime = "text/csv;charset=utf-8";
+          content = "\uFEFFHeadword,Meaning,Type,Book,Page\n" + rows.map((r) => {
+            return [r.head, r.body, r.type === 2 ? "PDF" : (r.type === 1 ? "EN-UR" : "AR-UR"), r.bookFile, r.page]
+              .map((v) => '"' + String(v || "").replace(/"/g, '""') + '"').join(",");
+          }).join("\n");
+        } else {
+          content = rows.map((r) => r.body ? r.head + " :- " + r.body : r.head + (r.bookFile ? " [" + r.bookFile + " #" + r.page + "]" : "")).join("\n");
+        }
+        downloadBlob(content, filename, mime);
+      }
+
+      function downloadBlob(content, filename, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function setScope(scope) {
+        state.scope = scope;
+        document.querySelectorAll(".scope-pill").forEach((p) => {
+          p.classList.toggle("active", p.getAttribute("data-scope") === scope);
+        });
+        el("bookFilter").classList.toggle("hidden", scope !== "pdf");
+        if (scope === "en_ur" && !el("engsrch").checked) {
+          el("engsrch").checked = true;
+          syncToggleChips();
+        }
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll(".nav-tab").forEach((t) => {
+          t.classList.toggle("active", t.getAttribute("data-tab") === tabName);
+        });
+        document.querySelectorAll(".tab-view").forEach((v) => {
+          v.classList.toggle("hidden", v.id !== "tab-" + tabName);
+        });
+        if (tabName === "saved") renderSavedTab();
+        if (tabName === "roots") renderSynonymsList();
+      }
+
+      function syncToggleChips() {
+        const map = [
+          ["ch", "chipDiacritics"],
+          ["dpsrch", "chipSynonyms"],
+          ["engsrch", "chipEnglish"],
+          ["od", "chipOrder"],
+          ["instantSearch", "chipInstant"]
+        ];
+        map.forEach(([inputId, chipId]) => {
+          const inp = el(inputId);
+          const chip = el(chipId);
+          if (inp && chip) chip.classList.toggle("checked", inp.checked);
+        });
+        safeSetLS("lughat_opts", JSON.stringify({
+          ch: el("ch").checked,
+          dpsrch: el("dpsrch").checked,
+          engsrch: el("engsrch").checked,
+          od: el("od").checked,
+          instant: el("instantSearch").checked,
+          optionsOpen: !el("optionsPanel").classList.contains("hidden")
+        }));
+      }
+
+      function applyPreferences() {
+        const theme = safeGetLS("lughat_theme", "light");
+        state.theme = theme;
+        document.documentElement.setAttribute("data-theme", theme);
+        el("themeIcon").textContent = theme === "dark" ? "☀" : "☾";
+
+        const script = safeGetLS("lughat_script", "nastaliq");
+        state.script = script;
+        document.documentElement.setAttribute("data-script", script);
+        el("scriptToggleBtn").classList.toggle("active", script === "naskh");
+
+        const scale = parseFloat(safeGetLS("lughat_scale", "1")) || 1;
+        state.scale = Math.min(1.5, Math.max(0.8, scale));
+        document.documentElement.style.setProperty("--entry-scale", String(state.scale));
+
+        state.pdfBase = safeGetLS("lughat_pdf_base", "./");
+        el("pdfBaseInput").value = state.pdfBase;
+
+        const opts = safeJsonParse(safeGetLS("lughat_opts", ""), null);
+        if (opts) {
+          el("ch").checked = opts.ch !== false;
+          el("dpsrch").checked = opts.dpsrch !== false;
+          el("engsrch").checked = Boolean(opts.engsrch);
+          el("od").checked = Boolean(opts.od);
+          el("instantSearch").checked = Boolean(opts.instant);
+          if (opts.optionsOpen === false) el("optionsPanel").classList.add("hidden");
+        }
+        syncToggleChips();
+
+        const savedHist = safeJsonParse(safeGetLS("lughat_history", ""), null);
+        state.history = Array.isArray(savedHist) ? savedHist : DEFAULT_HISTORY.slice();
+        renderHistory();
+
+        const savedBm = safeJsonParse(safeGetLS("lughat_bookmarks", ""), []);
+        if (Array.isArray(savedBm)) {
+          savedBm.forEach((b) => {
+            if (b && b.raw) state.bookmarks.set(b.raw, b);
+          });
+        }
+
+        const savedCustom = safeJsonParse(safeGetLS("lughat_custom_entries", ""), []);
+        if (Array.isArray(savedCustom)) state.customEntries = savedCustom;
+
+        const savedSyns = safeJsonParse(safeGetLS("lughat_custom_synonyms", ""), []);
+        if (Array.isArray(savedSyns)) state.customSynonyms = savedSyns;
+      }
+
+      function bindEvents() {
+        document.querySelectorAll(".nav-tab").forEach((btn) => {
+          btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+        });
+
+        document.querySelectorAll(".scope-pill").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            setScope(pill.getAttribute("data-scope"));
+            if (el("txt").value.trim()) executeSearch();
+            else showDiscovery();
+          });
+        });
+
+        el("bookFilter").addEventListener("change", () => {
+          state.bookFilter = el("bookFilter").value;
+          if (el("txt").value.trim()) executeSearch();
+          else showDiscovery();
+        });
+
+        el("searchBtn").addEventListener("click", executeSearch);
+
+        let instantTimer = null;
+        el("txt").addEventListener("input", () => {
+          el("clearSearchBtn").classList.toggle("hidden", !el("txt").value);
+          if (el("instantSearch").checked) {
+            clearTimeout(instantTimer);
+            instantTimer = setTimeout(executeSearch, 220);
+          }
+        });
+
+        el("txt").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            executeSearch();
+          }
+        });
+
+        el("clearSearchBtn").addEventListener("click", () => {
+          el("txt").value = "";
+          el("clearSearchBtn").classList.add("hidden");
+          executeSearch();
+          el("txt").focus();
+        });
+
+        let filterTimer = null;
+        el("txtR").addEventListener("input", () => {
+          clearTimeout(filterTimer);
+          filterTimer = setTimeout(() => applySecondaryFilter(false), 120);
+        });
+
+        ["ch", "dpsrch", "engsrch", "od", "instantSearch"].forEach((id) => {
+          el(id).addEventListener("change", () => {
+            syncToggleChips();
+            if (id !== "instantSearch" && el("txt").value.trim()) {
+              executeSearch();
+            }
+          });
+        });
+
+        el("matchMode").addEventListener("change", () => {
+          if (el("txt").value.trim()) executeSearch();
+        });
+
+        el("sortMode").addEventListener("change", () => applySecondaryFilter(true));
+
+        el("toggleOptionsBtn").addEventListener("click", () => {
+          el("optionsPanel").classList.toggle("hidden");
+          syncToggleChips();
+        });
+
+        el("togglePadBtn").addEventListener("click", () => {
+          el("vpadPanel").classList.toggle("hidden");
+        });
+
+        document.querySelectorAll(".vkey").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const ins = btn.getAttribute("data-ins");
+            const input = el("txt");
+            const start = input.selectionStart || input.value.length;
+            const end = input.selectionEnd || input.value.length;
+            input.value = input.value.slice(0, start) + ins + input.value.slice(end);
+            const pos = ins === '""' ? start + 1 : start + ins.length;
+            input.setSelectionRange(pos, pos);
+            input.focus();
+            el("clearSearchBtn").classList.remove("hidden");
+          });
+        });
+
+        el("loadMoreBtn").addEventListener("click", () => renderResultsPage(false));
+        el("refreshDiscoverBtn").addEventListener("click", showDiscovery);
+
+        el("themeToggleBtn").addEventListener("click", () => {
+          state.theme = state.theme === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", state.theme);
+          el("themeIcon").textContent = state.theme === "dark" ? "☀" : "☾";
+          safeSetLS("lughat_theme", state.theme);
+        });
+
+        el("scriptToggleBtn").addEventListener("click", () => {
+          state.script = state.script === "naskh" ? "nastaliq" : "naskh";
+          document.documentElement.setAttribute("data-script", state.script);
+          el("scriptToggleBtn").classList.toggle("active", state.script === "naskh");
+          safeSetLS("lughat_script", state.script);
+        });
+
+        el("fontUpBtn").addEventListener("click", () => {
+          state.scale = Math.min(1.5, +(state.scale + 0.1).toFixed(2));
+          document.documentElement.style.setProperty("--entry-scale", String(state.scale));
+          safeSetLS("lughat_scale", String(state.scale));
+        });
+
+        el("fontDownBtn").addEventListener("click", () => {
+          state.scale = Math.max(0.8, +(state.scale - 0.1).toFixed(2));
+          document.documentElement.style.setProperty("--entry-scale", String(state.scale));
+          safeSetLS("lughat_scale", String(state.scale));
+        });
+
+        el("exportCsvBtn").addEventListener("click", () => exportResults("csv"));
+        el("exportTxtBtn").addEventListener("click", () => exportResults("txt"));
+        el("printResultsBtn").addEventListener("click", () => window.print());
+
+        el("browseArBtn").addEventListener("click", () => {
+          state.browseLang = "ar";
+          state.browseLetter = "ا";
+          renderBrowseAlphabet();
+        });
+        el("browseEnBtn").addEventListener("click", () => {
+          state.browseLang = "en";
+          state.browseLetter = "A";
+          renderBrowseAlphabet();
+        });
+        el("browseMoreBtn").addEventListener("click", renderMoreBrowse);
+
+        el("rootSearchBtn").addEventListener("click", () => runRootExplorer(el("rootInput").value));
+        el("rootInput").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") runRootExplorer(el("rootInput").value);
+        });
+        document.querySelectorAll("[data-root]").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            el("rootInput").value = chip.getAttribute("data-root");
+            runRootExplorer(el("rootInput").value);
+          });
+        });
+
+        el("synFilterInput").addEventListener("input", renderSynonymsList);
+        el("addSynBtn").addEventListener("click", () => {
+          const raw = el("newSynInput").value.trim();
+          const parts = raw.split("-").map((s) => s.trim()).filter(Boolean);
+          if (parts.length < 2) {
+            showToast("کم از کم دو الفاظ کو - سے الگ کر کے لکھیں");
+            return;
+          }
+          state.customSynonyms.push(parts);
+          safeSetLS("lughat_custom_synonyms", JSON.stringify(state.customSynonyms));
+          el("newSynInput").value = "";
+          buildSynonymMap();
+          renderSynonymsList();
+          showToast("مترادف گروپ شامل ہو گیا");
+        });
+
+        el("savePdfBaseBtn").addEventListener("click", () => {
+          state.pdfBase = el("pdfBaseInput").value.trim() || "./";
+          safeSetLS("lughat_pdf_base", state.pdfBase);
+          showToast("PDF پاتھ محفوظ ہو گیا");
+        });
+
+        el("savedFilterInput").addEventListener("input", renderSavedTab);
+        el("flashSourceSelect").addEventListener("change", loadFlashcards);
+        el("flashcardBox").addEventListener("click", () => {
+          if (!state.flashPool.length) return;
+          state.flashFlipped = !state.flashFlipped;
+          renderFlashcard();
+        });
+        el("flashFlipBtn").addEventListener("click", () => {
+          if (!state.flashPool.length) return;
+          state.flashFlipped = !state.flashFlipped;
+          renderFlashcard();
+        });
+        el("flashNextBtn").addEventListener("click", () => {
+          if (!state.flashPool.length) return;
+          state.flashIdx = (state.flashIdx + 1) % state.flashPool.length;
+          state.flashFlipped = false;
+          renderFlashcard();
+        });
+
+        el("addCustomEntryOpenBtn").addEventListener("click", () => {
+          el("customHeadInput").value = "";
+          el("customBodyInput").value = "";
+          el("customEntryModal").classList.remove("hidden");
+          el("customHeadInput").focus();
+        });
+        el("closeCustomModalBtn").addEventListener("click", () => el("customEntryModal").classList.add("hidden"));
+        el("cancelCustomModalBtn").addEventListener("click", () => el("customEntryModal").classList.add("hidden"));
+        el("saveCustomEntryBtn").addEventListener("click", () => {
+          const head = el("customHeadInput").value.trim();
+          const body = el("customBodyInput").value.trim();
+          if (!head) {
+            showToast("لفظ درج کرنا ضروری ہے");
+            return;
+          }
+          state.customEntries.push({ head, body });
+          safeSetLS("lughat_custom_entries", JSON.stringify(state.customEntries));
+          const parsed = parseEntry(head + (body ? " :- " + body : ""), state.entries.length, true);
+          if (parsed) {
+            state.entries.push(parsed);
+            state.counts.all++;
+            state.counts.custom++;
+            if (parsed.type === 1) state.counts.en_ur++;
+            else state.counts.ar_ur++;
+            toggleBookmark(parsed);
+            updateStatsUI();
+          }
+          el("customEntryModal").classList.add("hidden");
+          showToast("ذاتی لغت میں شامل ہو گیا");
+        });
+
+        el("exportBookmarksBtn").addEventListener("click", () => {
+          const data = JSON.stringify(Array.from(state.bookmarks.values()), null, 2);
+          downloadBlob(data, "lughat-bookmarks.json", "application/json;charset=utf-8");
+        });
+
+        el("closeDetailModalBtn").addEventListener("click", () => el("detailModal").classList.add("hidden"));
+        el("detailModal").addEventListener("click", (e) => {
+          if (e.target === el("detailModal")) el("detailModal").classList.add("hidden");
+        });
+        el("customEntryModal").addEventListener("click", (e) => {
+          if (e.target === el("customEntryModal")) el("customEntryModal").classList.add("hidden");
+        });
+        el("detailCopyBtn").addEventListener("click", () => {
+          if (state.activeModalEntry) copyEntry(state.activeModalEntry);
+        });
+        el("detailSpeakBtn").addEventListener("click", () => {
+          if (state.activeModalEntry) speakText(state.activeModalEntry.head, state.activeModalEntry.type === 1);
+        });
+        el("detailSaveBtn").addEventListener("click", () => {
+          if (!state.activeModalEntry) return;
+          toggleBookmark(state.activeModalEntry);
+          el("detailSaveBtn").textContent = state.bookmarks.has(state.activeModalEntry.raw) ? "محفوظ شدہ ہے (ہٹائیں)" : "محفوظ کریں";
+          if (state.lastQuery) {
+            renderResultsPage(true);
+          }
+        });
+
+        el("retryLoadBtn").addEventListener("click", fetchDataAM);
+        el("manualFileInput").addEventListener("change", (e) => handleManualFile(e.target.files[0]));
+        el("importDataFileInput").addEventListener("change", (e) => handleManualFile(e.target.files[0]));
+
+        el("reloadDbBtn").addEventListener("click", () => {
+          safeSetLS("lughat", "2");
+          loadDatabase();
+        });
+
+        el("clearCacheBtn").addEventListener("click", () => {
+          localforage.removeItem("Lughata").then(() => {
+            safeSetLS("lughat", "");
+            el("cacheStatusText").textContent = "کیش صاف کر دیا گیا";
+            showToast("آف لائن کیش صاف ہو گیا");
+          });
+        });
+
+        el("backupAllBtn").addEventListener("click", () => {
+          const payload = {
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            bookmarks: Array.from(state.bookmarks.values()),
+            customEntries: state.customEntries,
+            customSynonyms: state.customSynonyms,
+            history: state.history,
+            pdfBase: state.pdfBase
+          };
+          downloadBlob(JSON.stringify(payload, null, 2), "maktabatullah-lughat-backup.json", "application/json;charset=utf-8");
+        });
+
+        el("restoreAllInput").addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const data = safeJsonParse(ev.target.result, null);
+            if (!data || typeof data !== "object") {
+              showToast("غیر موزوں JSON بیک اپ فائل");
+              return;
+            }
+            if (Array.isArray(data.bookmarks)) {
+              state.bookmarks.clear();
+              data.bookmarks.forEach((b) => { if (b && b.raw) state.bookmarks.set(b.raw, b); });
+              persistBookmarks();
+            }
+            if (Array.isArray(data.customEntries)) {
+              state.customEntries = data.customEntries;
+              safeSetLS("lughat_custom_entries", JSON.stringify(state.customEntries));
+            }
+            if (Array.isArray(data.customSynonyms)) {
+              state.customSynonyms = data.customSynonyms;
+              safeSetLS("lughat_custom_synonyms", JSON.stringify(state.customSynonyms));
+              buildSynonymMap();
+            }
+            if (Array.isArray(data.history)) {
+              state.history = data.history;
+              safeSetLS("lughat_history", JSON.stringify(state.history));
+              renderHistory();
+            }
+            if (typeof data.pdfBase === "string") {
+              state.pdfBase = data.pdfBase;
+              safeSetLS("lughat_pdf_base", state.pdfBase);
+              el("pdfBaseInput").value = state.pdfBase;
+            }
+            renderSavedTab();
+            showToast("بیک اپ کامیابی سے بحال ہو گیا");
+          };
+          reader.readAsText(file, "UTF-8");
+        });
+
+        el("clearHistoryAllBtn").addEventListener("click", () => {
+          state.history = [];
+          safeSetLS("lughat_history", "[]");
+          renderHistory();
+          showToast("تلاش کی تاریخ صاف کر دی گئی");
+        });
+
+        document.querySelectorAll("[data-try]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            el("txt").value = btn.getAttribute("data-try");
+            el("clearSearchBtn").classList.remove("hidden");
+            switchTab("search");
+            executeSearch();
+          });
+        });
+
+        window.addEventListener("scroll", () => {
+          const y = window.scrollY || document.documentElement.scrollTop;
+          el("scrollTopBtn").classList.toggle("show", y > 400);
+          if (state.activeTab === "search" && state.renderedCount < state.filteredResults.length) {
+            if (window.innerHeight + y >= document.documentElement.scrollHeight - 250) {
+              renderResultsPage(false);
+            }
+          }
+        });
+
+        el("scrollTopBtn").addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            el("detailModal").classList.add("hidden");
+            el("customEntryModal").classList.add("hidden");
+          }
+          if ((e.key === "/" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) &&
+              document.activeElement.tagName !== "INPUT" &&
+              document.activeElement.tagName !== "TEXTAREA") {
+            e.preventDefault();
+            switchTab("search");
+            el("txt").focus();
+          }
+        });
+      }
+
+      applyPreferences();
+      buildEngUrMap();
+      buildSynonymMap();
+      bindEvents();
+      loadDatabase();
+    })();
+  </script>
 </body>
 </html>
-<script>
-function theRand(){
-	var theData = ""
-	var max = 560
-	if(location.href.includes("Quran") || location.href.includes("Jtr") || location.href.includes("deoband") || location.href.includes("Lughat2") || location.href.includes("Hadith")){
-		
-	}else{
-		max = 215400
-	}
-	for(i=0;i<13;i++){
-		theData += "<p>"+Words[Math.round(1+Math.random()*max)]+"</p>"
-	}
-	document.getElementById("div").innerHTML = theData
-	 $("a").click(function (e) {
-		e.preventDefault();
-		var url = $(this).attr('href');
-		if(/^https{0,1}:\/\/.*youtube.com/.test(url)){
-			popup("vid.html?video="+$(this)[0].textContent+"&ytube="+url)
-			}else{
-				popup(url)
-			}
-		});
-}
-loadScript("eng_ur_db.js", function () {});
-loadScript("fatawa.js", function () {});
-document.getElementsByClassName("chkbb")[4].oncontextmenu=function clrdb(e){
-	e.preventDefault()
-	var c = confirm("کیا تم ڈاٹا دوبارہ ریلوڈ کرنا چاہتے ہو")
-	if(c){
-		localStorage.removeItem("db")
-		location.reload()
-	}
-}
-if(location.href.includes("Select")){
-	function dataC(elem){
-		$(".some").css("background","rgb(214, 227, 214)")
-		elem.style.background = "rgb(13, 233, 13)"
-		var loada = elem.getAttribute("data-load")
-		if(!localStorage.loada){
-			localStorage.loada = "1"
-		}
-		Words = ""
-				if(!localStorage.loada.includes(loada)){
-				stringData = $.ajax({
-					url: loada,
-					async: false
-				}).responseText;
-				if(stringData.includes("--1--")){
-					Words = stringData.split("--1--")
-				}else{
-					Words = stringData.split("\n")
-				}
-				rns2()
-				localforage.setItem(loada,stringData,function(){localStorage.loada+=loada})
-				}else{
-							localforage.getItem(loada).then(function(value) {
-							stringData = value;
-							if(stringData.includes("--1--")){
-								Words = stringData.split("--1--")
-							}else{
-								Words = stringData.split("\n")
-							}
-							rns2()
-							}).catch(function(err) {
-							});
-				}
-	}
-}else{
-	document.getElementById("srch").style.display = "none";
-	document.getElementById("theitems").style.display = "block";
-	document.getElementById("theitems").style.padding = "7";
-}
-var Words;
-if(!localStorage.lughat){
-		var Words;
-		var stringData;
-		$.ajax({
-			xhr: function () {
-				var xhr = new window.XMLHttpRequest();
-				xhr.upload.addEventListener("progress", function (evt) {
-				}, false);
-				xhr.addEventListener("progress", function (evt) {
-					if (evt.lengthComputable) {
-						var percentComplete = evt.loaded / evt.total;
-						document.getElementById("div").innerHTML = "<p style=\"text-align:center;font-size:37px !important;width: 95%;margin: 0px !important;direction: ltr;color: #0008a5;\">"+Math.round(percentComplete*100)+"% Completed انتظار فرمایئے یہ لوڈنگ صرف پہلی بار ہوگا"+"</p>";
-						document.title = Math.round(percentComplete*100)+"% Completed انتظار فرمایئے یہ لوڈنگ صرف پہلی بار ہوگا";
-					}
-				}, false);
-				return xhr;
-			},
-			url: "data.AM",
-			dataType: "text",
-			error: function(){
-				location.reload();
-			},
-			success: function (data) {
-				document.getElementById("txt").placeholder = " تلاش یہاں سے شروع کریں"
-				document.getElementById("txt").style.opacity = "1";
-				document.getElementById("div").innerHTML = "";
-				stringData = data;
-				document.title = "Maktabatullah Lughat Advance Search Engine with Regular expression (Regex) لغت سرچ";
-				if(stringData.includes("--1--")){
-					Words = stringData.split("--1--")
-				}else{
-					Words = stringData.split("\n")
-				}
-				localforage.setItem("Lughata",stringData,function(){localStorage.lughat="3"})
-				theRand()
-			}
-		});
-}else if(localStorage.lughat=="2"){
-		var Words;
-		var stringData;
-		$.ajax({
-			xhr: function () {
-				var xhr = new window.XMLHttpRequest();
-				xhr.upload.addEventListener("progress", function (evt) {
-				}, false);
-				xhr.addEventListener("progress", function (evt) {
-					if (evt.lengthComputable) {
-						var percentComplete = evt.loaded / evt.total;
-						document.getElementById("div").innerHTML = "<p style=\"text-align:center;font-size:37px !important;width: 95%;margin: 0px !important;direction: ltr;color: #0008a5;\">"+Math.round(percentComplete*100)+"% Completed انتظار فرمایئے یہ لوڈنگ صرف پہلی بار ہوگا"+"</p>";
-						document.title = Math.round(percentComplete*100)+"% Completed نیا ڈیٹا لوڈ ہورہا ہیں";
-					}
-				}, false);
-				return xhr;
-			},
-			url: "data.AM",
-			dataType: "text",
-			error: function(){
-				location.reload();
-			},
-			success: function (data) {
-				document.getElementById("txt").placeholder = " تلاش یہاں سے شروع کریں"
-				document.getElementById("txt").style.opacity = "1";
-				document.getElementById("div").innerHTML = "";
-				stringData = data;
-				document.title = "Maktabatullah Lughat Advance Search Engine with Regular expression (Regex) لغت سرچ";
-				if(stringData.includes("--1--")){
-					Words = stringData.split("--1--")
-				}else{
-					Words = stringData.split("\n")
-				}
-				localforage.setItem("Lughata",stringData,function(){localStorage.lughat="2"})
-				theRand()
-			}
-		});
-}else{
-			localforage.getItem('Lughata').then(function(value) {
-			document.getElementById("txt").placeholder = " تلاش یہاں سے شروع کریں"
-			document.getElementById("txt").style.opacity = "1";
-			stringData = value;
-			if(stringData.includes("--1--")){
-				Words = stringData.split("--1--")
-			}else{
-				Words = stringData.split("\n")
-			}
-			theRand()
-			}).catch(function(err) {
-			});
-}
-window.onscroll = function () {
-    if (window.scrollMaxY == window.scrollY && document.getElementById("more") != null) {
-        document.getElementById("more").click();
-    }
-};
- function excs(data){
-		var txtToR = "|"+data.textContent;
-		var lclst = localStorage.searchT;
-		var nData = lclst.replace(txtToR,"");
-		localStorage.searchT = nData;
-		var tt = "";
-		var tt2 = "";
-        var dd = localStorage.getItem("searchT");
-        dd = dd.split("|")
-        for (i = 0; i < dd.length; i++) {
-            tt += "<span id='hrf' oncontextmenu='excs(this);return false;' onclick='$(\"#txt\")[0].value = this.innerHTML;rns2();'>" + dd[i] + "</span>&nbsp;"
-			tt2 += "<menuitem oncontextmenu='excs(this);return false;' onclick='$(\"#txt\")[0].value = this.innerHTML;rns2();'>" + dd[i] + "</menuitem>"
-        }
-		$(".searchTTE")[0].innerHTML = tt2;
-        $("#searchT")[0].innerHTML = tt;
-		
- }
- function theFunc(){
-	if($("#div span[class='hidden']")[0] == undefined){
-		document.getElementById("more").style.display = "none";
-	}else{
-		$("#div span[class='hidden']")[0].setAttribute("class","show")
-		}
- }
- function filterItems(query) {
- query = new RegExp(query,"i");
-  return Words.filter(function(el) {
-		return query.test(el.replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, ""))
-  })
-}
-    function clmm() {
-	try{
-		if ($("#ch:checked").length > 0) {
-		inp = inp.replace(/ؤ|و/g, "(و|ؤ)")
-		inp = inp.replace(/ك|ک/g, "(ك|ک)")
-		inp = inp.replace(/آ|ا|أ|إ/g, "(آ|ا|أ|إ)")
-		inp = inp.replace(/ى|ی|ي/g, "(ى|ی|ي)")
-		inp = inp.replace(/ہ|ھ|ة|ۃ|ه/g, "(ہ|ھ|ة|ۃ|ه)")
-		inp = inp.replace(/ے/g, "(ے|ی)")
-		inp = inp.replace(/م/g, "(مٰ|م)")
-		inp = inp.replace(/[ًٌٍََُِِّْٓ]/g, "")
-		}
-		cnt = 0;
-		Worda = []
-		inp = inp.replaceAll("%", "|")
-		inp = inp.replaceAll("@", "[")
-		inp = inp.replaceAll("#", "]")
-		inp = inp.replaceAll("!", ",")
-		if(inp.includes("&")){
-			var j = inp.split("&")
-			for(i=0;i<j.length;i++){
-				Worda.push(filterItems(j[i].split(".*")[0]))
-			}
-			Worda = Worda.join().split(",")
-			Worda = [...new Set(Worda)];
-		}else{
-			Worda = filterItems(inp.split(".*")[0]);
-			Worda = [...new Set(Worda)];
-		}
-		var theData = "";
-		if(inp.includes("&")){
-				inpv = inp.split("&")
-				for(j=0;j<inpv.length;j++){
-				inp = inpv[j].split(".*");
-				var mMatch = "";
-				for (i = 0; i < Worda.length; i++) {
-				aWords = Worda[i];
-				for(e=0;e<inp.length;e++){
-				theRag = new RegExp(inp[e],"i");
-					if(theRag.test(Worda[i].replace(/.*\">(.*)<\/.*/g,"$1").replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, ""))){
-							mMatch = "true";
-							if(/^<a/.test(Worda[i])){
-								mWords = aWords.replace(/.*\">(.*)<\/.*/g,"$1").replace(Worda[i].replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "").match(theRag,"i")[0], "<font class='st'>" + Worda[i].replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "").match(theRag,"i")[0] + "</font>")
-								aWords = aWords.replace(/(.*\">)(.*)(<\/.*)/g,"$1"+mWords+"$3")
-							}else{
-								mWords = aWords.replace(Worda[i].replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "").match(theRag,"i")[0], "<font class='st'>" + Worda[i].replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "").match(theRag,"i")[0] + "</font>")
-								aWords = mWords
-							}
-					}else{
-						mMatch = "false";
-						break;
-					}
-				}
-				if(mMatch=="true"){
-							if(aWords.includes("&des")){
-										aWords = "<span class='theQ'>"+aWords.replace(/&des/,"</span><br>");
-								}else if(aWords.includes("--2--")){
-										aWords = "<span class='theQ'>"+aWords.replace("--2--","</span><br>");
-								}else if(aWords.includes("ترجمہ:")){
-										aWords = "<span class='theQ'>"+aWords.replace("ترجمہ:","</span><br>");
-								}
-							cnt += 1;
-							$("#cnt")[0].innerHTML = "Total Result: " + cnt
-							//Here 2
-							if(cnt%101==0){
-									theData += "[txtToSpan]<p dir='auto'>"+aWords+"</p>";
-							}else{
-									theData += "<p dir='auto'>"+aWords+"</p>";
-							}
-					}
-				}
-			}
-		}else{
-				inp = inp.split(".*");
-				var mMatch = "";
-				for (i = 0; i < Worda.length; i++) {
-				aWords = Worda[i];
-				for(e=0;e<inp.length;e++){
-				var theRag = new RegExp(inp[e],"i");
-					if(theRag.test(Worda[i].replace(/.*\">(.*)<\/.*/g,"$1").replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, ""))){
-							mMatch = "true";
-							if(/^<a/.test(Worda[i])){
-								mWords = aWords.replace(/.*\">(.*)<\/.*/g,"$1").replace(Worda[i].replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "").match(theRag,"i")[0], "<font class='st'>" + Worda[i].replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "").match(theRag,"i")[0] + "</font>")
-								aWords = aWords.replace(/(.*\">)(.*)(<\/.*)/g,"$1"+mWords+"$3")
-							}else{
-								mWords = aWords.replace(Worda[i].replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "").match(theRag,"i")[0], "<font class='st'>" + Worda[i].replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "").match(theRag,"i")[0] + "</font>")
-								aWords = mWords
-							}
-					}else{
-						mMatch = "false";
-						break;
-					}
-				}
-				if(mMatch=="true"){
-							if(aWords.includes("&des")){
-										aWords = "<span class='theQ'>"+aWords.replace(/&des/,"</span><br>");
-								}else if(aWords.includes("--2--")){
-										aWords = "<span class='theQ'>"+aWords.replace("--2--","</span><br>");
-								}else if(aWords.includes("ترجمہ:")){
-										aWords = "<span class='theQ'>"+aWords.replace("ترجمہ:","</span><br>");
-								}
-							cnt += 1;
-							$("#cnt")[0].innerHTML = "Total Result: " + cnt
-							if(cnt%101==0){
-									theData += "[txtToSpan]<p dir='auto'>"+aWords+"</p>";
-							}else{
-									theData += "<p dir='auto'>"+aWords+"</p>";
-							}
-					}
-		}
-}
-}catch(err){
-	console.log("Error: "+err.message)
-	cnt = 0;
-}
-		if(cnt<=0){
-			document.getElementById("cnt").textContent = "Total Result: 0";
-			document.getElementById("div").innerHTML = "";
-			console.log("some")
-			$("#div").html('<p style="text-align: center;">کوئی نتیجہ نہیں ملا</p>');
-		}else{
-			theData = theData.replace("[txtToSpan]","<span class='hidden'>").replace(/\[txtToSpan\]/g,"</span><span class='hidden'>");
-			 $("#div").html("")
-			$("#div").append(theData)
-			if(cnt<301){
-			}else{
-			document.getElementById("div").innerHTML += '<div id="more" onclick="theFunc()" style="text-align: center;cursor: pointer;color: blue;text-decoration: underline;font-size: 21px;">مزید دکھایئے</div>';
-			}
-		}
-		 $("a").click(function (e) {
-            e.preventDefault();
-            var url = $(this).attr('href');
-			if(/^https{0,1}:\/\/.*youtube.com/.test(url)){
-				popup("vid.html?video="+$(this)[0].textContent+"&ytube="+url)
-				}else{
-					popup(url)
-				}
-        });
-
-
-        if (cnt<=0) {
-            $("#txtR").prop("disabled", true);
-            $("#txtR").css("opacity", ".4");
-        } else {
-            $("#txtR").prop("disabled", false);
-            $("#txtR").css("opacity", "1");
-        }
-		cnt = null
-		inpv = null
-		Worda = null;
-    }
-
-    function checka() {
-        if ($("#cnt")[0].innerHTML != "") {
-            var aa = parseInt($("#cnt")[0].innerHTML.substr(14));
-            if (aa >= 800) {
-                var pp = prompt("رزلٹ بہت زیادہ ہیں اسلئے فلٹر کیلئے الفاظ ہیاں لکھے");
-                $("#txtR")[0].value = pp;
-                rns3()
-            }
-        }
-    }
-
-    function searchTT() {
-	   console.log("اللہ اکبر کبیرا");
-        var ee = $("#txt")[0].value;
-        if (localStorage.getItem("searchT")) {
-            var aa = localStorage.getItem("searchT");
-            if (ee != "") {
-                if (localStorage.getItem("searchT").includes(ee)) {
-
-                } else {
-                    var gg = aa + "|" + ee;
-                    localStorage.setItem("searchT", gg);
-                }
-            } else {
-
-            }
-        } else {
-            var ff = "اللہ اکبر|محمد رسول اللہ|نماز کس/کیس/طریق&جمع فر۔ض/وق'ت/شر،ط/و'ج'ب"
-            localStorage.setItem("searchT", ff);
-        }
-        var tt = "";
-		var tt2 = "";
-        var dd = localStorage.getItem("searchT");
-        dd = dd.split("|")
-        for (i = 0; i < dd.length; i++) {
-            tt += "<span id='hrf' oncontextmenu='excs(this);return false;' onclick='$(\"#txt\")[0].value = this.innerHTML;rns2();'>" + dd[i] + "</span>&nbsp;"
-			tt2 += "<menuitem oncontextmenu='excs(this);return false;' onclick='$(\"#txt\")[0].value = this.innerHTML;rns2();'>" + dd[i] + "</menuitem>"
-        }
-		$(".searchTTE")[0].innerHTML = tt2;
-        $("#searchT")[0].innerHTML = tt;
-    }
-
-    function loadScript(url, callback) {
-
-        var script = document.createElement("script")
-        script.type = "text/javascript";
-
-        if (script.readyState) { //IE
-            script.onreadystatechange = function () {
-                if (script.readyState == "loaded" ||
-                    script.readyState == "complete") {
-                    script.onreadystatechange = null;
-                    callback();
-                }
-            };
-        } else { //Others
-            script.onload = function () {
-                callback();
-            };
-        }
-
-        script.src = url;
-        document.getElementsByTagName("head")[0].appendChild(script);
-    }
-
-    function rns3() {
-		$("#div span[class='hidden']").attr("class","show")
-		if(document.getElementById("more")!=null){
-			document.getElementById("more").style.display = "none";
-		}
-        $("br").remove()
-        inp = $("#txtR").val()
-        if (inp == "") {
-            $("p").css("display", "block")
-        }
-        str1 = "";
-        str2 = "";
-		if(inp.match(/(\S+)ٓ/)!=null){
-			inp = inp.replaceAll("ٓ","");
-			inp = inp.split("").join().replace(/,/g,"'");
-		}
-        inp = inp.replace(/(\d)(\۔)(\d*)/, ".{$1,$3}")
-        inp = inp.replaceAll("۔", ".{0,}")
-        inp = inp.replaceAll("،", ".+")
-        inp = inp.replaceAll("'", ".?")
-        inp = inp.replaceAll("؎", ".")
-        inp = inp.replace(/(\S+)؛/g, "($1){0,1}")
-		inp = inp.replaceAll("؟", ".{0,2}")
-        if (inp.includes("&")) {
-            inp = inp.replaceAll("&", "||")
-        }
-        if (inp.includes(" ")) {
-            if (inp.includes("||")) {
-                spl = inp.split("||")
-                for (i = 0; i < spl.length; i++) {
-                    str1 = spl[i].split(/\s/).reverse().join(" ");
-                    inp = inp + "|" + str1
-                }
-
-            } else {
-                inp = inp + "|" + inp.split(/\s/).reverse().join(" ");
-            }
-        }
-		
-		inp = inp.replace(/ؤ|و/g, "(و|ؤ)")
-		inp = inp.replace(/ك|ک/g, "(ك|ک)")
-		inp = inp.replace(/آ|ا|أ|إ/g, "(آ|ا|أ|إ)")
-		inp = inp.replace(/ى|ی|ي/g, "(ى|ی|ي)")
-		inp = inp.replace(/ه|ھ/g, "(ه|ھ)")
-		inp = inp.replace(/ة|ۃ/g, "(ة|ۃ)")
-        inp = inp.replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "")
-        inp = inp.replace(" ", ".*")
-        var reg = new RegExp(inp, "i");
-        $('p').each(function (i) {
-            if (reg.test($(this).text().replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, ""))) {
-                $(this).css("display", "block")
-            } else {
-                $(this).css("display", "none");
-            }
-        });
-        var cnt = $("p[style*='display: block;']").length
-        $("#cnt")[0].innerHTML = "Total Result: " + cnt
-
-    }
-
-
-    function rns2() {
-        function isMatch(searchOnString, searchText) {
-            searchText = searchText.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-            return searchOnString.match(new RegExp("\\b" + searchText + "\\b", "i")) != null;
-        }
-		function datam(){
-		if(inp.match(/(\S+)ٓ/)!=null){
-			if(inp.match(/ٓ/g).length>1){
-				inp = inp.split("").join("'").replaceAll("ٓ","")
-			}else{
-			if(inp.includes("&")){
-				inp = inp.replace("&"," & ")
-			}
-			var b = inp.match(/(\S+)ٓ/)[0];
-			var c = inp.match(/(\S+)ٓ/)[1].split("").join("'");
-			inp = inp.replace(b,c);
-			inp = inp.replace(" & ","&")
-			}
-		}
-		inp = inp.replace(/\|/,"&")
-		inp = inp.replace(/(\d)\۔(\d+)/g, ".{$1!$2}")
-		inp = inp.replaceAll("۔", ".{0!}")
-		inp = inp.replaceAll("٭", "^")
-		inp = inp.replace(/(.):(.)/g, "@$1$2#")
-		inp = inp.replaceAll("،", ".+")
-		inp = inp.replaceAll("'", ".?")
-		inp = inp.replaceAll("ْ", ".")
-		inp = inp.replaceAll("؎", ".")
-		inp = inp.replace(/(\S+)؛/g, "($1){0!1}")
-		inp = inp.replaceAll("؟", ".{0!2}")
-		if($("#engsrch:checked").length == 0){
-			inp = inp.replace(/[a-zA-Z]+/g, "")
-		}
-		inp = inp.replaceAll("  ", " ")
-		inp = inp.trim();
-		$("#txtH").val(inp);
-		}
-        $("#txt")[0].value = $("#txt").val().replaceAll("&amp;", "&")
-        inp = $("#txt").val()
-		if(inp.includes("!")){
-			inp = inp.replaceAll("!","")
-			document.getElementById("dpsrch").checked = false;
-			document.getElementById("engsrch").checked = "checked";
-		}
-        if ($("#engsrch:checked").length == 0) {
-            dt = "";
-            $("#txtH").val(inp);
-            dt = inp
-                aa = a.split("|");
-                for (i = 0; i < aa.length; i++) {
-                    aaa = aa[i].split("-")
-					var gla = new RegExp(aaa[0].replaceAll("/","\|"),'i')
-					if(dt.match(gla)!=null){
-							var mking = "\\b"+aaa[0].replaceAll("/","\|")+"\\b";
-							var ala = new RegExp(mking,'i')
-                            dt = dt.replace(ala,aaa[1])
-                    }
-                }
-				inp = inp.replace(inp, dt)
-                datam()
-                rns();
-        } else {
-			datam()
-			rns();
-        };
-        var aas = document.getElementsByClassName("chkbb");
-        for (i = 0; i < aas.length; i++) {
-            if (aas[i].children[0].checked) {
-                aas[i].style.background = "#0de90d"
-            } else {
-                aas[i].style.background = "#e6dddd"
-            }
-        }
-    };
-
-
-    function popup(url) {
-        var width = screen.width / 1.2;
-        var height = screen.width / 1.5;
-        var left = (screen.width - width) / 2;
-        var top = (screen.height - height) / 2;
-        var params = 'width=' + width + ', height=' + height;
-        params += ', top=' + top + ', left=' + left;
-        params += ', directories=no';
-        params += ', location=no';
-        params += ', menubar=no';
-        params += ', resizable=no';
-        params += ', scrollbars=yes';
-        params += ', status=no';
-        params += ', toolbar=no';
-        newwin = window.open(url, 'Allaahh ho akbar', params);
-        if (window.focus) {
-            newwin.focus()
-        }
-        return false;
-    }
-
-    String.prototype.replaceAll = function (search, replacement) {
-        var target = this;
-        return target.replace(new RegExp(search, 'g'), replacement);
-    };
-
-    String.prototype.replaceIt = function (theString) {
-        var aa = this;
-        var theString = theString;
-        theString = theString.replaceAll("-", "|")
-		theString = theString.replaceAll(" ", ".{0!}")
-		theString = theString.replaceAll("\"", ".{0!}")
-		theString = theString.replaceAll("ـ", ".{0!}")
-        return aa.replaceAll(theString, "(" + theString + ")")
-    };
-
-    function isMatch(searchOnString, searchText) {
-        searchText = searchText.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-        return searchOnString.match(new RegExp("\\b" + searchText + "\\b", "i")) != null;
-    }
-	
-if (!String.prototype.replaceLast) {
-    String.prototype.replaceLast = function(find, replace) {
-        var index = this.lastIndexOf(find);
-        if (index >= 0) {
-            return this.substring(0, index) + replace + this.substring(index + find.length);
-        }
-        return this.toString();
-    }
-}
-    function clr() {
-        $("#dpsrch").prop("checked", false);
-        rns2();
-    }
-
-    function rns() {
-        if ($("#dpsrch:checked").length > 0) {
-            $("#engsrch").prop("checked", false);
-        }
-        if ($("#engsrch:checked").length > 0) {
-            $("#dpsrch").prop("checked", false);
-        }
-
-        inp = $("#txtH").val()
-		inp = inp.replaceIt("اللہ-للَّه-الله-لِلَّه-للہ-اللَّهِ-لِلَّهِ-لِلَّهِ");
-		if(inp.match(/\s/g)!=null&&inp.match(/&/g)==null&&$("#od:checked").length>0){
-		if(inp.match(/\s/g).length>=2){
-					function *permute(a, n = a.length) {
-				  if (n <= 1) yield a.slice();
-				  else for (let i = 0; i < n; i++) {
-					yield *permute(a, n - 1);
-					const j = n % 2 ? 0 : i;
-					[a[n-1], a[j]] = [a[j], a[n-1]];
-				  }
-				}
-				inp = Array.from(permute(inp.split(' '))).map(perm => perm.join(' ')).toString().replace(/,/g,"%").trim();
-			}else if(inp.match(/\s/g).length>150){
-					var a = inp.replace(/(\S+)\s/g,"(?=.*$1)")
-						a = a.replaceLast(")",") ")
-						inp = a;
-				}
-		}
-        if (inp.includes("&")) {
-            var dta = inp.split("&")
-            var dta2 = "";
-            for (i = 0; i < dta.length; i++) {
-                if (dta[i].includes("/")) {
-                    dta2 += dta[i].replaceAll(/(\S+)\/(\S+)/gi, "($1|$2)") + "]]";
-                } else {
-                    dta2 += dta[i] + "]]";
-                }
-            }
-            dta2 = dta2.replace("]]","]] ").split(' ').reverse().join(' ').replace(/]]/, '').split(' ').reverse().join(' ').replace("]] ","]]").replaceAll("]]", "&");
-            inp = dta2.replaceAll("/", "|")
-			
-        } else {
-            var dta = inp
-            var dta2 = "";
-            dta2 += dta.replaceAll("%"," % ").replaceAll(/(\S+)\/(\S+)/gi, "($1|$2)") + "]]";
-            dta2 = dta2.split(' ').reverse().join(' ').replace(/]]/, '').split(' ').reverse().join(' ');
-            dta2 = dta2.replaceAll("]]", "&").replaceAll(" % ","%")
-            inp = dta2.replaceAll("/", "|")
-        }
-		inp = inp.replaceAll("\"", ".{0,}")
-        if (inp == "") {
-            $("#div").html("");
-            $("#cnt")[0].innerHTML = "Total Result: " + 0
-			$("#txtR").prop("disabled", true);
-            $("#txtR").css("opacity", ".4");
-        } else {
-            $("#div").html('<p style="text-align: center;font-size: 170% !important;">تلاش ہورہی ہیں</p>');
-            str1 = "";
-            str2 = "";
-
-			if(inp.match(/\s/g)==null){
-			
-			}else{
-				if (($("#od:checked").length > 0 && inp.match(/\s/g).length<2)||inp.match(/\|\|/g)!=null) {
-					if (inp.includes(" ")) {
-						if (inp.includes("||")) {
-							spl = inp.split("||")
-							for (i = 0; i < spl.length; i++) {
-								str1 = spl[i].split(/\s/).reverse().join(" ");
-								inp = inp + "|" + str1
-							}
-
-						} else {
-							inp = inp + "|" + inp.split(/\s/).reverse().join(" ");
-						}
-					}
-				}
-			}
-            cnt = 0;
-			inp = inp.replace(/\|\|/g, "|")
-            inp = inp.replaceAll(" ", ".*")
-            console.log("اللہ اکبر کبیرا")
-            if ($("#dpsrch:checked").length != 0) {
-					synonoms()
-                    inp = inp.trim();
-                    clmm()
-            }
-            if ($("#engsrch:checked").length == 0 && $("#dpsrch:checked").length == 0) {
-                clmm()
-            }
-
-            if ($("#engsrch:checked").length != 0) {
-                //loadScript("fatawa_eng.js", function () {
-                    inp = inp.trim();
-                    clmm()
-                //});
-            }
-        }
-
-    }
-
-    function firstME() {
-		if(window.navigator.userAgent.match(/firefox/i)==null){
-			document.getElementById("mymenu").style.display="none";
-			document.getElementById("searchT").style.display = "block"
-		}
-		if(location.href.includes("Quran")||location.href.includes("quran")){
-			document.getElementById("dpsrch").checked = false
-		}else if(location.href.includes("Lughat")){
-			document.getElementById("dpsrch").checked = false
-			document.getElementById("engsrch").checked = "checked"
-			document.getElementsByTagName("style")[0].innerHTML += "p{font-family:'inherit !important';padding-top:3px;padding-bottom:2px;}"
-		}
-		if(location.href.includes("Hadith")||location.href.includes("hadith")){
-			document.getElementsByTagName("style")[0].innerHTML += "p{font-size:19px !important;word-spacing:2px !important;}.theQ{font-family:'muhammadi quranic font',arial !important;font-size:21;}"
-			document.getElementById("dpsrch").checked = false
-		}
-        document.getElementsByClassName("chkbb")[0].onclick = function () {
-            document.getElementsByClassName("chkbb")[0].children[0].click();
-        }
-        document.getElementsByClassName("chkbb")[1].onclick = function () {
-            document.getElementsByClassName("chkbb")[1].children[0].click();
-        }
-        document.getElementsByClassName("chkbb")[2].onclick = function () {
-            document.getElementsByClassName("chkbb")[2].children[0].click();
-        }
-        document.getElementsByClassName("chkbb")[3].onclick = function () {
-            document.getElementsByClassName("chkbb")[3].children[0].click();
-        }
-		document.getElementsByClassName("chkbb")[4].onclick = function () {
-			document.getElementsByClassName("chkbb")[4].style.background = "rgb(13, 233, 13) none repeat scroll 0% 0%";
-            document.getElementsByClassName("chkbb")[4].children[0].click();
-        }
-		if(localStorage.getItem("settings")){
-			var newsa = localStorage.getItem("settings");
-			if(newsa=="false"){
-			document.querySelector("#settings > input[type=checkbox]").checked = 0;
-			thachka();
-			}else{
-				document.querySelector("#settings > input[type=checkbox]").checked = 1;
-				thachka();
-			}
-			
-		}
-    }
-</script><script>
-const fontUrl = "https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap";
-
-const link = document.createElement("link");
-link.rel = "stylesheet";
-link.href = fontUrl;
-document.head.appendChild(link);
-
-const style = document.createElement("style");
-style.innerHTML = `
-  * {
-    font-family: 'jameel noori nastaleeq', 'Noto Nastaliq Urdu', serif !important;
-  }
-  input, textarea, select, button {
-    font-family: 'jameel noori nastaleeq', 'Noto Nastaliq Urdu', serif !important;
-  }
-`;
-document.head.appendChild(style);
-
-
-function thachka(){
-if(localStorage.getItem("settingsa")){
-	var stati = localStorage.getItem("settings")
-}else{
-
-}
-states = document.querySelector("#settings > input[type=checkbox]").checked
-//alert(states)
-if(states == true){
-	document.getElementsByTagName("fieldset")[0].style.display = "block";
-	localStorage.setItem("settings", true)
-		document.querySelector("#settings").style.top = "2rem";
-	document.querySelector("#settings").style.left = "6rem";
-}else{
-	document.getElementsByTagName("fieldset")[0].style.display = "none";
-	localStorage.setItem("settings", false)
-	document.querySelector("#settings").style.top = "2px";
-	document.querySelector("#settings").style.left = "0px";
-}
-
-}
-
-</script>
