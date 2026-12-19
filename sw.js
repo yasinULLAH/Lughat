@@ -1,5 +1,5 @@
 /* Maktabatullah Lughat — Production Offline-First Service Worker */
-const APP_VERSION = '2026121904';
+const APP_VERSION = '1797655256';
 const CACHE_NAME = 'pwa-cache-' + APP_VERSION;
 const FONT_CACHE = 'pwa-fonts-v1';
 const DATA_CACHE = 'pwa-data-v1';

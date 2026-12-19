@@ -2102,6 +2102,7 @@
   </style>
 
   <meta name="theme-color" content="#047857">
+  <meta name="referrer" content="no-referrer">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -3995,7 +3996,7 @@
         card.querySelectorAll(".card-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             const act = btn.getAttribute("data-action");
-            if (act === "speak") speakText(item.head, item.type === 1);
+            if (act === "speak") speakText(item.head, item.type === 1, item.type);
             else if (act === "copy") copyEntry(item);
             else if (act === "share") shareEntry(item);
             else if (act === "compare") {
@@ -4458,20 +4459,233 @@
         }
       }
 
-      function speakText(text, isEn) {
-        if (!("speechSynthesis" in window)) {
+      const TTS = { voices: [], warned: {}, seq: 0, utter: null, audio: null };
+
+      function ttsStopOnline() {
+        if (TTS.audio) {
+          try {
+            TTS.audio.onended = null;
+            TTS.audio.onerror = null;
+            TTS.audio.pause();
+          } catch (e) {}
+          TTS.audio = null;
+        }
+      }
+
+      function ttsSpeakOnline(parts, langShort, seq) {
+        ttsStopOnline();
+        const tl = langShort === "ur" ? "ur" : "ar";
+        const failMsg = "اس ڈیوائس میں " + (tl === "ur" ? "اردو" : "عربی") +
+          " کی آواز نہیں ہے اور آن لائن آواز نہیں چلی۔ انٹرنیٹ چیک کریں یا ڈیوائس کی زبانوں کی سیٹنگ سے آواز انسٹال کریں";
+        let idx = 0;
+        const playNext = () => {
+          if (seq !== TTS.seq || idx >= parts.length) return;
+          const chunk = parts[idx];
+          const url = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=" + tl +
+            "&q=" + encodeURIComponent(chunk) +
+            "&total=" + parts.length + "&idx=" + idx + "&textlen=" + chunk.length;
+          idx++;
+          const audio = new Audio(url);
+          audio.preload = "auto";
+          try { audio.playbackRate = 0.9; } catch (e) {}
+          TTS.audio = audio;
+          audio.onended = () => {
+            if (seq !== TTS.seq) return;
+            TTS.audio = null;
+            playNext();
+          };
+          audio.onerror = () => {
+            if (seq !== TTS.seq) return;
+            if (idx === 1) showToast(failMsg);
+          };
+          const p = audio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {
+              if (seq !== TTS.seq) return;
+              if (idx === 1) showToast(failMsg);
+            });
+          }
+        };
+        playNext();
+      }
+      function ttsLoadVoices() {
+        if (!("speechSynthesis" in window)) return [];
+        try {
+          const v = window.speechSynthesis.getVoices();
+          if (v && v.length) TTS.voices = v;
+        } catch (e) {}
+        return TTS.voices;
+      }
+      if ("speechSynthesis" in window) {
+        ttsLoadVoices();
+        if (typeof window.speechSynthesis.addEventListener === "function") {
+          window.speechSynthesis.addEventListener("voiceschanged", ttsLoadVoices);
+        } else {
+          window.speechSynthesis.onvoiceschanged = ttsLoadVoices;
+        }
+      }
+
+      const TTS_MALE_HINTS = /\b(asad|naayf|hamed|maged|ahmed|ahmad|ali|hamza|omar|omer|yaser|shakir|raed|tarek|bassel|saleh|salem|khalid|majed|fahad|nasser|muhammad|mohammed|mohamed|bilal|usman|hasnain|shahid|waqar|zafar|irfan|adnan|kamal|rashid|yusuf|yousef|hassan|hussein|sami|karim|kareem|mohsin|male|danzil|david|mark|george|daniel|alex|james|ryan|eric|steffan|christopher|brian|roger|tom|thomas|paul|richard|matthew|michael|jason|tony|andrew|liam|william|guy|gordon|aaron)\b/i;
+      const TTS_FEMALE_HINTS = /\b(uzma|zariyah|salma|hoda|amany|zeina|laila|maryam|fatima|aisha|hala|sana|rawan|saima|nour|lulwa|basma|iman|rana|reem|dina|mona|heba|yasmin|nadia|sara|sarah|zoya|hira|saba|aria|jenny|zira|ana|michelle|samantha|susan|karen|serena|fiona|tessa|moira|victoria|allison|ava|emma|nova|clara|sonia|libby|maisie|natasha|kate|stephanie|melissa|female|woman|shaheen|safiya|amira|layla|rania|ghada|mariam|swara|kalpana|heera|madhur|google)\b/i;
+
+      function ttsVoiceGenderScore(name) {
+        const n = String(name || "");
+        if (/[\s(]male[\s)]/i.test(n) || /male voice/i.test(n)) return 25;
+        if (/[\s(]female[\s)]/i.test(n) || /female voice/i.test(n)) return -25;
+        if (TTS_MALE_HINTS.test(n)) return 25;
+        if (TTS_FEMALE_HINTS.test(n)) return -20;
+        return 0;
+      }
+
+      function ttsPickVoice(langCode, isEn) {
+        const voices = ttsLoadVoices();
+        if (!voices.length) return null;
+        const primary = String(langCode || "").toLowerCase();
+        const p2 = primary.slice(0, 2);
+        const tiers = [p2];
+        if (p2 === "ur") tiers.push("ar");
+        for (let t = 0; t < tiers.length; t++) {
+          const want = tiers[t];
+          let best = null;
+          let bestScore = -Infinity;
+          for (let i = 0; i < voices.length; i++) {
+            const v = voices[i];
+            if (!v || !v.lang) continue;
+            const vl = String(v.lang).toLowerCase().replace("_", "-");
+            if (vl.slice(0, 2) !== want) continue;
+            let score = 10;
+            if (vl === primary) score += 40;
+            else if (vl.slice(0, 2) === p2) score += 30;
+            if (v.localService) score += 8;
+            if (v.default) score += 2;
+            score += ttsVoiceGenderScore(v.name);
+            if (score > bestScore) {
+              bestScore = score;
+              best = v;
+            }
+          }
+          if (best) return { voice: best, matchedPrimary: want === p2 };
+        }
+        return null;
+      }
+
+      function ttsDetectLang(text, typeHint) {
+        const s = String(text || "");
+        const ur = (s.match(/[\u0679\u0688\u0691\u06BA\u06BE\u06C1\u06C3\u06D2\u06D3\u067E\u0686\u0698\u06AF\u06A9\u06CC\u06D4]/g) || []).length;
+        const ar = (s.match(/[\u0629\u0623\u0625\u0624\u0626\u0649\u0643\u064A]/g) || []).length;
+        if (typeHint === 0) return ur >= 2 && ar === 0 ? "ur-PK" : "ar-SA";
+        if (ur > 0 && ar === 0) return "ur-PK";
+        if (ar > 0 && ur === 0) return "ar-SA";
+        if (ur > ar) return "ur-PK";
+        if (ar > ur) return "ar-SA";
+        if (typeHint === 2) return "ur-PK";
+        return "ar-SA";
+      }
+
+      function ttsSplitText(text, maxLen) {
+        const s = String(text || "").replace(/\s+/g, " ").trim();
+        if (s.length <= maxLen) return s ? [s] : [];
+        const parts = [];
+        let rest = s;
+        while (rest.length > maxLen) {
+          const win = rest.slice(0, maxLen);
+          let cut = -1;
+          const m = win.match(/^[\s\S]*[\u06D4.!\u061F?\u060C,;:]/);
+          if (m && m[0].length > maxLen * 0.4) cut = m[0].length;
+          if (cut < 0) {
+            const sp = rest.lastIndexOf(" ", maxLen);
+            cut = sp > 0 ? sp : maxLen;
+          }
+          parts.push(rest.slice(0, cut).trim());
+          rest = rest.slice(cut).trim();
+        }
+        if (rest) parts.push(rest);
+        return parts.filter(Boolean);
+      }
+
+      function speakText(text, isEn, typeHint) {
+        if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
           showToast("یہ براؤزر صوتی تلفظ سپورٹ نہیں کرتا");
           return;
         }
-        window.speechSynthesis.cancel();
-        const utt = new SpeechSynthesisUtterance(text);
-        if (isEn) {
-          utt.lang = "en-US";
+        const clean = String(text || "").replace(/[\u0640\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, " ").replace(/\s+/g, " ").trim();
+        if (!clean) return;
+        const synth = window.speechSynthesis;
+        const langCode = isEn ? "en-US" : ttsDetectLang(clean, typeHint);
+        const parts = ttsSplitText(clean, 180);
+        if (!parts.length) return;
+        const seq = ++TTS.seq;
+        const wasBusy = !!(synth.speaking || synth.pending);
+        try { synth.cancel(); } catch (e) {}
+        ttsStopOnline();
+
+        const start = () => {
+          if (seq !== TTS.seq) return;
+          try { if (synth.paused) synth.resume(); } catch (e) {}
+          const picked = ttsPickVoice(langCode, isEn);
+          if (!TTS.voices.length) ttsLoadVoices();
+          const voice = picked ? picked.voice : null;
+          if (!voice && !isEn) {
+            if (!TTS.warned[langCode]) {
+              TTS.warned[langCode] = true;
+              const label = langCode.slice(0, 2) === "ur" ? "اردو" : "عربی";
+              showToast("اس ڈیوائس میں " + label + " کی آواز نہیں ملی؛ آن لائن آواز چلائی جا رہی ہے");
+            }
+            ttsSpeakOnline(parts, langCode.slice(0, 2), seq);
+            return;
+          }
+          if (!voice && !TTS.warned[langCode]) {
+            TTS.warned[langCode] = true;
+            showToast("اس ڈیوائس میں مناسب آواز نہیں ملی؛ ڈیفالٹ آواز استعمال ہوگی");
+          } else if (picked && !picked.matchedPrimary && !TTS.warned[langCode]) {
+            TTS.warned[langCode] = true;
+            showToast("اس ڈیوائس میں اردو کی آواز نہیں ملی؛ قریبی آواز استعمال ہوگی");
+          }
+          parts.forEach((part, idx) => {
+            const utt = new SpeechSynthesisUtterance(part);
+            if (voice) {
+              utt.voice = voice;
+              utt.lang = voice.lang || langCode;
+            } else {
+              utt.lang = langCode;
+            }
+            utt.rate = isEn ? 0.95 : 0.8;
+            utt.pitch = 1;
+            utt.volume = 1;
+            utt.onerror = (ev) => {
+              const err = ev && ev.error ? ev.error : "";
+              if (err === "canceled" || err === "interrupted" || seq !== TTS.seq) return;
+              if (idx === 0) {
+                showToast(err === "not-allowed" ? "تلفظ چلانے کی اجازت نہیں ملی؛ دوبارہ کلک کریں" : "آواز چلانے میں مسئلہ ہوا");
+              }
+            };
+            TTS.utter = utt;
+            try { synth.speak(utt); } catch (e) {
+              if (idx === 0) showToast("آواز نہیں چل سکی");
+            }
+          });
+        };
+
+        const begin = () => {
+          if (!TTS.voices.length) {
+            let waited = 0;
+            const onReady = () => {
+              if (seq !== TTS.seq || TTS.voices.length) return;
+              clearInterval(timer);
+              start();
+            };
+            const timer = setTimeout(onReady, 800);
+            try { window.speechSynthesis.addEventListener("voiceschanged", function h() { window.speechSynthesis.removeEventListener("voiceschanged", h); onReady(); }); } catch (e) {}
+            return;
+          }
+          start();
+        };
+
+        if (wasBusy) {
+          setTimeout(begin, 90);
         } else {
-          utt.lang = UR_ONLY_RE.test(text) ? "ur-PK" : "ar-SA";
+          begin();
         }
-        utt.rate = 0.95;
-        window.speechSynthesis.speak(utt);
       }
 
       function syncBookmarkButtons() {
@@ -5285,7 +5499,7 @@
           "</div>";
         el("wotdHead").onclick = () => openDetailModal(item);
         el("wotdDetailBtn").onclick = () => openDetailModal(item);
-        el("wotdSpeakBtn").onclick = () => speakText(item.head, false);
+        el("wotdSpeakBtn").onclick = () => speakText(item.head, false, item.type);
         el("wotdSaveBtn").onclick = () => toggleBookmark(item);
         el("wotdShareBtn").onclick = () => shareEntry(item);
         if (!state.lastQuery) box.classList.remove("hidden");
@@ -5755,7 +5969,7 @@
         el("flashSpeakBtn").addEventListener("click", () => {
           if (!state.flashPool.length) return;
           const cur = state.flashPool[state.flashIdx % state.flashPool.length];
-          speakText(cur.head, cur.type === 1);
+          speakText(cur.head, cur.type === 1, cur.type);
         });
         el("flashMarkKnownBtn").addEventListener("click", () => {
           if (!state.flashPool.length) return;
@@ -5905,7 +6119,7 @@
           if (state.activeModalEntry) copyEntry(state.activeModalEntry);
         });
         el("detailSpeakBtn").addEventListener("click", () => {
-          if (state.activeModalEntry) speakText(state.activeModalEntry.head, state.activeModalEntry.type === 1);
+          if (state.activeModalEntry) speakText(state.activeModalEntry.head, state.activeModalEntry.type === 1, state.activeModalEntry.type);
         });
         el("detailSaveBtn").addEventListener("click", () => {
           if (!state.activeModalEntry) return;
@@ -6191,6 +6405,6 @@
       loadDatabase();
     })();
   </script>
-  <script src="./pwa-register.js" defer></script>
+<script src="./pwa-register.js" defer></script>
 </body>
 </html>
