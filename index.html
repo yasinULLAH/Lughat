@@ -2,7 +2,11 @@
 <html lang="ur" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="مکتبۃ اللہ لغات">
   <title>مکتبۃ اللہ لغات | Maktabatullah Lughat — Advanced Dictionary Search Engine</title>
   <meta name="description" content="Maktabatullah Lughat: Offline-first trilingual Arabic, Urdu, and English dictionary search engine with regular expression, root search, diacritic folding, and synonym expansion.">
   <meta name="keywords" content="Maktabatullah, Lughat, Urdu Lughat, Arabic Lughat, English Urdu Dictionary, Regex Dictionary, Qamos ul Waheed, Misbah ul Lughat, Al Munjid, Feroz ul Lughat">
@@ -66,6 +70,31 @@
       --danger-soft: rgba(239, 68, 68, 0.12);
       --warning: #fbbf24;
       --warning-soft: rgba(245, 158, 11, 0.12);
+    }
+
+    [data-theme="sepia"] {
+      --bg: #f6f1e7;
+      --surface: #fdfaf3;
+      --surface-subtle: #efe7d8;
+      --surface-hover: #e5dac5;
+      --border: #dfd3be;
+      --border-strong: #c9b99e;
+      --text: #2c2116;
+      --text-secondary: #584634;
+      --text-muted: #7b6854;
+      --accent: #0f766e;
+      --accent-hover: #0d9488;
+      --accent-soft: #e6f4f1;
+      --accent-border: #8fd3c9;
+      --accent-text: #115e59;
+      --hl-bg: #fde68a;
+      --hl-text: #6b3a08;
+      --hl2-bg: #bfdbfe;
+      --hl2-text: #1e3a8a;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
     }
 
     [data-script="naskh"] {
@@ -1274,7 +1303,537 @@
       }
     }
 
+    /* === Enhanced Native Mobile-First UX & New Modules === */
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-view:not(.hidden) {
+      animation: tabFadeIn 0.16s ease-out;
+    }
+
+    button:active:not(:disabled), .scope-pill:active, .alpha-btn:active, .card-btn:active, .vkey:active {
+      transform: scale(0.97);
+    }
+
+    .net-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .net-dot.offline {
+      background: var(--warning);
+    }
+
+    .autocomplete-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .autocomplete-list {
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 0;
+      left: 0;
+      z-index: 60;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+
+    .autocomplete-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: right;
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background 0.12s;
+    }
+
+    .autocomplete-item:hover, .autocomplete-item.ac-active {
+      background: var(--accent-soft);
+    }
+
+    .ac-head {
+      font-family: var(--font-ur);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 55%;
+    }
+
+    .ac-body {
+      font-family: var(--font-ur);
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    .active-filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .active-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+    }
+
+    .active-filter-chip button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .wotd-card {
+      background: linear-gradient(135deg, var(--accent-soft) 0%, var(--surface) 72%);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .wotd-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .entry-head-click {
+      cursor: pointer;
+      transition: color 0.12s;
+    }
+
+    .entry-head-click:hover {
+      color: var(--accent);
+    }
+
+    .card-btn.compared {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .study-mode-tabs {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .study-mode-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .study-mode-btn.active {
+      background: var(--surface);
+      color: var(--accent-text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .mastery-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .mastery-track {
+      flex: 1;
+      height: 7px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .mastery-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: right;
+      padding: 11px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ur);
+      font-size: 16px;
+      line-height: 1.85;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .quiz-option.correct {
+      border-color: #16a34a;
+      background: rgba(22, 163, 74, 0.14);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .quiz-option.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .saved-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .compare-col {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    .bottom-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 110;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      backdrop-filter: blur(2px);
+    }
+
+    .bottom-sheet {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      width: 100%;
+      max-width: 560px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 10px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -10px 36px rgba(15, 23, 42, 0.22);
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .sheet-tile {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius-lg);
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .sheet-tile.active, .sheet-tile:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .filter-clear-btn {
+      position: absolute;
+      left: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .filter-clear-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    @media (max-width: 820px) {
+      body {
+        padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+      }
+      .topbar-inner {
+        height: 54px;
+        padding: 0 12px;
+        flex-wrap: nowrap;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .nav-tabs {
+        display: none !important;
+      }
+      .container {
+        padding: 12px 12px 24px;
+      }
+      .panel {
+        padding: 12px;
+        border-radius: 14px;
+      }
+      .scope-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+      }
+      .scope-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .scope-pill {
+        flex-shrink: 0;
+        scroll-snap-align: start;
+        min-height: 38px;
+        border-radius: 999px;
+        padding: 6px 14px;
+      }
+      .history-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .history-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .history-chip, .history-label {
+        flex-shrink: 0;
+      }
+      .search-input {
+        min-height: 48px;
+        font-size: 17px;
+        border-radius: 12px;
+      }
+      .btn-primary {
+        min-height: 46px;
+        border-radius: 12px;
+      }
+      .entry-card {
+        padding: 13px 14px;
+        border-radius: 14px;
+      }
+      .card-btn {
+        width: 36px;
+        height: 36px;
+      }
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 75;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
+      }
+      .mnav-btn {
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 4px 2px;
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 600;
+        position: relative;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mnav-pill {
+        width: 48px;
+        height: 28px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.18s, color 0.18s;
+      }
+      .mnav-btn.active {
+        color: var(--accent-text);
+      }
+      .mnav-btn.active .mnav-pill {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .mnav-badge {
+        position: absolute;
+        top: 1px;
+        left: calc(50% - 22px);
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 10px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        direction: ltr;
+      }
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal {
+        border-radius: 22px 22px 0 0;
+        max-width: 100%;
+        max-height: 92vh;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .scroll-top-btn {
+        bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+        right: 14px;
+        width: 44px;
+        height: 44px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+      }
+      .toast {
+        bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+        left: 12px;
+        right: 12px;
+        text-align: center;
+      }
+      .footer {
+        padding-bottom: 18px;
+      }
+    }
+
     @media print {
+      .mobile-bottom-nav, .bottom-sheet-backdrop, .active-filters-bar, .wotd-card {
+        display: none !important;
+      }
       .topbar, .scope-bar, .search-panel-controls, .results-toolbar, .entry-actions, .load-more-wrap, .scroll-top-btn, .footer, .toast, .modal-backdrop {
         display: none !important;
       }
@@ -1317,11 +1876,14 @@
       </nav>
 
       <div class="topbar-actions">
+        <span class="net-dot" id="netStatusDot" title="آن لائن / آف لائن حالت"></span>
         <button class="icon-btn hidden" id="installPwaBtn" type="button" title="ایپ انسٹال کریں (Install PWA)">نصب</button>
+        <button class="icon-btn" id="openCompareBtn" type="button" title="الفاظ کا موازنہ (Compare Words)">⚖ <span id="compareCountBadge" class="hidden" style="font-size:11px;font-weight:700;">0</span></button>
         <button class="icon-btn" id="fontDownBtn" type="button" title="فونٹ چھوٹا کریں">A-</button>
         <button class="icon-btn" id="fontUpBtn" type="button" title="فونٹ بڑا کریں">A+</button>
         <button class="icon-btn" id="scriptToggleBtn" type="button" title="خط تبدیل کریں (نستعلیق / نسخ)">خط</button>
-        <button class="icon-btn" id="themeToggleBtn" type="button" title="تھیم تبدیل کریں (Dark / Light)">
+        <button class="icon-btn" id="fullscreenToggleBtn" type="button" title="فل اسکرین (Fullscreen)">⛶</button>
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="تھیم تبدیل کریں (Light / Sepia / Dark)">
           <span id="themeIcon">☾</span>
         </button>
       </div>
@@ -1359,15 +1921,18 @@
         </div>
 
         <div class="search-grid">
-          <div class="search-input-wrap">
-            <span class="input-icon-right">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            </span>
-            <input type="text" id="txt" class="search-input" dir="auto" autocomplete="off" autofocus placeholder="تلاش یہاں سے شروع کریں (مثال: علم، کتاب&حکمت، زقوم، book)...">
-            <span class="input-actions-left">
-              <button type="button" id="clearSearchBtn" class="clear-btn hidden" title="صاف کریں">×</button>
-              <span class="kbd-hint">/</span>
-            </span>
+          <div class="autocomplete-wrap">
+            <div class="search-input-wrap">
+              <span class="input-icon-right">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+              <input type="text" id="txt" class="search-input" dir="auto" autocomplete="off" autofocus aria-autocomplete="list" aria-controls="autocompleteList" placeholder="تلاش یہاں سے شروع کریں (مثال: علم، کتاب&حکمت، زقوم، book)...">
+              <span class="input-actions-left">
+                <button type="button" id="clearSearchBtn" class="clear-btn hidden" title="صاف کریں" aria-label="تلاش صاف کریں">×</button>
+                <span class="kbd-hint">/</span>
+              </span>
+            </div>
+            <div id="autocompleteList" class="autocomplete-list hidden" role="listbox"></div>
           </div>
           <button type="button" id="searchBtn" class="btn btn-primary">تلاش کریں</button>
         </div>
@@ -1377,7 +1942,8 @@
             <span class="input-icon-right">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
             </span>
-            <input type="text" id="txtR" class="filter-input" dir="auto" disabled placeholder="تلاش شدہ نتائج کو مزید فلٹر کریں...">
+            <input type="text" id="txtR" class="filter-input" style="padding-left:32px;" dir="auto" disabled placeholder="تلاش شدہ نتائج کو مزید فلٹر کریں...">
+            <button type="button" id="clearFilterBtn" class="filter-clear-btn hidden" title="فلٹر صاف کریں" aria-label="فلٹر صاف کریں">×</button>
           </div>
 
           <select id="matchMode" class="select-control" title="تلاش کا انداز">
@@ -1466,8 +2032,10 @@
         <div id="historyBar" class="history-bar"></div>
       </div>
 
+      <div id="activeFiltersBar" class="active-filters-bar hidden"></div>
       <div id="queryErrorBanner" class="error-banner hidden"></div>
       <div id="queryHintBanner" class="hint-banner hidden"></div>
+      <div id="wotdContainer" class="hidden"></div>
 
       <div id="resultsToolbar" class="results-toolbar hidden">
         <div class="results-stats">
@@ -1516,6 +2084,15 @@
           </div>
         </div>
         <div id="alphaGrid" class="alpha-grid"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center;">
+          <input type="text" id="browseFilterInput" class="input-ctrl ur" style="flex:1;min-width:180px;" dir="auto" placeholder="منتخب حرف کے اندر الفاظ فلٹر کریں (مثلاً: است)...">
+          <select id="browseScopeSelect" class="select-control" title="زمرہ منتخب کریں">
+            <option value="all">تمام لغات</option>
+            <option value="ar_ur">عربی / اردو</option>
+            <option value="en_ur">انگریزی اردو</option>
+            <option value="pdf">کتب حوالہ جات (PDF)</option>
+          </select>
+        </div>
         <div id="browseStats" style="font-size:13px;color:var(--text-secondary);margin-bottom:10px;"></div>
         <div id="browseResults" class="results-list"></div>
         <div id="browseMoreWrap" class="load-more-wrap hidden">
@@ -1529,11 +2106,24 @@
         <div class="panel">
           <h2 style="margin:0 0 6px;font-size:18px;">تلاشِ جذر / ثلاثی مادہ (Arabic Root Finder)</h2>
           <p style="margin:0 0 12px;font-size:13px;color:var(--text-secondary);">عربی حروفِ اصلی (مثلاً: <span class="example-chip" data-root="کتب">کتب</span> <span class="example-chip" data-root="علم">علم</span> <span class="example-chip" data-root="حمد">حمد</span> <span class="example-chip" data-root="نصر">نصر</span>) درج کریں تاکہ اس مادہ سے بننے والے تمام مشتقات (اسم، فعل، صیغے) تلاش ہوں۔</p>
-          <div style="display:flex;gap:8px;margin-bottom:12px;">
-            <input type="text" id="rootInput" class="input-ctrl ur" dir="rtl" placeholder="تین یا چار حروف لکھیں (مثلاً: ک ت ب یا کتب)...">
+          <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+            <input type="text" id="rootInput" class="input-ctrl ur" style="flex:1;min-width:160px;" dir="rtl" placeholder="تین یا چار حروف لکھیں (مثلاً: ک ت ب یا کتب)...">
             <button type="button" id="rootSearchBtn" class="btn btn-primary" style="min-height:38px;">جذر تلاش</button>
           </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <select id="rootScopeMode" class="select-control" style="min-height:32px;font-size:12px;">
+              <option value="head">صرف عنوان / لفظ میں</option>
+              <option value="full">مکمل متن و تشریح میں</option>
+            </select>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span id="rootStats" style="font-size:12px;color:var(--text-muted);"></span>
+              <button type="button" id="rootOpenInSearchBtn" class="btn btn-sm hidden">تلاش ٹیب میں کھولیں</button>
+            </div>
+          </div>
           <div id="rootResults" class="results-list"></div>
+          <div id="rootMoreWrap" class="load-more-wrap hidden">
+            <button type="button" id="rootMoreBtn" class="btn btn-sm">مزید مشتقات دکھائیں</button>
+          </div>
         </div>
 
         <div class="panel">
@@ -1585,31 +2175,70 @@
               <button type="button" class="btn btn-sm" id="exportBookmarksBtn">برآمد (JSON)</button>
             </div>
           </div>
+          <div class="saved-subtabs" id="savedSubtabs">
+            <button type="button" class="scope-pill active" data-saved-view="bookmarks">محفوظ الفاظ</button>
+            <button type="button" class="scope-pill" data-saved-view="notes">نوٹ والے</button>
+            <button type="button" class="scope-pill" data-saved-view="custom">ذاتی لغت</button>
+          </div>
           <input type="text" id="savedFilterInput" class="input-ctrl" style="margin-bottom:10px;" placeholder="محفوظ الفاظ میں تلاش کریں...">
           <div id="savedList" class="results-list"></div>
         </div>
 
         <div class="panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
             <div>
-              <h2 style="margin:0;font-size:18px;">ذخیرہ الفاظ کی مشق (Flashcard Study)</h2>
-              <div style="font-size:12px;color:var(--text-muted);">کارڈ پر کلک کر کے معنی دیکھیں</div>
+              <h2 style="margin:0;font-size:18px;">ذخیرہ الفاظ کی مشق (Study &amp; Quiz)</h2>
+              <div style="font-size:12px;color:var(--text-muted);">فلیش کارڈز یا 4-آپشن کوئز کے ذریعے مشق کریں</div>
             </div>
-            <select id="flashSourceSelect" class="select-control" style="min-height:32px;font-size:12px;">
-              <option value="saved">محفوظ الفاظ سے</option>
-              <option value="random">لغت سے تصادفی</option>
-            </select>
-          </div>
-          <div id="flashcardBox" class="flashcard">
-            <div id="flashWord" class="flashcard-word">مشق شروع کریں</div>
-            <div id="flashMeaning" class="flashcard-meaning hidden"></div>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span id="flashCounter" class="badge-count">0 / 0</span>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="btn btn-sm" id="flashFlipBtn">معنی دکھائیں</button>
-              <button type="button" class="btn btn-sm" id="flashNextBtn">اگلا لفظ</button>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <div class="study-mode-tabs">
+                <button type="button" class="study-mode-btn active" id="studyModeFlashBtn">فلیش کارڈ</button>
+                <button type="button" class="study-mode-btn" id="studyModeQuizBtn">کوئز مشق</button>
+              </div>
+              <select id="flashSourceSelect" class="select-control" style="min-height:32px;font-size:12px;">
+                <option value="saved">محفوظ الفاظ سے</option>
+                <option value="random">لغت سے تصادفی</option>
+              </select>
             </div>
+          </div>
+
+          <div id="flashStudyPane">
+            <div class="mastery-bar-wrap">
+              <span id="flashMasteryLabel">یاد شدہ: 0 / 0</span>
+              <div class="mastery-track"><div class="mastery-fill" id="flashMasteryFill"></div></div>
+            </div>
+            <div id="flashcardBox" class="flashcard">
+              <div id="flashWord" class="flashcard-word">مشق شروع کریں</div>
+              <div id="flashMeaning" class="flashcard-meaning hidden"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <span id="flashCounter" class="badge-count">0 / 0</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" id="flashSpeakBtn" title="تلفظ سنیں">🔊</button>
+                <button type="button" class="btn btn-sm" id="flashShuffleBtn" title="بے ترتیب کریں">🔀</button>
+                <button type="button" class="btn btn-sm" id="flashPrevBtn">پچھلا</button>
+                <button type="button" class="btn btn-sm" id="flashFlipBtn">معنی دکھائیں</button>
+                <button type="button" class="btn btn-sm" id="flashNextBtn">اگلا لفظ</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="flashMarkKnownBtn" style="border-color:var(--accent-border);color:var(--accent-text);background:var(--accent-soft);">✓ یاد ہو گیا</button>
+              <button type="button" class="btn btn-sm" id="flashMarkReviewBtn">↻ دوبارہ مشق</button>
+            </div>
+          </div>
+
+          <div id="quizStudyPane" class="hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <span class="badge-count" id="quizScoreBadge">Score: 0 / 0</span>
+              <span class="badge-count" id="quizStreakBadge">Streak: 0</span>
+              <button type="button" class="btn btn-sm" id="quizNewBtn">نیا سوال</button>
+            </div>
+            <div style="padding:14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);text-align:center;">
+              <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">درست معنی منتخب کریں:</div>
+              <div id="quizPromptWord" class="flashcard-word" style="font-size:24px;">—</div>
+            </div>
+            <div id="quizOptions" class="quiz-options"></div>
+            <div id="quizFeedback" style="font-size:13px;min-height:22px;text-align:center;color:var(--text-secondary);"></div>
           </div>
         </div>
       </div>
@@ -1659,6 +2288,33 @@
               <input type="file" id="restoreAllInput" accept=".json" class="hidden">
             </label>
             <button type="button" class="btn btn-sm btn-danger" id="clearHistoryAllBtn">تلاش کی تاریخ صاف کریں</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="panel">
+          <h2 style="margin:0 0 10px;font-size:18px;">ظاہری شکل و مطالعہ (Appearance &amp; Reading)</h2>
+          <div style="margin-bottom:12px;">
+            <div class="field-label">تھیم منتخب کریں</div>
+            <div class="theme-pills">
+              <button type="button" class="scope-pill theme-choice-btn" data-theme-choice="light">☀ روشن (Light)</button>
+              <button type="button" class="scope-pill theme-choice-btn" data-theme-choice="sepia">📜 کاغذی (Sepia)</button>
+              <button type="button" class="scope-pill theme-choice-btn" data-theme-choice="dark">☾ تاریک (Dark)</button>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);">
+            کی بورڈ شارٹ کٹس: <code class="mono">/</code> یا <code class="mono">Ctrl+K</code> (تلاش)، <code class="mono">Esc</code> (بند کریں)، فلیش کارڈ میں <code class="mono">Space</code> (پلٹیں) اور <code class="mono">←/→</code> (اگلا/پچھلا)۔
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 style="margin:0 0 10px;font-size:18px;">ذاتی مطالعہ خلاصہ (Study Summary)</h2>
+          <div id="studyAnalyticsBox" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:13px;">
+            <div class="stat-card" style="padding:10px;"><div class="stat-label">محفوظ الفاظ</div><div class="stat-value" style="font-size:18px;" id="anaBookmarks">0</div></div>
+            <div class="stat-card" style="padding:10px;"><div class="stat-label">ذاتی الفاظ</div><div class="stat-value" style="font-size:18px;" id="anaCustom">0</div></div>
+            <div class="stat-card" style="padding:10px;"><div class="stat-label">یاد شدہ کارڈز</div><div class="stat-value" style="font-size:18px;" id="anaMastered">0</div></div>
+            <div class="stat-card" style="padding:10px;"><div class="stat-label">کسٹم مترادفات</div><div class="stat-value" style="font-size:18px;" id="anaSynonyms">0</div></div>
           </div>
         </div>
       </div>
@@ -1740,8 +2396,11 @@
         <button type="button" class="icon-btn" id="closeDetailModalBtn">×</button>
       </div>
       <div class="modal-body" id="detailModalBody"></div>
-      <div class="modal-footer">
+      <div class="modal-footer" style="flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" id="detailRootBtn">جذر تلاش</button>
+        <button type="button" class="btn btn-sm" id="detailCompareBtn">موازنہ</button>
         <button type="button" class="btn btn-sm" id="detailSpeakBtn">تلفظ سنیں</button>
+        <button type="button" class="btn btn-sm" id="detailShareBtn">شیئر</button>
         <button type="button" class="btn btn-sm" id="detailCopyBtn">کاپی کریں</button>
         <button type="button" class="btn btn-sm" id="detailSaveBtn">محفوظ کریں</button>
       </div>
@@ -1751,7 +2410,7 @@
   <div id="customEntryModal" class="modal-backdrop hidden">
     <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-header">
-        <div class="modal-title">ذاتی لغت میں نیا لفظ شامل کریں</div>
+        <div class="modal-title" id="customModalTitle">ذاتی لغت میں نیا لفظ شامل کریں</div>
         <button type="button" class="icon-btn" id="closeCustomModalBtn">×</button>
       </div>
       <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
@@ -1773,6 +2432,73 @@
 
   <button type="button" id="scrollTopBtn" class="scroll-top-btn" title="اوپر جائیں">↑</button>
   <div id="toast" class="toast"></div>
+
+  <div id="compareModal" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" style="max-width:860px;">
+      <div class="modal-header">
+        <div class="modal-title">الفاظ کا موازنہ (Word Comparison)</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="btn btn-sm btn-danger" id="clearCompareBtn">سب صاف کریں</button>
+          <button type="button" class="icon-btn" id="closeCompareModalBtn">×</button>
+        </div>
+      </div>
+      <div class="modal-body" id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <div id="moreSheetBackdrop" class="bottom-sheet-backdrop hidden">
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-label="مزید اختیارات">
+      <div class="sheet-handle"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong style="font-size:15px;">مزید مینو و ترتیبات</strong>
+        <button type="button" class="icon-btn" id="closeMoreSheetBtn">×</button>
+      </div>
+      <div class="sheet-grid">
+        <button type="button" class="sheet-tile" data-sheet-tab="books">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>کتبِ لغت</span>
+        </button>
+        <button type="button" class="sheet-tile" data-sheet-tab="settings">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>ترتیبات و ڈیٹا</span>
+        </button>
+        <button type="button" class="sheet-tile" data-sheet-tab="guide">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>رہنمائی</span>
+        </button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:10px;border-top:1px solid var(--border);">
+        <button type="button" class="btn btn-sm" id="sheetCompareBtn">⚖ الفاظ کا موازنہ</button>
+        <button type="button" class="btn btn-sm" id="sheetAddCustomBtn">+ ذاتی لفظ شامل کریں</button>
+        <button type="button" class="btn btn-sm" id="sheetThemeBtn">تھیم تبدیل کریں</button>
+        <button type="button" class="btn btn-sm" id="sheetScriptBtn">خط: نستعلیق / نسخ</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile Bottom Navigation">
+    <button type="button" class="mnav-btn active" data-mtab="search">
+      <span class="mnav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+      <span>تلاش</span>
+    </button>
+    <button type="button" class="mnav-btn" data-mtab="browse">
+      <span class="mnav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M3 12h12"/><path d="M3 18h8"/></svg></span>
+      <span>حروف</span>
+    </button>
+    <button type="button" class="mnav-btn" data-mtab="roots">
+      <span class="mnav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg></span>
+      <span>جذر</span>
+    </button>
+    <button type="button" class="mnav-btn" data-mtab="saved">
+      <span class="mnav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+      <span class="mnav-badge hidden" id="mobileSavedBadge">0</span>
+      <span>ذخیرہ</span>
+    </button>
+    <button type="button" class="mnav-btn" id="mobileMoreBtn">
+      <span class="mnav-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></span>
+      <span>مزید</span>
+    </button>
+  </nav>
 
   <footer class="footer">
     Created by: <strong>Yasin Ullah</strong> – Bannu Software Solutions ·
@@ -1834,6 +2560,21 @@
         flashIdx: 0,
         flashFlipped: false,
         activeModalEntry: null,
+        editingCustomIdx: -1,
+        savedView: "bookmarks",
+        browseScope: "all",
+        rootMatches: [],
+        rootRendered: 0,
+        masteredSet: new Set(),
+        compareList: [],
+        quizScore: 0,
+        quizTotal: 0,
+        quizStreak: 0,
+        quizAnswered: false,
+        acIndex: -1,
+        acItems: [],
+        engAutoEnabled: false,
+        prevEngBeforeScope: false,
         dbReady: false
       };
 
@@ -2116,7 +2857,19 @@
         el("searchBtn").disabled = false;
         el("txt").placeholder = DEFAULT_PLACEHOLDER;
         document.title = DEFAULT_TITLE;
-        showDiscovery();
+        renderWordOfTheDay();
+        if (state.activeTab === "browse") {
+          state.browseLoaded = true;
+          renderBrowseAlphabet();
+        } else if (state.activeTab === "saved") {
+          renderSavedTab(true);
+        }
+        if (el("txt").value.trim()) {
+          executeSearch();
+        } else {
+          showDiscovery();
+        }
+        updateAnalyticsUI();
       }
 
       function indexDatabaseAsync(rawText, stageLabel, silent, onDone) {
@@ -2418,12 +3171,20 @@
         return { text: mapped.join(""), translated: changed };
       }
 
+      function isInsideCharClass(str, idx) {
+        let inClass = false;
+        for (let i = 0; i < idx; i++) {
+          if (str[i] === "\\") { i++; continue; }
+          if (str[i] === "[" && !inClass) inClass = true;
+          else if (str[i] === "]" && inClass) inClass = false;
+        }
+        return inClass;
+      }
+
       function expandSynonymsInPattern(pattern, ignoreDiacritics) {
         if (!state.synonymMap.size) return pattern;
         return pattern.replace(/[\u0600-\u06FF]+/g, (word, offset, fullStr) => {
-          const prevChar = offset > 0 ? fullStr[offset - 1] : "";
-          const nextChar = offset + word.length < fullStr.length ? fullStr[offset + word.length] : "";
-          if (prevChar === "[" || nextChar === "]") return word;
+          if (isInsideCharClass(fullStr, offset)) return word;
           const key = ignoreDiacritics ? normalizeText(word) : word;
           const syns = state.synonymMap.get(key) || state.synonymMap.get(word);
           if (!syns || syns.size <= 1) return word;
@@ -2496,7 +3257,6 @@
           const cleanRoot = normalizeText(query).replace(/[\s\-_]+/g, "");
           if (!cleanRoot) return null;
           const chars = cleanRoot.split("").map((c) => escapeRegex(c));
-          const pat = "\\b[^\\s]*" + chars.join("[^\\s]*") + "[^\\s]*\\b";
           const regex = new RegExp(chars.join("[^\\s]*"), "i");
           const hlRegex = new RegExp("[^\\s]*" + chars.join("[^\\s]*") + "[^\\s]*", "i");
           return {
@@ -2551,26 +3311,33 @@
           }
 
           const hasTopWhitespace = /\s/.test(part);
+          const wordBoundaryWrap = (w) => "(?:^|[\\s،؛:۔\\(\\)\\[\\]\"'])(" + w + ")(?=$|[\\s،؛:۔\\(\\)\\[\\]\"'])";
           if (ignoreOrder && hasTopWhitespace && !/[|()]/.test(part)) {
             const words = part.split(/\s+/).filter(Boolean);
-            const lookaheads = words.map((w) => "(?=.*" + w + ")").join("");
+            const lookaheads = words.map((w) => {
+              const core = matchMode === "exact" ? wordBoundaryWrap(w) : w;
+              return "(?=.*" + core + ")";
+            }).join("");
             clauses.push(new RegExp(lookaheads, "i"));
             for (let w = 0; w < words.length; w++) {
-              highlightRegexes.push(new RegExp(words[w], "i"));
+              try {
+                highlightRegexes.push(new RegExp(words[w], "i"));
+              } catch (e) {}
             }
           } else {
             let patternStr = part.replace(/\s+/g, ".*");
             if (matchMode === "starts") {
               patternStr = "^(?:" + patternStr + ")";
             } else if (matchMode === "exact") {
-              patternStr = "(?:^|[\\s،؛:۔\\(\\)\\[\\]\"'])(" + patternStr + ")(?=$|[\\s،؛:۔\\(\\)\\[\\]\"'])";
+              patternStr = wordBoundaryWrap(patternStr);
             }
             const regex = new RegExp(patternStr, "i");
             clauses.push(regex);
-            const hlParts = part.split(".*").filter(Boolean);
-            for (let h = 0; h < hlParts.length; h++) {
+            const rawTokens = part.split(/\s+/).filter(Boolean);
+            const hlTokens = rawTokens.length > 1 && !/[()]/.test(part) ? rawTokens : [patternStr];
+            for (let h = 0; h < hlTokens.length; h++) {
               try {
-                highlightRegexes.push(new RegExp(hlParts[h], "i"));
+                highlightRegexes.push(new RegExp(hlTokens[h], "i"));
               } catch (e) {}
             }
           }
@@ -2673,8 +3440,11 @@
         state.lastCompiled = compiled;
 
         el("discoverHeader").classList.add("hidden");
+        el("wotdContainer").classList.add("hidden");
         el("resultsToolbar").classList.remove("hidden");
         el("searchTimeBadge").textContent = elapsed + " ms";
+        hideAutocomplete();
+        renderActiveFiltersBar();
 
         applySecondaryFilter(false);
       }
@@ -2683,7 +3453,10 @@
 
       function sortMatches(arr, compiled) {
         const mode = el("sortMode").value;
-        if (mode === "default") return;
+        if (mode === "default") {
+          arr.sort((a, b) => a.id - b.id);
+          return;
+        }
         if (mode === "alpha") {
           arr.sort((a, b) => UR_COLLATOR ? UR_COLLATOR.compare(a.head, b.head) : (a.head < b.head ? -1 : a.head > b.head ? 1 : 0));
           return;
@@ -2765,11 +3538,11 @@
         const ranges = [];
         const hasRegexes = (regexes && regexes.length) || extraRegex;
         if (hasRegexes) {
-          const normInfo = ignoreDiacritics ? normalizeWithMap(originalText) : null;
-          const target = normInfo ? normInfo.norm : originalText;
+          const normInfo = (ignoreDiacritics || extraRegex) ? normalizeWithMap(originalText) : null;
 
-          function collectRanges(regexList, cls) {
+          function collectRanges(regexList, cls, useNormalized) {
             if (!regexList) return;
+            const target = useNormalized && normInfo ? normInfo.norm : originalText;
             for (let r = 0; r < regexList.length; r++) {
               const rx = regexList[r];
               if (!rx) continue;
@@ -2785,8 +3558,8 @@
                   }
                   const startNorm = m.index;
                   const endNorm = m.index + m[0].length;
-                  const origStart = normInfo ? normInfo.map[startNorm] : startNorm;
-                  const origEnd = normInfo ? normInfo.map[endNorm] : endNorm;
+                  const origStart = useNormalized && normInfo ? normInfo.map[startNorm] : startNorm;
+                  const origEnd = useNormalized && normInfo ? normInfo.map[endNorm] : endNorm;
                   if (origEnd > origStart) {
                     ranges.push({ start: origStart, end: origEnd, cls });
                   }
@@ -2795,8 +3568,8 @@
             }
           }
 
-          collectRanges(regexes, "hl");
-          if (extraRegex) collectRanges([extraRegex], "hl-filter");
+          collectRanges(regexes, "hl", ignoreDiacritics);
+          if (extraRegex) collectRanges([extraRegex], "hl-filter", true);
         }
 
         ranges.sort((a, b) => a.start - b.start || b.end - a.end);
@@ -2882,27 +3655,42 @@
           metaHtml += "<span class='meta-tag'>ذاتی لفظ</span>";
         }
 
-        const headClass = item.type === 1 ? "entry-head is-ltr" : (headIsAr ? "entry-head is-ar" : "entry-head");
+        const headClass = (item.type === 1 ? "entry-head is-ltr" : (headIsAr ? "entry-head is-ar" : "entry-head")) + " entry-head-click";
+        const isCompared = state.compareList.some((c) => c.raw === item.raw);
 
         card.innerHTML =
           "<div class='entry-top'>" +
             "<div class='entry-content'>" +
-              "<div class='" + headClass + "' dir='auto'>" + headHtml + "</div>" +
+              "<div class='" + headClass + "' dir='auto' title='تفصیل کے لیے کلک کریں'>" + headHtml + "</div>" +
               (bodyHtml ? "<div class='entry-body' dir='auto'>" + bodyHtml + "</div>" : "") +
               "<div class='entry-meta'>" + metaHtml + "</div>" +
             "</div>" +
             "<div class='entry-actions'>" +
-              "<button type='button' class='card-btn' data-action='copy' title='کاپی کریں'>" +
+              "<button type='button' class='card-btn' data-action='speak' title='تلفظ سنیں' aria-label='تلفظ سنیں'>" +
+                "<svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'/><path d='M15.54 8.46a5 5 0 0 1 0 7.07'/></svg>" +
+              "</button>" +
+              "<button type='button' class='card-btn' data-action='copy' title='کاپی کریں' aria-label='کاپی کریں'>" +
                 "<svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><rect x='9' y='9' width='13' height='13' rx='2'/><path d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/></svg>" +
               "</button>" +
-              "<button type='button' class='card-btn" + (isSaved ? " saved" : "") + "' data-action='save' title='محفوظ کریں'>" +
+              "<button type='button' class='card-btn' data-action='share' title='شیئر کریں' aria-label='شیئر کریں'>" +
+                "<svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='18' cy='5' r='3'/><circle cx='6' cy='12' r='3'/><circle cx='18' cy='19' r='3'/><line x1='8.59' y1='13.51' x2='15.42' y2='17.49'/><line x1='15.41' y1='6.51' x2='8.59' y2='10.49'/></svg>" +
+              "</button>" +
+              "<button type='button' class='card-btn" + (isCompared ? " compared" : "") + "' data-action='compare' title='موازنہ میں شامل کریں' aria-label='موازنہ'>" +
+                "<svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M16 3h5v5'/><path d='M8 3H3v5'/><path d='M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3'/><path d='m15 9 6-6'/></svg>" +
+              "</button>" +
+              "<button type='button' class='card-btn" + (isSaved ? " saved" : "") + "' data-action='save' data-bm-key='" + escapeHtml(item.raw) + "' title='محفوظ کریں' aria-label='محفوظ کریں'>" +
                 "<svg width='15' height='15' viewBox='0 0 24 24' fill='" + (isSaved ? "currentColor" : "none") + "' stroke='currentColor' stroke-width='2'><path d='m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/></svg>" +
               "</button>" +
-              "<button type='button' class='card-btn' data-action='detail' title='تفصیل دیکھیں'>" +
+              "<button type='button' class='card-btn' data-action='detail' title='تفصیل دیکھیں' aria-label='تفصیل دیکھیں'>" +
                 "<svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><path d='M12 16v-4'/><path d='M12 8h.01'/></svg>" +
               "</button>" +
             "</div>" +
           "</div>";
+
+        const headClickEl = card.querySelector(".entry-head-click");
+        if (headClickEl) {
+          headClickEl.addEventListener("click", () => openDetailModal(item));
+        }
 
         const pdfBtn = card.querySelector(".pdf-link");
         if (pdfBtn) {
@@ -2912,12 +3700,14 @@
         card.querySelectorAll(".card-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             const act = btn.getAttribute("data-action");
-            if (act === "copy") copyEntry(item);
-            else if (act === "save") {
+            if (act === "speak") speakText(item.head, item.type === 1);
+            else if (act === "copy") copyEntry(item);
+            else if (act === "share") shareEntry(item);
+            else if (act === "compare") {
+              toggleCompareItem(item);
+              btn.classList.toggle("compared", state.compareList.some((c) => c.raw === item.raw));
+            } else if (act === "save") {
               toggleBookmark(item);
-              const nowSaved = state.bookmarks.has(item.raw);
-              btn.classList.toggle("saved", nowSaved);
-              btn.querySelector("svg").setAttribute("fill", nowSaved ? "currentColor" : "none");
             } else if (act === "detail") {
               openDetailModal(item);
             }
@@ -2959,8 +3749,10 @@
       function showDiscovery() {
         if (!state.dbReady || !state.entries.length) return;
         el("discoverHeader").classList.remove("hidden");
+        if (el("wotdContainer").innerHTML) el("wotdContainer").classList.remove("hidden");
         el("resultsToolbar").classList.add("hidden");
         el("loadMoreWrap").classList.add("hidden");
+        renderActiveFiltersBar();
 
         const container = el("div");
         container.innerHTML = "";
@@ -3026,6 +3818,17 @@
         document.body.removeChild(ta);
       }
 
+      function shareEntry(item) {
+        const ref = item.bookFile ? " [" + item.bookFile + " صفحہ " + item.page + "]" : "";
+        const text = (item.body ? item.head + "\n" + item.body : item.head + ref) + "\n— مکتبۃ اللہ لغات";
+        if (navigator.share) {
+          navigator.share({ title: item.head, text }).catch(() => {});
+        } else {
+          copyEntry({ head: item.head, body: (item.body || ref) + " — مکتبۃ اللہ لغات" });
+          showToast("شیئرنگ کے لیے متن کاپی ہو گیا");
+        }
+      }
+
       function speakText(text, isEn) {
         if (!("speechSynthesis" in window)) {
           showToast("یہ براؤزر صوتی تلفظ سپورٹ نہیں کرتا");
@@ -3033,8 +3836,48 @@
         }
         window.speechSynthesis.cancel();
         const utt = new SpeechSynthesisUtterance(text);
-        utt.lang = isEn ? "en-US" : "ar-SA";
+        if (isEn) {
+          utt.lang = "en-US";
+        } else {
+          utt.lang = UR_ONLY_RE.test(text) ? "ur-PK" : "ar-SA";
+        }
+        utt.rate = 0.95;
         window.speechSynthesis.speak(utt);
+      }
+
+      function syncBookmarkButtons() {
+        document.querySelectorAll("[data-bm-key]").forEach((btn) => {
+          const key = btn.getAttribute("data-bm-key");
+          const saved = state.bookmarks.has(key);
+          btn.classList.toggle("saved", saved);
+          const svg = btn.querySelector("svg");
+          if (svg) svg.setAttribute("fill", saved ? "currentColor" : "none");
+        });
+        const badge = el("mobileSavedBadge");
+        if (badge) {
+          const count = state.bookmarks.size;
+          badge.textContent = count > 99 ? "99+" : String(count);
+          badge.classList.toggle("hidden", count === 0);
+        }
+        updateAnalyticsUI();
+      }
+
+      function ensureBookmarked(item) {
+        if (!state.bookmarks.has(item.raw)) {
+          state.bookmarks.set(item.raw, {
+            raw: item.raw,
+            head: item.head,
+            body: item.body,
+            type: item.type,
+            bookFile: item.bookFile,
+            page: item.page,
+            note: "",
+            savedAt: Date.now()
+          });
+          persistBookmarks();
+          syncBookmarkButtons();
+          renderSavedTab(true);
+        }
       }
 
       function toggleBookmark(item) {
@@ -3055,7 +3898,8 @@
           showToast("محفوظ الفاظ میں شامل ہو گیا");
         }
         persistBookmarks();
-        renderSavedTab();
+        syncBookmarkButtons();
+        renderSavedTab(true);
       }
 
       function persistBookmarks() {
@@ -3172,6 +4016,8 @@
       function renderBrowseAlphabet() {
         const grid = el("alphaGrid");
         const letters = state.browseLang === "ar" ? AR_ALPHABET : EN_ALPHABET;
+        el("browseArBtn").classList.toggle("btn-primary", state.browseLang === "ar");
+        el("browseEnBtn").classList.toggle("btn-primary", state.browseLang === "en");
         grid.innerHTML = "";
         letters.forEach((ltr) => {
           const btn = document.createElement("button");
@@ -3181,7 +4027,6 @@
           btn.onclick = () => {
             state.browseLetter = ltr;
             renderBrowseAlphabet();
-            loadBrowseLetter(ltr);
           };
           grid.appendChild(btn);
         });
@@ -3192,18 +4037,30 @@
         if (!state.dbReady) return;
         ensureAllNormalized();
         const normLtr = normalizeText(ltr).toLowerCase();
+        const subQ = normalizeText(el("browseFilterInput").value.trim()).toLowerCase();
+        const bScope = state.browseScope;
         const matches = [];
         for (let i = 0; i < state.entries.length; i++) {
           const e = state.entries[i];
           if (!e.normHead) continue;
-          const first = e.normHead[0].toLowerCase();
-          if (first === normLtr) matches.push(e);
+          if (bScope === "ar_ur" && e.type !== 0) continue;
+          if (bScope === "en_ur" && e.type !== 1) continue;
+          if (bScope === "pdf" && e.type !== 2) continue;
+          const nhLower = e.normHead.toLowerCase();
+          if (nhLower[0] !== normLtr) continue;
+          if (subQ && !nhLower.includes(subQ)) continue;
+          matches.push(e);
         }
         matches.sort((a, b) => a.normHead < b.normHead ? -1 : a.normHead > b.normHead ? 1 : 0);
         state.browseList = matches;
         state.browseRendered = 0;
         el("browseStats").textContent = "حرف '" + ltr + "' سے شروع ہونے والے الفاظ: " + matches.length.toLocaleString();
         el("browseResults").innerHTML = "";
+        if (!matches.length) {
+          el("browseResults").innerHTML = "<div class='panel' style='text-align:center;color:var(--text-muted);'>کوئی لفظ نہیں ملا۔</div>";
+          el("browseMoreWrap").classList.add("hidden");
+          return;
+        }
         renderMoreBrowse();
       }
 
@@ -3223,30 +4080,58 @@
         }
       }
 
+      function renderMoreRoots() {
+        const container = el("rootResults");
+        const nextEnd = Math.min(state.rootRendered + PAGE_SIZE, state.rootMatches.length);
+        const frag = document.createDocumentFragment();
+        const compiled = { highlightRegexes: [state.rootPattern], ignoreDiacritics: true };
+        for (let i = state.rootRendered; i < nextEnd; i++) {
+          frag.appendChild(createEntryCard(state.rootMatches[i], compiled, null));
+        }
+        container.appendChild(frag);
+        state.rootRendered = nextEnd;
+        if (state.rootRendered < state.rootMatches.length) {
+          el("rootMoreWrap").classList.remove("hidden");
+          el("rootMoreBtn").textContent = "مزید مشتقات دکھائیں (" + (state.rootMatches.length - state.rootRendered).toLocaleString() + " باقی)";
+        } else {
+          el("rootMoreWrap").classList.add("hidden");
+        }
+      }
+
       function runRootExplorer(rootRaw) {
+        if (!state.dbReady) return;
         ensureAllNormalized();
         const clean = normalizeText(rootRaw).replace(/[\s\-_]+/g, "");
         const container = el("rootResults");
         container.innerHTML = "";
+        el("rootMoreWrap").classList.add("hidden");
+        el("rootOpenInSearchBtn").classList.add("hidden");
+        el("rootStats").textContent = "";
         if (!clean || clean.length < 2) {
           container.innerHTML = "<div style='font-size:13px;color:var(--text-muted);'>کم از کم 2 یا 3 حروف درج کریں۔</div>";
           return;
         }
+        const mode = el("rootScopeMode") ? el("rootScopeMode").value : "head";
         const pattern = new RegExp(clean.split("").map(escapeRegex).join("[^\\s]*"), "i");
         const matches = [];
-        for (let i = 0; i < state.entries.length && matches.length < 150; i++) {
+        for (let i = 0; i < state.entries.length; i++) {
           const e = state.entries[i];
-          if (e.type !== 1 && pattern.test(e.normHead)) {
+          if (e.type === 1) continue;
+          const target = mode === "full" ? e.norm : e.normHead;
+          if (target && pattern.test(target)) {
             matches.push(e);
           }
         }
+        state.rootMatches = matches;
+        state.rootPattern = pattern;
+        state.rootRendered = 0;
+        el("rootStats").textContent = "کل مشتقات: " + matches.length.toLocaleString();
         if (!matches.length) {
           container.innerHTML = "<div style='font-size:13px;color:var(--text-muted);'>کوئی مشتق لفظ نہیں ملا۔</div>";
           return;
         }
-        const frag = document.createDocumentFragment();
-        matches.forEach((m) => frag.appendChild(createEntryCard(m, { highlightRegexes: [pattern], ignoreDiacritics: true }, null)));
-        container.appendChild(frag);
+        el("rootOpenInSearchBtn").classList.remove("hidden");
+        renderMoreRoots();
       }
 
       function renderSynonymsList() {
@@ -3347,14 +4232,90 @@
         });
       }
 
-      function renderSavedTab() {
+      function syncCustomEntriesInDB() {
+        state.entries = state.entries.filter((e) => !e.custom);
+        state.counts.custom = 0;
+        let arUr = 0, enUr = 0, pdf = 0;
+        for (let i = 0; i < state.entries.length; i++) {
+          const t = state.entries[i].type;
+          if (t === 0) arUr++;
+          else if (t === 1) enUr++;
+          else if (t === 2) pdf++;
+        }
+        for (let i = 0; i < state.customEntries.length; i++) {
+          const ce = state.customEntries[i];
+          const item = parseEntry(ce.head + (ce.body ? " :- " + ce.body : ""), state.entries.length, true, false);
+          if (!item) continue;
+          state.entries.push(item);
+          state.counts.custom++;
+          if (item.type === 1) enUr++;
+          else arUr++;
+        }
+        state.counts.ar_ur = arUr;
+        state.counts.en_ur = enUr;
+        state.counts.pdf = pdf;
+        state.counts.all = state.entries.length;
+        updateStatsUI();
+        updateAnalyticsUI();
+      }
+
+      function renderSavedTab(refreshFlash) {
         const list = el("savedList");
         const q = normalizeText(el("savedFilterInput").value.trim());
         const items = Array.from(state.bookmarks.values()).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
         el("savedCountLabel").textContent = items.length + " محفوظ اندراجات · " + state.customEntries.length + " ذاتی الفاظ";
 
+        document.querySelectorAll("[data-saved-view]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-saved-view") === state.savedView);
+        });
+
         list.innerHTML = "";
-        const filtered = q ? items.filter((it) => normalizeText(it.raw + " " + (it.note || "")).includes(q)) : items;
+
+        if (state.savedView === "custom") {
+          const filteredCustom = state.customEntries
+            .map((ce, idx) => ({ ce, idx }))
+            .filter(({ ce }) => !q || normalizeText(ce.head + " " + (ce.body || "")).includes(q));
+          if (!filteredCustom.length) {
+            list.innerHTML = "<div style='font-size:13px;color:var(--text-muted);padding:12px 0;'>کوئی ذاتی لفظ موجود نہیں۔ اوپر '+ ذاتی لفظ' بٹن سے شامل کریں۔</div>";
+          } else {
+            filteredCustom.forEach(({ ce, idx }) => {
+              const card = document.createElement("div");
+              card.className = "entry-card";
+              card.innerHTML =
+                "<div class='entry-top'>" +
+                  "<div class='entry-content'>" +
+                    "<div class='entry-head' dir='auto'>" + escapeHtml(ce.head) + "</div>" +
+                    (ce.body ? "<div class='entry-body' dir='auto'>" + escapeHtml(ce.body) + "</div>" : "") +
+                  "</div>" +
+                  "<div class='entry-actions'>" +
+                    "<button type='button' class='btn btn-sm edit-ce-btn'>ترمیم</button>" +
+                    "<button type='button' class='btn btn-sm btn-danger del-ce-btn'>حذف</button>" +
+                  "</div>" +
+                "</div>";
+              card.querySelector(".edit-ce-btn").onclick = () => {
+                state.editingCustomIdx = idx;
+                el("customModalTitle").textContent = "ذاتی لفظ میں ترمیم کریں";
+                el("customHeadInput").value = ce.head;
+                el("customBodyInput").value = ce.body || "";
+                el("customEntryModal").classList.remove("hidden");
+                el("customHeadInput").focus();
+              };
+              card.querySelector(".del-ce-btn").onclick = () => {
+                state.customEntries.splice(idx, 1);
+                safeSetLS("lughat_custom_entries", JSON.stringify(state.customEntries));
+                syncCustomEntriesInDB();
+                renderSavedTab(false);
+                showToast("ذاتی لفظ حذف کر دیا گیا");
+              };
+              list.appendChild(card);
+            });
+          }
+          if (refreshFlash) loadFlashcards();
+          return;
+        }
+
+        let baseItems = state.savedView === "notes" ? items.filter((it) => it.note && it.note.trim()) : items;
+        const filtered = q ? baseItems.filter((it) => normalizeText(it.raw + " " + (it.note || "")).includes(q)) : baseItems;
         if (!filtered.length) {
           list.innerHTML = "<div style='font-size:13px;color:var(--text-muted);padding:12px 0;'>کوئی محفوظ لفظ نہیں ہے۔ تلاش کے نتائج میں بک مارک آئیکن پر کلک کر کے الفاظ محفوظ کریں۔</div>";
         } else {
@@ -3362,7 +4323,7 @@
             const card = document.createElement("div");
             card.className = "entry-card";
             const itIsAr = it.type !== 1 && isArabicSegment(it.head);
-            const hCls = it.type === 1 ? "entry-head is-ltr" : (itIsAr ? "entry-head is-ar" : "entry-head");
+            const hCls = (it.type === 1 ? "entry-head is-ltr" : (itIsAr ? "entry-head is-ar" : "entry-head")) + " entry-head-click";
             card.innerHTML =
               "<div class='entry-top'>" +
                 "<div class='entry-content'>" +
@@ -3371,19 +4332,35 @@
                   (it.note ? "<div style='margin-top:6px;font-size:13px;color:var(--accent-text);background:var(--accent-soft);padding:4px 8px;border-radius:4px;'>نوٹ: " + escapeHtml(it.note) + "</div>" : "") +
                 "</div>" +
                 "<div class='entry-actions'>" +
+                  "<button type='button' class='btn btn-sm open-bm-detail-btn'>نوٹ / تفصیل</button>" +
                   "<button type='button' class='btn btn-sm btn-danger remove-bm-btn'>حذف</button>" +
                 "</div>" +
               "</div>";
+            const openBm = () => {
+              const found = state.entries.find((e) => e.raw === it.raw) || {
+                id: -1, raw: it.raw, head: it.head, body: it.body || "",
+                norm: normalizeText(it.raw), normHead: normalizeText(it.head),
+                type: it.type || 0, bookFile: it.bookFile || "", page: it.page || 0, custom: false
+              };
+              openDetailModal(found);
+            };
+            card.querySelector(".entry-head-click").onclick = openBm;
+            card.querySelector(".open-bm-detail-btn").onclick = openBm;
             card.querySelector(".remove-bm-btn").onclick = () => {
               state.bookmarks.delete(it.raw);
               persistBookmarks();
-              renderSavedTab();
-              loadFlashcards();
+              syncBookmarkButtons();
+              renderSavedTab(true);
             };
             list.appendChild(card);
           });
         }
-        loadFlashcards();
+        if (refreshFlash) loadFlashcards();
+      }
+
+      function persistMastered() {
+        safeSetLS("lughat_mastered", JSON.stringify(Array.from(state.masteredSet)));
+        updateAnalyticsUI();
       }
 
       function loadFlashcards() {
@@ -3393,8 +4370,15 @@
         } else {
           const withBody = state.entries.filter((e) => e.body);
           state.flashPool = [];
-          for (let i = 0; i < 20 && withBody.length; i++) {
-            state.flashPool.push(withBody[Math.floor(Math.random() * withBody.length)]);
+          const seen = new Set();
+          let tries = 0;
+          while (state.flashPool.length < 20 && withBody.length && tries < 100) {
+            tries++;
+            const pick = withBody[Math.floor(Math.random() * withBody.length)];
+            if (!seen.has(pick.raw)) {
+              seen.add(pick.raw);
+              state.flashPool.push(pick);
+            }
           }
         }
         state.flashIdx = 0;
@@ -3404,18 +4388,88 @@
 
       function renderFlashcard() {
         const total = state.flashPool.length;
+        const masteredCount = state.flashPool.filter((c) => state.masteredSet.has(c.raw)).length;
+        el("flashMasteryLabel").textContent = "یاد شدہ: " + masteredCount + " / " + total;
+        el("flashMasteryFill").style.width = (total ? Math.round((masteredCount / total) * 100) : 0) + "%";
+
         if (!total) {
           el("flashWord").textContent = "پہلے کچھ الفاظ محفوظ کریں یا 'لغت سے تصادفی' منتخب کریں";
           el("flashMeaning").classList.add("hidden");
           el("flashCounter").textContent = "0 / 0";
           return;
         }
-        const cur = state.flashPool[state.flashIdx % total];
+        const idx = ((state.flashIdx % total) + total) % total;
+        state.flashIdx = idx;
+        const cur = state.flashPool[idx];
         el("flashWord").innerHTML = formatRichText(cur.head, null, true, null, cur.type !== 1);
         const meanText = cur.body || (cur.bookFile ? cur.bookFile + " (صفحہ " + cur.page + ")" : "—");
         el("flashMeaning").innerHTML = formatRichText(meanText, null, true, null, true);
         el("flashMeaning").classList.toggle("hidden", !state.flashFlipped);
-        el("flashCounter").textContent = ((state.flashIdx % total) + 1) + " / " + total;
+        el("flashFlipBtn").textContent = state.flashFlipped ? "معنی چھپائیں" : "معنی دکھائیں";
+        el("flashCounter").textContent = (idx + 1) + " / " + total + (state.masteredSet.has(cur.raw) ? " ✓" : "");
+      }
+
+      function loadQuizQuestion() {
+        const mode = el("flashSourceSelect").value;
+        let pool = mode === "saved"
+          ? Array.from(state.bookmarks.values()).filter((b) => b.body && b.body.trim().length > 1)
+          : [];
+        if (pool.length < 4) {
+          const allWithBody = state.entries.filter((e) => e.body && e.body.length > 2 && e.body.length < 180);
+          pool = [];
+          const used = new Set();
+          let guard = 0;
+          while (pool.length < 12 && allWithBody.length && guard < 120) {
+            guard++;
+            const pick = allWithBody[Math.floor(Math.random() * allWithBody.length)];
+            if (!used.has(pick.head)) {
+              used.add(pick.head);
+              pool.push(pick);
+            }
+          }
+        }
+        const optBox = el("quizOptions");
+        el("quizFeedback").textContent = "";
+        state.quizAnswered = false;
+        if (pool.length < 4) {
+          el("quizPromptWord").textContent = "کوئز کے لیے لغت لوڈ ہونے کا انتظار کریں";
+          optBox.innerHTML = "";
+          return;
+        }
+        const shuffled = pool.slice().sort(() => Math.random() - 0.5);
+        const correct = shuffled[0];
+        const choices = [correct, shuffled[1], shuffled[2], shuffled[3]].sort(() => Math.random() - 0.5);
+        el("quizPromptWord").textContent = correct.head;
+        optBox.innerHTML = "";
+        choices.forEach((ch) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-option";
+          btn.dir = "auto";
+          btn.textContent = ch.body.length > 120 ? ch.body.slice(0, 120) + "…" : ch.body;
+          btn.onclick = () => {
+            if (state.quizAnswered) return;
+            state.quizAnswered = true;
+            state.quizTotal++;
+            const isRight = ch.raw === correct.raw;
+            if (isRight) {
+              state.quizScore++;
+              state.quizStreak++;
+              btn.classList.add("correct");
+              el("quizFeedback").textContent = "شاباش! درست جواب ✓";
+            } else {
+              state.quizStreak = 0;
+              btn.classList.add("wrong");
+              optBox.querySelectorAll(".quiz-option").forEach((b, i) => {
+                if (choices[i].raw === correct.raw) b.classList.add("correct");
+              });
+              el("quizFeedback").textContent = "غلط جواب — درست معنی اوپر سبز رنگ میں ہے";
+            }
+            el("quizScoreBadge").textContent = "Score: " + state.quizScore + " / " + state.quizTotal;
+            el("quizStreakBadge").textContent = "Streak: " + state.quizStreak;
+          };
+          optBox.appendChild(btn);
+        });
       }
 
       function exportResults(format) {
@@ -3453,14 +4507,23 @@
 
       function setScope(scope) {
         state.scope = scope;
-        document.querySelectorAll(".scope-pill").forEach((p) => {
+        document.querySelectorAll("#scopeBar .scope-pill").forEach((p) => {
           p.classList.toggle("active", p.getAttribute("data-scope") === scope);
         });
         el("bookFilter").classList.toggle("hidden", scope !== "pdf");
-        if (scope === "en_ur" && !el("engsrch").checked) {
-          el("engsrch").checked = true;
+        if (scope === "en_ur") {
+          if (!el("engsrch").checked) {
+            state.prevEngBeforeScope = false;
+            state.engAutoEnabled = true;
+            el("engsrch").checked = true;
+            syncToggleChips();
+          }
+        } else if (state.engAutoEnabled) {
+          el("engsrch").checked = state.prevEngBeforeScope;
+          state.engAutoEnabled = false;
           syncToggleChips();
         }
+        renderActiveFiltersBar();
       }
 
       function switchTab(tabName) {
@@ -3468,15 +4531,255 @@
         document.querySelectorAll(".nav-tab").forEach((t) => {
           t.classList.toggle("active", t.getAttribute("data-tab") === tabName);
         });
+        document.querySelectorAll("[data-mtab]").forEach((m) => {
+          m.classList.toggle("active", m.getAttribute("data-mtab") === tabName);
+        });
+        const isMoreTab = tabName === "books" || tabName === "settings" || tabName === "guide";
+        const moreBtn = el("mobileMoreBtn");
+        if (moreBtn) moreBtn.classList.toggle("active", isMoreTab);
+        document.querySelectorAll("[data-sheet-tab]").forEach((t) => {
+          t.classList.toggle("active", t.getAttribute("data-sheet-tab") === tabName);
+        });
         document.querySelectorAll(".tab-view").forEach((v) => {
           v.classList.toggle("hidden", v.id !== "tab-" + tabName);
         });
-        if (tabName === "browse" && !state.browseLoaded) {
+        if (tabName === "browse" && state.dbReady && !state.browseLoaded) {
           state.browseLoaded = true;
           renderBrowseAlphabet();
         }
-        if (tabName === "saved") renderSavedTab();
+        if (tabName === "saved") renderSavedTab(!state.flashPool.length);
         if (tabName === "roots") renderSynonymsList();
+        if (tabName === "settings") updateAnalyticsUI();
+      }
+
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.documentElement.setAttribute("data-theme", theme);
+        const icons = { light: "☾", sepia: "📜", dark: "☀" };
+        el("themeIcon").textContent = icons[theme] || "☾";
+        safeSetLS("lughat_theme", theme);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          const themeColors = { light: "#0f766e", sepia: "#f6f1e7", dark: "#0b1120" };
+          metaTheme.setAttribute("content", themeColors[theme] || "#0f766e");
+        }
+        document.querySelectorAll(".theme-choice-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-theme-choice") === theme);
+        });
+      }
+
+      function renderActiveFiltersBar() {
+        const bar = el("activeFiltersBar");
+        if (!bar) return;
+        const chips = [];
+        const scopeNames = { ar_ur: "عربی و اردو", en_ur: "انگریزی اردو", pdf: "کتب PDF", custom: "ذاتی لغت" };
+        const modeNames = { headword: "صرف عنوان", starts: "شروع سے", exact: "مکمل لفظ", root: "جذر / مادہ", literal: "سادہ متن" };
+        if (state.scope !== "all") {
+          chips.push({ label: "زمرہ: " + (scopeNames[state.scope] || state.scope), clear: () => { setScope("all"); if (el("txt").value.trim()) executeSearch(); else showDiscovery(); } });
+        }
+        if (state.scope === "pdf" && state.bookFilter !== "all") {
+          const bk = BOOKS_META[parseInt(state.bookFilter, 10)];
+          if (bk) chips.push({ label: "کتاب: " + bk.titleUr, clear: () => { state.bookFilter = "all"; el("bookFilter").value = "all"; if (el("txt").value.trim()) executeSearch(); else showDiscovery(); } });
+        }
+        const mm = el("matchMode").value;
+        if (mm !== "anywhere") {
+          chips.push({ label: "انداز: " + (modeNames[mm] || mm), clear: () => { el("matchMode").value = "anywhere"; renderActiveFiltersBar(); if (el("txt").value.trim()) executeSearch(); } });
+        }
+        if (el("engsrch").checked) {
+          chips.push({ label: "انگریزی سرچ فعال", clear: () => { el("engsrch").checked = false; state.engAutoEnabled = false; syncToggleChips(); renderActiveFiltersBar(); if (el("txt").value.trim()) executeSearch(); } });
+        }
+        if (el("txtR").value.trim()) {
+          chips.push({ label: "فلٹر: " + el("txtR").value.trim(), clear: () => { el("txtR").value = ""; el("clearFilterBtn").classList.add("hidden"); applySecondaryFilter(false); renderActiveFiltersBar(); } });
+        }
+        if (!chips.length) {
+          bar.classList.add("hidden");
+          bar.innerHTML = "";
+          return;
+        }
+        bar.innerHTML = "";
+        chips.forEach((c) => {
+          const sp = document.createElement("span");
+          sp.className = "active-filter-chip";
+          sp.textContent = c.label + " ";
+          const x = document.createElement("button");
+          x.type = "button";
+          x.textContent = "×";
+          x.onclick = c.clear;
+          sp.appendChild(x);
+          bar.appendChild(sp);
+        });
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "btn btn-sm";
+        resetBtn.style.marginRight = "auto";
+        resetBtn.textContent = "ری سیٹ";
+        resetBtn.onclick = () => {
+          state.bookFilter = "all";
+          el("bookFilter").value = "all";
+          el("matchMode").value = "anywhere";
+          el("engsrch").checked = false;
+          state.engAutoEnabled = false;
+          el("txtR").value = "";
+          el("clearFilterBtn").classList.add("hidden");
+          syncToggleChips();
+          setScope("all");
+          if (el("txt").value.trim()) executeSearch();
+          else showDiscovery();
+        };
+        bar.appendChild(resetBtn);
+        bar.classList.remove("hidden");
+      }
+
+      function renderWordOfTheDay() {
+        const box = el("wotdContainer");
+        if (!box || !state.dbReady || !state.entries.length) return;
+        const pool = state.entries.filter((e) => e.type === 0 && e.body && e.body.length >= 12 && e.body.length <= 260);
+        if (!pool.length) return;
+        const today = new Date();
+        const seed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+        const item = pool[seed % pool.length];
+        const dateStr = today.toLocaleDateString("ur-PK", { year: "numeric", month: "long", day: "numeric" });
+        box.innerHTML =
+          "<div class='wotd-card'>" +
+            "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;'>" +
+              "<span class='wotd-badge'>✦ آج کا لفظ (Word of the Day)</span>" +
+              "<span style='font-size:12px;color:var(--text-muted);'>" + escapeHtml(dateStr) + "</span>" +
+            "</div>" +
+            "<div class='entry-head entry-head-click' id='wotdHead' dir='auto'>" + escapeHtml(item.head) + "</div>" +
+            "<div class='entry-body' dir='auto'>" + formatRichText(item.body, null, true, null, true) + "</div>" +
+            "<div style='display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;'>" +
+              "<button type='button' class='btn btn-sm' id='wotdDetailBtn'>مکمل تفصیل</button>" +
+              "<button type='button' class='btn btn-sm' id='wotdSpeakBtn'>🔊 تلفظ</button>" +
+              "<button type='button' class='btn btn-sm' id='wotdSaveBtn'>محفوظ کریں</button>" +
+              "<button type='button' class='btn btn-sm' id='wotdShareBtn'>شیئر</button>" +
+            "</div>" +
+          "</div>";
+        el("wotdHead").onclick = () => openDetailModal(item);
+        el("wotdDetailBtn").onclick = () => openDetailModal(item);
+        el("wotdSpeakBtn").onclick = () => speakText(item.head, false);
+        el("wotdSaveBtn").onclick = () => toggleBookmark(item);
+        el("wotdShareBtn").onclick = () => shareEntry(item);
+        if (!state.lastQuery) box.classList.remove("hidden");
+      }
+
+      function toggleCompareItem(item) {
+        const idx = state.compareList.findIndex((c) => c.raw === item.raw);
+        if (idx >= 0) {
+          state.compareList.splice(idx, 1);
+          showToast("موازنہ فہرست سے ہٹا دیا گیا");
+        } else {
+          if (state.compareList.length >= 3) {
+            state.compareList.shift();
+          }
+          state.compareList.push(item);
+          showToast("موازنہ فہرست میں شامل ہو گیا (" + state.compareList.length + "/3)");
+        }
+        updateCompareBadge();
+      }
+
+      function updateCompareBadge() {
+        const b = el("compareCountBadge");
+        if (!b) return;
+        b.textContent = String(state.compareList.length);
+        b.classList.toggle("hidden", state.compareList.length === 0);
+      }
+
+      function openCompareModal() {
+        const body = el("compareModalBody");
+        if (!state.compareList.length) {
+          body.innerHTML = "<div style='text-align:center;color:var(--text-muted);padding:24px 10px;'>موازنہ کے لیے کسی بھی لفظ کے کارڈ پر موازنہ (⚖) آئیکن پر کلک کریں (زیادہ سے زیادہ 3 الفاظ)۔</div>";
+        } else {
+          body.innerHTML = "<div class='compare-grid'>" + state.compareList.map((item, idx) => {
+            const clean = item.head.replace(DIACRITICS_RE, "");
+            const letters = clean.replace(/[^\u0600-\u06FFa-zA-Z]/g, "").split("").join(" · ");
+            return "<div class='compare-col'>" +
+              "<div style='display:flex;justify-content:space-between;align-items:center;gap:6px;'>" +
+                "<strong class='ur' style='font-size:20px;' dir='auto'>" + escapeHtml(item.head) + "</strong>" +
+                "<button type='button' class='icon-btn remove-cmp-btn' data-cmp-idx='" + idx + "' style='min-width:28px;height:28px;'>×</button>" +
+              "</div>" +
+              "<div style='font-size:12px;color:var(--text-muted);'>حروف: " + escapeHtml(letters || "—") + "</div>" +
+              "<div class='ur' style='font-size:16px;color:var(--text-secondary);border-top:1px solid var(--border);padding-top:8px;' dir='auto'>" +
+                (item.body ? formatRichText(item.body, null, true, null, true) : (item.bookFile ? escapeHtml(item.bookFile) + " (صفحہ " + item.page + ")" : "—")) +
+              "</div>" +
+            "</div>";
+          }).join("") + "</div>";
+          body.querySelectorAll(".remove-cmp-btn").forEach((btn) => {
+            btn.onclick = () => {
+              state.compareList.splice(parseInt(btn.getAttribute("data-cmp-idx"), 10), 1);
+              updateCompareBadge();
+              openCompareModal();
+            };
+          });
+        }
+        el("compareModal").classList.remove("hidden");
+      }
+
+      function updateAnalyticsUI() {
+        const bm = el("anaBookmarks");
+        if (!bm) return;
+        bm.textContent = state.bookmarks.size.toLocaleString();
+        el("anaCustom").textContent = state.customEntries.length.toLocaleString();
+        el("anaMastered").textContent = state.masteredSet.size.toLocaleString();
+        el("anaSynonyms").textContent = state.customSynonyms.length.toLocaleString();
+      }
+
+      function hideAutocomplete() {
+        const list = el("autocompleteList");
+        if (list) list.classList.add("hidden");
+        state.acIndex = -1;
+        state.acItems = [];
+      }
+
+      function updateAutocomplete(rawVal) {
+        const q = rawVal.trim();
+        if (!state.dbReady || q.length < 2 || /[&|\/۔،؎٭؟ٓ؛"'!]/.test(q)) {
+          hideAutocomplete();
+          return;
+        }
+        const normQ = normalizeText(q).toLowerCase();
+        if (!normQ) { hideAutocomplete(); return; }
+        const hits = [];
+        const seen = new Set();
+        const entries = state.entries;
+        for (let i = 0; i < entries.length && hits.length < 8; i++) {
+          const item = entries[i];
+          if (!filterByScope(item)) continue;
+          const nh = (item.normHead !== null ? item.normHead : normalizeText(item.head)).toLowerCase();
+          if (nh.startsWith(normQ) && !seen.has(item.head)) {
+            seen.add(item.head);
+            hits.push(item);
+          }
+        }
+        if (!hits.length) { hideAutocomplete(); return; }
+        state.acItems = hits;
+        state.acIndex = -1;
+        const list = el("autocompleteList");
+        list.innerHTML = "";
+        hits.forEach((it, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "autocomplete-item";
+          btn.setAttribute("role", "option");
+          btn.innerHTML = "<span class='ac-head' dir='auto'>" + escapeHtml(it.head) + "</span>" +
+            "<span class='ac-body' dir='auto'>" + escapeHtml(it.body ? it.body.slice(0, 60) : (it.bookFile || "")) + "</span>";
+          btn.onmousedown = (e) => {
+            e.preventDefault();
+            el("txt").value = it.head;
+            el("clearSearchBtn").classList.remove("hidden");
+            hideAutocomplete();
+            executeSearch();
+          };
+          list.appendChild(btn);
+        });
+        list.classList.remove("hidden");
+      }
+
+      function updateNetworkStatus() {
+        const dot = el("netStatusDot");
+        if (!dot) return;
+        const online = navigator.onLine !== false;
+        dot.classList.toggle("offline", !online);
+        dot.title = online ? "آن لائن (Online)" : "آف لائن موڈ (Offline Ready)";
       }
 
       function syncToggleChips() {
@@ -3504,9 +4807,7 @@
 
       function applyPreferences() {
         const theme = safeGetLS("lughat_theme", "light");
-        state.theme = theme;
-        document.documentElement.setAttribute("data-theme", theme);
-        el("themeIcon").textContent = theme === "dark" ? "☀" : "☾";
+        applyTheme(theme);
 
         const script = safeGetLS("lughat_script", "nastaliq");
         state.script = script;
@@ -3547,6 +4848,12 @@
 
         const savedSyns = safeJsonParse(safeGetLS("lughat_custom_synonyms", ""), []);
         if (Array.isArray(savedSyns)) state.customSynonyms = savedSyns;
+
+        const savedMastered = safeJsonParse(safeGetLS("lughat_mastered", ""), []);
+        if (Array.isArray(savedMastered)) state.masteredSet = new Set(savedMastered);
+
+        syncBookmarkButtons();
+        updateNetworkStatus();
       }
 
       function bindEvents() {
@@ -3554,7 +4861,7 @@
           btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
         });
 
-        document.querySelectorAll(".scope-pill").forEach((pill) => {
+        document.querySelectorAll("#scopeBar .scope-pill").forEach((pill) => {
           pill.addEventListener("click", () => {
             setScope(pill.getAttribute("data-scope"));
             if (el("txt").value.trim()) executeSearch();
@@ -3571,37 +4878,76 @@
         el("searchBtn").addEventListener("click", executeSearch);
 
         let instantTimer = null;
+        let acTimer = null;
         el("txt").addEventListener("input", () => {
           el("clearSearchBtn").classList.toggle("hidden", !el("txt").value);
+          clearTimeout(acTimer);
+          acTimer = setTimeout(() => updateAutocomplete(el("txt").value), 120);
           if (el("instantSearch").checked) {
             clearTimeout(instantTimer);
             instantTimer = setTimeout(executeSearch, 220);
           }
         });
 
+        el("txt").addEventListener("blur", () => {
+          setTimeout(hideAutocomplete, 160);
+        });
+
         el("txt").addEventListener("keydown", (e) => {
+          const acOpen = !el("autocompleteList").classList.contains("hidden") && state.acItems.length > 0;
+          if (acOpen && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+            e.preventDefault();
+            const len = state.acItems.length;
+            state.acIndex = e.key === "ArrowDown" ? (state.acIndex + 1) % len : (state.acIndex - 1 + len) % len;
+            el("autocompleteList").querySelectorAll(".autocomplete-item").forEach((it, i) => {
+              it.classList.toggle("ac-active", i === state.acIndex);
+            });
+            return;
+          }
           if (e.key === "Enter") {
             e.preventDefault();
+            if (acOpen && state.acIndex >= 0 && state.acItems[state.acIndex]) {
+              el("txt").value = state.acItems[state.acIndex].head;
+              el("clearSearchBtn").classList.remove("hidden");
+            }
+            hideAutocomplete();
             executeSearch();
+          } else if (e.key === "Escape") {
+            hideAutocomplete();
           }
         });
 
         el("clearSearchBtn").addEventListener("click", () => {
           el("txt").value = "";
           el("clearSearchBtn").classList.add("hidden");
+          hideAutocomplete();
           executeSearch();
           el("txt").focus();
         });
 
         let filterTimer = null;
         el("txtR").addEventListener("input", () => {
+          el("clearFilterBtn").classList.toggle("hidden", !el("txtR").value);
           clearTimeout(filterTimer);
-          filterTimer = setTimeout(() => applySecondaryFilter(false), 120);
+          filterTimer = setTimeout(() => {
+            applySecondaryFilter(false);
+            renderActiveFiltersBar();
+          }, 120);
+        });
+
+        el("clearFilterBtn").addEventListener("click", () => {
+          el("txtR").value = "";
+          el("clearFilterBtn").classList.add("hidden");
+          applySecondaryFilter(false);
+          renderActiveFiltersBar();
+          el("txtR").focus();
         });
 
         ["ch", "dpsrch", "engsrch", "od", "instantSearch"].forEach((id) => {
           el(id).addEventListener("change", () => {
+            if (id === "engsrch") state.engAutoEnabled = false;
             syncToggleChips();
+            renderActiveFiltersBar();
             if (id !== "instantSearch" && el("txt").value.trim()) {
               executeSearch();
             }
@@ -3609,6 +4955,7 @@
         });
 
         el("matchMode").addEventListener("change", () => {
+          renderActiveFiltersBar();
           if (el("txt").value.trim()) executeSearch();
         });
 
@@ -3627,13 +4974,17 @@
           btn.addEventListener("click", () => {
             const ins = btn.getAttribute("data-ins");
             const input = el("txt");
-            const start = input.selectionStart || input.value.length;
-            const end = input.selectionEnd || input.value.length;
+            const start = typeof input.selectionStart === "number" ? input.selectionStart : input.value.length;
+            const end = typeof input.selectionEnd === "number" ? input.selectionEnd : input.value.length;
             input.value = input.value.slice(0, start) + ins + input.value.slice(end);
             const pos = ins === '""' ? start + 1 : start + ins.length;
             input.setSelectionRange(pos, pos);
             input.focus();
             el("clearSearchBtn").classList.remove("hidden");
+            if (el("instantSearch").checked) {
+              clearTimeout(instantTimer);
+              instantTimer = setTimeout(executeSearch, 220);
+            }
           });
         });
 
@@ -3641,10 +4992,10 @@
         el("refreshDiscoverBtn").addEventListener("click", showDiscovery);
 
         el("themeToggleBtn").addEventListener("click", () => {
-          state.theme = state.theme === "dark" ? "light" : "dark";
-          document.documentElement.setAttribute("data-theme", state.theme);
-          el("themeIcon").textContent = state.theme === "dark" ? "☀" : "☾";
-          safeSetLS("lughat_theme", state.theme);
+          const order = ["light", "sepia", "dark"];
+          const next = order[(order.indexOf(state.theme) + 1) % order.length];
+          applyTheme(next);
+          showToast(next === "dark" ? "تاریک تھیم" : next === "sepia" ? "کاغذی تھیم (Sepia)" : "روشن تھیم");
         });
 
         el("scriptToggleBtn").addEventListener("click", () => {
@@ -3715,8 +5066,33 @@
           showToast("PDF پاتھ محفوظ ہو گیا");
         });
 
-        el("savedFilterInput").addEventListener("input", renderSavedTab);
-        el("flashSourceSelect").addEventListener("change", loadFlashcards);
+        el("savedFilterInput").addEventListener("input", () => renderSavedTab(false));
+        document.querySelectorAll("[data-saved-view]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.savedView = btn.getAttribute("data-saved-view");
+            renderSavedTab(false);
+          });
+        });
+
+        el("flashSourceSelect").addEventListener("change", () => {
+          loadFlashcards();
+          if (!el("quizStudyPane").classList.contains("hidden")) loadQuizQuestion();
+        });
+        el("studyModeFlashBtn").addEventListener("click", () => {
+          el("studyModeFlashBtn").classList.add("active");
+          el("studyModeQuizBtn").classList.remove("active");
+          el("flashStudyPane").classList.remove("hidden");
+          el("quizStudyPane").classList.add("hidden");
+        });
+        el("studyModeQuizBtn").addEventListener("click", () => {
+          el("studyModeQuizBtn").classList.add("active");
+          el("studyModeFlashBtn").classList.remove("active");
+          el("quizStudyPane").classList.remove("hidden");
+          el("flashStudyPane").classList.add("hidden");
+          loadQuizQuestion();
+        });
+        el("quizNewBtn").addEventListener("click", loadQuizQuestion);
+
         el("flashcardBox").addEventListener("click", () => {
           if (!state.flashPool.length) return;
           state.flashFlipped = !state.flashFlipped;
@@ -3727,14 +5103,54 @@
           state.flashFlipped = !state.flashFlipped;
           renderFlashcard();
         });
+        el("flashPrevBtn").addEventListener("click", () => {
+          if (!state.flashPool.length) return;
+          state.flashIdx = (state.flashIdx - 1 + state.flashPool.length) % state.flashPool.length;
+          state.flashFlipped = false;
+          renderFlashcard();
+        });
         el("flashNextBtn").addEventListener("click", () => {
           if (!state.flashPool.length) return;
           state.flashIdx = (state.flashIdx + 1) % state.flashPool.length;
           state.flashFlipped = false;
           renderFlashcard();
         });
+        el("flashShuffleBtn").addEventListener("click", () => {
+          if (!state.flashPool.length) return;
+          state.flashPool.sort(() => Math.random() - 0.5);
+          state.flashIdx = 0;
+          state.flashFlipped = false;
+          renderFlashcard();
+          showToast("کارڈز بے ترتیب کر دیے گئے");
+        });
+        el("flashSpeakBtn").addEventListener("click", () => {
+          if (!state.flashPool.length) return;
+          const cur = state.flashPool[state.flashIdx % state.flashPool.length];
+          speakText(cur.head, cur.type === 1);
+        });
+        el("flashMarkKnownBtn").addEventListener("click", () => {
+          if (!state.flashPool.length) return;
+          const cur = state.flashPool[state.flashIdx % state.flashPool.length];
+          state.masteredSet.add(cur.raw);
+          persistMastered();
+          state.flashIdx = (state.flashIdx + 1) % state.flashPool.length;
+          state.flashFlipped = false;
+          renderFlashcard();
+          showToast("یاد شدہ فہرست میں شامل ✓");
+        });
+        el("flashMarkReviewBtn").addEventListener("click", () => {
+          if (!state.flashPool.length) return;
+          const cur = state.flashPool[state.flashIdx % state.flashPool.length];
+          state.masteredSet.delete(cur.raw);
+          persistMastered();
+          state.flashIdx = (state.flashIdx + 1) % state.flashPool.length;
+          state.flashFlipped = false;
+          renderFlashcard();
+        });
 
         el("addCustomEntryOpenBtn").addEventListener("click", () => {
+          state.editingCustomIdx = -1;
+          el("customModalTitle").textContent = "ذاتی لغت میں نیا لفظ شامل کریں";
           el("customHeadInput").value = "";
           el("customBodyInput").value = "";
           el("customEntryModal").classList.remove("hidden");
@@ -3749,18 +5165,21 @@
             showToast("لفظ درج کرنا ضروری ہے");
             return;
           }
+          if (state.editingCustomIdx >= 0 && state.editingCustomIdx < state.customEntries.length) {
+            state.customEntries[state.editingCustomIdx] = { head, body };
+            state.editingCustomIdx = -1;
+            safeSetLS("lughat_custom_entries", JSON.stringify(state.customEntries));
+            syncCustomEntriesInDB();
+            renderSavedTab(false);
+            el("customEntryModal").classList.add("hidden");
+            showToast("ذاتی لفظ اپڈیٹ ہو گیا");
+            return;
+          }
           state.customEntries.push({ head, body });
           safeSetLS("lughat_custom_entries", JSON.stringify(state.customEntries));
-          const parsed = parseEntry(head + (body ? " :- " + body : ""), state.entries.length, true);
-          if (parsed) {
-            state.entries.push(parsed);
-            state.counts.all++;
-            state.counts.custom++;
-            if (parsed.type === 1) state.counts.en_ur++;
-            else state.counts.ar_ur++;
-            toggleBookmark(parsed);
-            updateStatsUI();
-          }
+          syncCustomEntriesInDB();
+          const latest = state.entries[state.entries.length - 1];
+          if (latest) ensureBookmarked(latest);
           el("customEntryModal").classList.add("hidden");
           showToast("ذاتی لغت میں شامل ہو گیا");
         });
@@ -3787,14 +5206,25 @@
           if (!state.activeModalEntry) return;
           toggleBookmark(state.activeModalEntry);
           el("detailSaveBtn").textContent = state.bookmarks.has(state.activeModalEntry.raw) ? "محفوظ شدہ ہے (ہٹائیں)" : "محفوظ کریں";
-          if (state.lastQuery) {
-            renderResultsPage(true);
-          }
+        });
+        el("detailShareBtn").addEventListener("click", () => {
+          if (state.activeModalEntry) shareEntry(state.activeModalEntry);
+        });
+        el("detailCompareBtn").addEventListener("click", () => {
+          if (state.activeModalEntry) toggleCompareItem(state.activeModalEntry);
+        });
+        el("detailRootBtn").addEventListener("click", () => {
+          if (!state.activeModalEntry) return;
+          const clean = normalizeText(state.activeModalEntry.head).replace(/[^\u0600-\u06FF]/g, "").slice(0, 4);
+          el("detailModal").classList.add("hidden");
+          el("rootInput").value = clean;
+          switchTab("roots");
+          runRootExplorer(clean);
         });
 
         el("retryLoadBtn").addEventListener("click", fetchDataAM);
-        el("manualFileInput").addEventListener("change", (e) => handleManualFile(e.target.files[0]));
-        el("importDataFileInput").addEventListener("change", (e) => handleManualFile(e.target.files[0]));
+        el("manualFileInput").addEventListener("change", (e) => { handleManualFile(e.target.files[0]); e.target.value = ""; });
+        el("importDataFileInput").addEventListener("change", (e) => { handleManualFile(e.target.files[0]); e.target.value = ""; });
 
         el("reloadDbBtn").addEventListener("click", () => {
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3840,6 +5270,7 @@
             if (Array.isArray(data.customEntries)) {
               state.customEntries = data.customEntries;
               safeSetLS("lughat_custom_entries", JSON.stringify(state.customEntries));
+              syncCustomEntriesInDB();
             }
             if (Array.isArray(data.customSynonyms)) {
               state.customSynonyms = data.customSynonyms;
@@ -3856,10 +5287,12 @@
               safeSetLS("lughat_pdf_base", state.pdfBase);
               el("pdfBaseInput").value = state.pdfBase;
             }
-            renderSavedTab();
+            syncBookmarkButtons();
+            renderSavedTab(true);
             showToast("بیک اپ کامیابی سے بحال ہو گیا");
           };
           reader.readAsText(file, "UTF-8");
+          e.target.value = "";
         });
 
         el("clearHistoryAllBtn").addEventListener("click", () => {
@@ -3881,9 +5314,11 @@
         window.addEventListener("scroll", () => {
           const y = window.scrollY || document.documentElement.scrollTop;
           el("scrollTopBtn").classList.toggle("show", y > 400);
-          if (state.activeTab === "search" && state.renderedCount < state.filteredResults.length) {
-            if (window.innerHeight + y >= document.documentElement.scrollHeight - 250) {
+          if (window.innerHeight + y >= document.documentElement.scrollHeight - 250) {
+            if (state.activeTab === "search" && state.renderedCount < state.filteredResults.length) {
               renderResultsPage(false);
+            } else if (state.activeTab === "browse" && state.browseRendered < state.browseList.length) {
+              renderMoreBrowse();
             }
           }
         });
@@ -3892,17 +5327,114 @@
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
 
+        let browseFilterTimer = null;
+        el("browseFilterInput").addEventListener("input", () => {
+          clearTimeout(browseFilterTimer);
+          browseFilterTimer = setTimeout(() => loadBrowseLetter(state.browseLetter), 150);
+        });
+        el("browseScopeSelect").addEventListener("change", () => {
+          state.browseScope = el("browseScopeSelect").value;
+          loadBrowseLetter(state.browseLetter);
+        });
+
+        el("rootScopeMode").addEventListener("change", () => {
+          if (el("rootInput").value.trim()) runRootExplorer(el("rootInput").value);
+        });
+        el("rootMoreBtn").addEventListener("click", renderMoreRoots);
+        el("rootOpenInSearchBtn").addEventListener("click", () => {
+          const val = el("rootInput").value.trim();
+          if (!val) return;
+          el("txt").value = val;
+          el("matchMode").value = "root";
+          el("clearSearchBtn").classList.remove("hidden");
+          switchTab("search");
+          executeSearch();
+        });
+
+        el("openCompareBtn").addEventListener("click", openCompareModal);
+        el("closeCompareModalBtn").addEventListener("click", () => el("compareModal").classList.add("hidden"));
+        el("compareModal").addEventListener("click", (e) => {
+          if (e.target === el("compareModal")) el("compareModal").classList.add("hidden");
+        });
+        el("clearCompareBtn").addEventListener("click", () => {
+          state.compareList = [];
+          updateCompareBadge();
+          openCompareModal();
+          document.querySelectorAll(".card-btn.compared").forEach((b) => b.classList.remove("compared"));
+        });
+
+        document.querySelectorAll(".theme-choice-btn").forEach((btn) => {
+          btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-theme-choice")));
+        });
+
+        el("fullscreenToggleBtn").addEventListener("click", () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
+          } else {
+            document.exitFullscreen && document.exitFullscreen().catch(() => {});
+          }
+        });
+
+        document.querySelectorAll("[data-mtab]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            el("moreSheetBackdrop").classList.add("hidden");
+            switchTab(btn.getAttribute("data-mtab"));
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+        el("mobileMoreBtn").addEventListener("click", () => {
+          el("moreSheetBackdrop").classList.toggle("hidden");
+        });
+        el("closeMoreSheetBtn").addEventListener("click", () => {
+          el("moreSheetBackdrop").classList.add("hidden");
+        });
+        el("moreSheetBackdrop").addEventListener("click", (e) => {
+          if (e.target === el("moreSheetBackdrop")) el("moreSheetBackdrop").classList.add("hidden");
+        });
+        document.querySelectorAll("[data-sheet-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            el("moreSheetBackdrop").classList.add("hidden");
+            switchTab(btn.getAttribute("data-sheet-tab"));
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+        el("sheetCompareBtn").addEventListener("click", () => {
+          el("moreSheetBackdrop").classList.add("hidden");
+          openCompareModal();
+        });
+        el("sheetAddCustomBtn").addEventListener("click", () => {
+          el("moreSheetBackdrop").classList.add("hidden");
+          el("addCustomEntryOpenBtn").click();
+        });
+        el("sheetThemeBtn").addEventListener("click", () => el("themeToggleBtn").click());
+        el("sheetScriptBtn").addEventListener("click", () => el("scriptToggleBtn").click());
+
+        window.addEventListener("online", updateNetworkStatus);
+        window.addEventListener("offline", updateNetworkStatus);
+
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape") {
             el("detailModal").classList.add("hidden");
             el("customEntryModal").classList.add("hidden");
+            el("compareModal").classList.add("hidden");
+            el("moreSheetBackdrop").classList.add("hidden");
+            hideAutocomplete();
           }
-          if ((e.key === "/" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) &&
-              document.activeElement.tagName !== "INPUT" &&
-              document.activeElement.tagName !== "TEXTAREA") {
+          const inField = document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA");
+          if ((e.key === "/" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) && !inField) {
             e.preventDefault();
             switchTab("search");
             el("txt").focus();
+          }
+          if (!inField && state.activeTab === "saved" && !el("flashStudyPane").classList.contains("hidden") && state.flashPool.length) {
+            if (e.code === "Space") {
+              e.preventDefault();
+              el("flashFlipBtn").click();
+            } else if (e.key === "ArrowLeft") {
+              el("flashNextBtn").click();
+            } else if (e.key === "ArrowRight") {
+              el("flashPrevBtn").click();
+            }
           }
         });
 
@@ -3931,6 +5463,12 @@
       buildEngUrMap();
       buildSynonymMap();
       bindEvents();
+      try {
+        const initTab = new URLSearchParams(window.location.search).get("tab");
+        if (initTab && document.getElementById("tab-" + initTab)) {
+          switchTab(initTab);
+        }
+      } catch (e) {}
       loadDatabase();
     })();
   </script>

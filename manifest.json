@@ -2,7 +2,7 @@
   "id": "./",
   "name": "مکتبۃ اللہ لغات | Maktabatullah Lughat",
   "short_name": "مکتبۃ اللہ لغات",
-  "description": "Offline-first trilingual Arabic, Urdu, and English Lughat search engine.",
+  "description": "Offline-first trilingual Arabic, Urdu, and English Lughat search engine with regex, root finder, classical PDF indexes, flashcards, and quiz.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -14,8 +14,66 @@
   "background_color": "#f8fafc",
   "theme_color": "#0f766e",
   "lang": "ur",
-  "dir": "auto",
+  "dir": "rtl",
+  "categories": [
+    "education",
+    "books",
+    "reference"
+  ],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
   "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "تلاش (Search)",
+      "short_name": "تلاش",
+      "url": "./index.html?tab=search",
+      "icons": [
+        {
+          "src": "icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "حروفِ تہجی (Browse)",
+      "short_name": "حروفِ تہجی",
+      "url": "./index.html?tab=browse",
+      "icons": [
+        {
+          "src": "icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "جذر و مترادفات (Roots)",
+      "short_name": "جذر",
+      "url": "./index.html?tab=roots",
+      "icons": [
+        {
+          "src": "icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "ذخیرہ و مشق (Saved & Study)",
+      "short_name": "ذخیرہ",
+      "url": "./index.html?tab=saved",
+      "icons": [
+        {
+          "src": "icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
   "icons": [
     {
       "src": "icon-72.png",
