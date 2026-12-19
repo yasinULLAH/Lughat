@@ -1169,10 +1169,30 @@
       gap: 8px;
     }
 
-    .pdf-modal {
-      max-width: 980px;
-      height: 92vh;
-      max-height: 92vh;
+    #pdfViewerModal {
+      padding: 0 !important;
+      align-items: stretch;
+    }
+
+    #pdfViewerModal .pdf-modal,
+    #pdfViewerModal:fullscreen .pdf-modal,
+    #pdfViewerDialog:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: 100vw;
+      max-height: 100vh;
+      max-height: 100dvh;
+      border-radius: 0;
+      border: none;
+      margin: 0;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    #pdfViewerModal .modal-header {
+      padding: 8px 14px;
+      padding-top: max(8px, env(safe-area-inset-top, 8px));
+      flex-shrink: 0;
     }
 
     .pdf-toolbar {
@@ -1181,9 +1201,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 14px;
+      padding: 8px 14px;
       border-bottom: 1px solid var(--border);
       background: var(--surface-subtle);
+      flex-shrink: 0;
     }
 
     .pdf-toolbar-group {
@@ -1191,6 +1212,12 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .pdf-zoom-active {
+      background: var(--accent) !important;
+      color: #ffffff !important;
+      border-color: var(--accent) !important;
     }
 
     .pdf-page-input {
@@ -1215,18 +1242,16 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: 14px;
+      padding: 12px;
       position: relative;
     }
 
     .pdf-viewer-stage img {
-      max-width: 100%;
       height: auto;
       border-radius: var(--radius-sm);
       box-shadow: var(--shadow-md);
       background: #ffffff;
       display: block;
-      transition: width 0.12s ease;
     }
 
     .pdf-viewer-status {
@@ -2033,7 +2058,7 @@
         align-items: flex-end;
         padding: 0;
       }
-      .modal {
+      .modal:not(.pdf-modal) {
         border-radius: 22px 22px 0 0;
         max-width: 100%;
         max-height: 92vh;
@@ -2692,6 +2717,8 @@
           <button type="button" class="btn btn-sm" id="pdfNextPageBtn">اگلا صفحہ</button>
         </div>
         <div class="pdf-toolbar-group">
+          <button type="button" class="btn btn-sm" id="pdfFitWidthBtn">چوڑائی</button>
+          <button type="button" class="btn btn-sm" id="pdfFitPageBtn">مکمل صفحہ</button>
           <button type="button" class="btn btn-sm" id="pdfZoomOutBtn">-</button>
           <button type="button" class="btn btn-sm" id="pdfZoomResetBtn">100%</button>
           <button type="button" class="btn btn-sm" id="pdfZoomInBtn">+</button>
@@ -2838,7 +2865,7 @@
         quizTotal: 0,
         quizStreak: 0,
         quizAnswered: false,
-        pdfViewer: { file: "", page: 1, maxPage: 0, zoom: 1, seq: 0, mapState: "idle", waiters: [], preloadTimer: null },
+        pdfViewer: { file: "", page: 1, maxPage: 0, zoom: 1, zoomMode: "fit-width", seq: 0, mapState: "idle", waiters: [], preloadTimer: null },
         acIndex: -1,
         acItems: [],
         engAutoEnabled: false,
@@ -4148,17 +4175,83 @@
         box.classList.toggle("hidden", !show);
       }
 
+      function getPdfFullscreenEl() {
+        return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || null;
+      }
+
+      function updatePdfFullscreenBtn() {
+        const btn = el("pdfFullscreenBtn");
+        if (!btn) return;
+        const modal = el("pdfViewerModal");
+        const dlg = el("pdfViewerDialog");
+        const fs = getPdfFullscreenEl();
+        const active = Boolean(fs && (fs === modal || fs === dlg));
+        btn.textContent = active ? "فل اسکرین بند" : "فل اسکرین";
+      }
+
+      function togglePdfViewerFullscreen() {
+        const modal = el("pdfViewerModal");
+        if (getPdfFullscreenEl()) {
+          const exitFn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+          if (exitFn) {
+            try {
+              const p = exitFn.call(document);
+              if (p && typeof p.catch === "function") p.catch(() => {});
+            } catch (e) {}
+          }
+          return;
+        }
+        const reqFn = modal.requestFullscreen || modal.webkitRequestFullscreen || modal.msRequestFullscreen;
+        if (reqFn) {
+          try {
+            const p = reqFn.call(modal);
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } catch (e) {}
+        }
+      }
+
+      function getCurrentPdfZoomRatio() {
+        const img = el("pdfViewerImg");
+        const stage = el("pdfViewerStage");
+        if (img && img.naturalWidth && img.naturalHeight && stage && img.style.display !== "none") {
+          const boxW = Math.max(0, stage.clientWidth - 24);
+          const boxH = Math.max(0, stage.clientHeight - 24);
+          if (state.pdfViewer.zoomMode === "fit-page" && boxW && boxH) {
+            return Math.min(boxW / img.naturalWidth, boxH / img.naturalHeight);
+          }
+          if (state.pdfViewer.zoomMode === "fit-width" && boxW) {
+            return boxW / img.naturalWidth;
+          }
+        }
+        return state.pdfViewer.zoom || 1;
+      }
+
       function applyPdfViewerZoom() {
         const img = el("pdfViewerImg");
-        const z = state.pdfViewer.zoom;
-        el("pdfZoomResetBtn").textContent = Math.round(z * 100) + "%";
-        if (z === 1) {
-          img.style.width = "";
-          img.style.maxWidth = "100%";
-        } else {
-          img.style.maxWidth = "none";
-          img.style.width = Math.round(z * 100) + "%";
+        const stage = el("pdfViewerStage");
+        const mode = state.pdfViewer.zoomMode || "fit-width";
+        el("pdfFitWidthBtn").classList.toggle("pdf-zoom-active", mode === "fit-width");
+        el("pdfFitPageBtn").classList.toggle("pdf-zoom-active", mode === "fit-page");
+        if (!img || !img.naturalWidth || !img.naturalHeight || img.style.display === "none") {
+          el("pdfZoomResetBtn").textContent = Math.round((state.pdfViewer.zoom || 1) * 100) + "%";
+          return;
         }
+        const natW = img.naturalWidth;
+        const natH = img.naturalHeight;
+        const boxW = Math.max(120, stage.clientWidth - 24);
+        const boxH = Math.max(120, stage.clientHeight - 24);
+        let dispW;
+        if (mode === "fit-page") {
+          dispW = natW * Math.min(boxW / natW, boxH / natH);
+        } else if (mode === "fit-width") {
+          dispW = boxW;
+        } else {
+          dispW = natW * (state.pdfViewer.zoom || 1);
+        }
+        dispW = Math.max(60, Math.round(dispW));
+        img.style.maxWidth = "none";
+        img.style.width = dispW + "px";
+        el("pdfZoomResetBtn").textContent = Math.round((dispW / natW) * 100) + "%";
       }
 
       function preloadDriveNeighbors(rec, page) {
@@ -4299,6 +4392,7 @@
 
       function closePdfViewerModal() {
         el("pdfViewerModal").classList.add("hidden");
+        document.body.style.overflow = "";
         state.pdfViewer.seq++;
         if (state.pdfViewer.preloadTimer) {
           clearTimeout(state.pdfViewer.preloadTimer);
@@ -4308,8 +4402,14 @@
         img.onload = null;
         img.onerror = null;
         img.removeAttribute("src");
-        if (document.fullscreenElement === el("pdfViewerDialog")) {
-          document.exitFullscreen().catch(() => {});
+        if (getPdfFullscreenEl()) {
+          const exitFn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+          if (exitFn) {
+            try {
+              const p = exitFn.call(document);
+              if (p && typeof p.catch === "function") p.catch(() => {});
+            } catch (e) {}
+          }
         }
       }
 
@@ -4317,7 +4417,10 @@
         state.pdfViewer.file = file;
         state.pdfViewer.page = Math.max(1, parseInt(page, 10) || 1);
         state.pdfViewer.zoom = 1;
+        state.pdfViewer.zoomMode = "fit-width";
         el("pdfViewerModal").classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        updatePdfFullscreenBtn();
         renderPdfViewerPage();
       }
 
@@ -5749,24 +5852,43 @@
             el("pdfGoPageBtn").click();
           }
         });
+        el("pdfFitWidthBtn").addEventListener("click", () => {
+          state.pdfViewer.zoomMode = "fit-width";
+          applyPdfViewerZoom();
+        });
+        el("pdfFitPageBtn").addEventListener("click", () => {
+          state.pdfViewer.zoomMode = "fit-page";
+          applyPdfViewerZoom();
+        });
         el("pdfZoomInBtn").addEventListener("click", () => {
-          state.pdfViewer.zoom = Math.min(3, +(state.pdfViewer.zoom + 0.25).toFixed(2));
+          const cur = getCurrentPdfZoomRatio();
+          state.pdfViewer.zoomMode = "custom";
+          state.pdfViewer.zoom = Math.min(4, +(cur * 1.25).toFixed(3));
           applyPdfViewerZoom();
         });
         el("pdfZoomOutBtn").addEventListener("click", () => {
-          state.pdfViewer.zoom = Math.max(0.5, +(state.pdfViewer.zoom - 0.25).toFixed(2));
+          const cur = getCurrentPdfZoomRatio();
+          state.pdfViewer.zoomMode = "custom";
+          state.pdfViewer.zoom = Math.max(0.25, +(cur / 1.25).toFixed(3));
           applyPdfViewerZoom();
         });
         el("pdfZoomResetBtn").addEventListener("click", () => {
+          state.pdfViewer.zoomMode = "custom";
           state.pdfViewer.zoom = 1;
           applyPdfViewerZoom();
         });
-        el("pdfFullscreenBtn").addEventListener("click", () => {
-          const dlg = el("pdfViewerDialog");
-          if (document.fullscreenElement === dlg) {
-            document.exitFullscreen().catch(() => {});
-          } else if (dlg.requestFullscreen) {
-            dlg.requestFullscreen().catch(() => {});
+        el("pdfFullscreenBtn").addEventListener("click", togglePdfViewerFullscreen);
+        document.addEventListener("fullscreenchange", () => {
+          updatePdfFullscreenBtn();
+          if (!el("pdfViewerModal").classList.contains("hidden")) applyPdfViewerZoom();
+        });
+        document.addEventListener("webkitfullscreenchange", () => {
+          updatePdfFullscreenBtn();
+          if (!el("pdfViewerModal").classList.contains("hidden")) applyPdfViewerZoom();
+        });
+        window.addEventListener("resize", () => {
+          if (!el("pdfViewerModal").classList.contains("hidden") && state.pdfViewer.zoomMode !== "custom") {
+            applyPdfViewerZoom();
           }
         });
         el("pdfRetryBtn").addEventListener("click", renderPdfViewerPage);
