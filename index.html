@@ -1169,6 +1169,79 @@
       gap: 8px;
     }
 
+    .pdf-modal {
+      max-width: 980px;
+      height: 92vh;
+      max-height: 92vh;
+    }
+
+    .pdf-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .pdf-toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-page-input {
+      width: 72px;
+      min-height: 32px;
+      padding: 4px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      text-align: center;
+      direction: ltr;
+    }
+
+    .pdf-viewer-stage {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 14px;
+      position: relative;
+    }
+
+    .pdf-viewer-stage img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      background: #ffffff;
+      display: block;
+      transition: width 0.12s ease;
+    }
+
+    .pdf-viewer-status {
+      margin: auto;
+      text-align: center;
+      max-width: 440px;
+      padding: 24px 18px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
     .field-label {
       display: block;
       font-size: 13px;
@@ -2600,6 +2673,46 @@
     </div>
   </div>
 
+  <div id="pdfViewerModal" class="modal-backdrop hidden">
+    <div class="modal pdf-modal" id="pdfViewerDialog" role="dialog" aria-modal="true" aria-labelledby="pdfViewerTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="pdfViewerTitle">کتاب کا صفحہ</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <a id="pdfOpenNewTabBtn" class="btn btn-sm" href="#" target="_blank" rel="noopener" style="text-decoration:none;">نئے ٹیب میں</a>
+          <button type="button" class="btn btn-sm" id="pdfOpenLocalBtn">مقامی PDF</button>
+          <button type="button" class="icon-btn" id="closePdfViewerBtn" title="بند کریں">×</button>
+        </div>
+      </div>
+      <div class="pdf-toolbar">
+        <div class="pdf-toolbar-group">
+          <button type="button" class="btn btn-sm" id="pdfPrevPageBtn">پچھلا صفحہ</button>
+          <input type="number" id="pdfViewerPageInput" class="pdf-page-input" min="1" value="1" aria-label="صفحہ نمبر">
+          <span id="pdfTotalPagesLabel" style="font-size:12px;color:var(--text-muted);direction:ltr;"></span>
+          <button type="button" class="btn btn-sm" id="pdfGoPageBtn">جائیں</button>
+          <button type="button" class="btn btn-sm" id="pdfNextPageBtn">اگلا صفحہ</button>
+        </div>
+        <div class="pdf-toolbar-group">
+          <button type="button" class="btn btn-sm" id="pdfZoomOutBtn">-</button>
+          <button type="button" class="btn btn-sm" id="pdfZoomResetBtn">100%</button>
+          <button type="button" class="btn btn-sm" id="pdfZoomInBtn">+</button>
+          <button type="button" class="btn btn-sm" id="pdfFullscreenBtn">فل اسکرین</button>
+        </div>
+      </div>
+      <div class="pdf-viewer-stage" id="pdfViewerStage">
+        <div class="pdf-viewer-status hidden" id="pdfViewerStatus">
+          <div class="spinner" id="pdfViewerSpinner"></div>
+          <div id="pdfViewerStatusTitle" style="font-weight:600;"></div>
+          <div id="pdfViewerStatusSub" style="font-size:12px;color:var(--text-muted);"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+            <button type="button" class="btn btn-sm btn-primary hidden" style="min-height:34px;" id="pdfRetryBtn">دوبارہ کوشش کریں</button>
+            <button type="button" class="btn btn-sm hidden" id="pdfFallbackLocalBtn">مقامی PDF کھولیں</button>
+          </div>
+        </div>
+        <img id="pdfViewerImg" alt="Book Page" referrerpolicy="no-referrer" style="display:none;">
+      </div>
+    </div>
+  </div>
+
   <div id="moreSheetBackdrop" class="bottom-sheet-backdrop hidden">
     <div class="bottom-sheet" role="dialog" aria-modal="true" aria-label="مزید اختیارات">
       <div class="sheet-handle"></div>
@@ -2725,6 +2838,7 @@
         quizTotal: 0,
         quizStreak: 0,
         quizAnswered: false,
+        pdfViewer: { file: "", page: 1, maxPage: 0, zoom: 1, seq: 0, mapState: "idle", waiters: [], preloadTimer: null },
         acIndex: -1,
         acItems: [],
         engAutoEnabled: false,
@@ -3940,13 +4054,271 @@
         container.appendChild(frag);
       }
 
-      function openPdfReference(file, page) {
+      function openLocalPdfFile(file, page) {
         const base = state.pdfBase.endsWith("/") || state.pdfBase.endsWith("\\") ? state.pdfBase : state.pdfBase + "/";
         const url = base + file + (page ? "#page=" + page : "");
         const win = window.open(url, "_blank", "noopener");
         if (!win) {
           showToast("پاپ اپ بلاک ہو گیا؛ براؤزر میں اجازت دیں۔ حوالہ: " + file + " صفحہ " + page);
         }
+      }
+
+      function loadDrivePagesMap(cb, forceRetry) {
+        if (window.MAKTAB_DRIVE_PAGES) {
+          if (cb) cb(true);
+          return;
+        }
+        const pv = state.pdfViewer;
+        if (pv.mapState === "failed" && !forceRetry) {
+          if (cb) cb(false);
+          return;
+        }
+        if (cb) pv.waiters.push(cb);
+        if (pv.mapState === "loading") return;
+        pv.mapState = "loading";
+        const oldScript = document.getElementById("drivePagesMapScript");
+        if (oldScript && oldScript.parentNode) oldScript.parentNode.removeChild(oldScript);
+        const s = document.createElement("script");
+        s.id = "drivePagesMapScript";
+        s.src = "drive_pages_map.js?v=1";
+        s.onload = () => {
+          pv.mapState = window.MAKTAB_DRIVE_PAGES ? "ready" : "failed";
+          const ok = pv.mapState === "ready";
+          const list = pv.waiters;
+          pv.waiters = [];
+          for (let i = 0; i < list.length; i++) {
+            try { list[i](ok); } catch (e) {}
+          }
+        };
+        s.onerror = () => {
+          pv.mapState = "failed";
+          const list = pv.waiters;
+          pv.waiters = [];
+          for (let i = 0; i < list.length; i++) {
+            try { list[i](false); } catch (e) {}
+          }
+        };
+        document.head.appendChild(s);
+      }
+
+      function getDriveBookRecord(file) {
+        if (!file || !window.MAKTAB_DRIVE_PAGES) return null;
+        return window.MAKTAB_DRIVE_PAGES[String(file).toLowerCase()] || null;
+      }
+
+      function getDrivePageId(rec, page) {
+        if (!rec || !rec.p) return "";
+        if (Array.isArray(rec.p)) return rec.p[page - 1] || "";
+        return rec.p[String(page)] || "";
+      }
+
+      function getDriveMaxPage(rec) {
+        if (!rec || !rec.p) return 0;
+        if (Array.isArray(rec.p)) return rec.p.length;
+        let max = 0;
+        for (const k in rec.p) {
+          if (Object.prototype.hasOwnProperty.call(rec.p, k)) {
+            const n = parseInt(k, 10) || 0;
+            if (n > max) max = n;
+          }
+        }
+        return max;
+      }
+
+      function getDriveImageUrls(fileId) {
+        const id = encodeURIComponent(fileId);
+        return [
+          "https://lh3.googleusercontent.com/d/" + id + "=w1600",
+          "https://drive.google.com/thumbnail?id=" + id + "&sz=w1600",
+          "https://lh3.googleusercontent.com/d/" + id + "=w1200",
+          "https://drive.google.com/uc?export=view&id=" + id
+        ];
+      }
+
+      function setPdfViewerStatus(show, spinning, title, sub, allowRetry, allowLocal) {
+        const box = el("pdfViewerStatus");
+        const sp = el("pdfViewerSpinner");
+        const retryBtn = el("pdfRetryBtn");
+        const localBtn = el("pdfFallbackLocalBtn");
+        el("pdfViewerStatusTitle").textContent = title || "";
+        el("pdfViewerStatusSub").textContent = sub || "";
+        sp.classList.toggle("hidden", !spinning);
+        retryBtn.classList.toggle("hidden", !allowRetry);
+        localBtn.classList.toggle("hidden", !allowLocal);
+        box.classList.toggle("hidden", !show);
+      }
+
+      function applyPdfViewerZoom() {
+        const img = el("pdfViewerImg");
+        const z = state.pdfViewer.zoom;
+        el("pdfZoomResetBtn").textContent = Math.round(z * 100) + "%";
+        if (z === 1) {
+          img.style.width = "";
+          img.style.maxWidth = "100%";
+        } else {
+          img.style.maxWidth = "none";
+          img.style.width = Math.round(z * 100) + "%";
+        }
+      }
+
+      function preloadDriveNeighbors(rec, page) {
+        const pv = state.pdfViewer;
+        if (pv.preloadTimer) {
+          clearTimeout(pv.preloadTimer);
+          pv.preloadTimer = null;
+        }
+        const seq = pv.seq;
+        pv.preloadTimer = setTimeout(() => {
+          if (seq !== pv.seq) return;
+          const nextId = getDrivePageId(rec, page + 1);
+          if (nextId) {
+            const imNext = new Image();
+            imNext.referrerPolicy = "no-referrer";
+            imNext.src = getDriveImageUrls(nextId)[0];
+          }
+          const prevId = getDrivePageId(rec, page - 1);
+          if (prevId) {
+            setTimeout(() => {
+              if (seq !== pv.seq) return;
+              const imPrev = new Image();
+              imPrev.referrerPolicy = "no-referrer";
+              imPrev.src = getDriveImageUrls(prevId)[0];
+            }, 220);
+          }
+        }, 200);
+      }
+
+      function renderPdfViewerPage() {
+        const pv = state.pdfViewer;
+        const file = pv.file;
+        const bookIdx = BOOK_FILE_MAP.has(file.toLowerCase()) ? BOOK_FILE_MAP.get(file.toLowerCase()) : -1;
+        const bookInfo = bookIdx >= 0 ? BOOKS_META[bookIdx] : null;
+        const titleBase = bookInfo ? bookInfo.titleUr : file;
+        const img = el("pdfViewerImg");
+        const newTabBtn = el("pdfOpenNewTabBtn");
+        img.onload = null;
+        img.onerror = null;
+        img.style.display = "none";
+
+        if (!window.MAKTAB_DRIVE_PAGES) {
+          el("pdfViewerTitle").textContent = titleBase + " — صفحہ " + pv.page;
+          el("pdfViewerPageInput").value = String(pv.page);
+          el("pdfTotalPagesLabel").textContent = "";
+          newTabBtn.href = "#";
+          setPdfViewerStatus(true, true, "کتب کی تصویری فہرست لوڈ ہو رہی ہے...", "گوگل ڈرائیو صفحات کا نقشہ حاصل کیا جا رہا ہے", false, true);
+          loadDrivePagesMap((ok) => {
+            if (el("pdfViewerModal").classList.contains("hidden") || pv.file !== file) return;
+            if (ok) renderPdfViewerPage();
+            else setPdfViewerStatus(true, false, "تصویری فہرست لوڈ نہیں ہو سکی", "انٹرنیٹ چیک کریں یا مقامی PDF کھولیں", true, true);
+          }, true);
+          return;
+        }
+
+        const rec = getDriveBookRecord(file);
+        if (!rec) {
+          el("pdfViewerTitle").textContent = titleBase + " — صفحہ " + pv.page;
+          setPdfViewerStatus(true, false, "اس کتاب کی ڈرائیو تصاویر دستیاب نہیں", "مقامی PDF فائل کے ذریعے کھولیں", false, true);
+          return;
+        }
+
+        const maxPage = getDriveMaxPage(rec);
+        pv.maxPage = maxPage;
+        if (maxPage > 0 && pv.page > maxPage) pv.page = maxPage;
+        if (pv.page < 1) pv.page = 1;
+
+        const page = pv.page;
+        el("pdfViewerTitle").textContent = titleBase + " — صفحہ " + page + (maxPage ? " / " + maxPage : "");
+        el("pdfViewerPageInput").value = String(page);
+        el("pdfViewerPageInput").max = maxPage ? String(maxPage) : "";
+        el("pdfTotalPagesLabel").textContent = maxPage ? "/ " + maxPage : "";
+        el("pdfPrevPageBtn").disabled = page <= 1;
+        el("pdfNextPageBtn").disabled = maxPage > 0 && page >= maxPage;
+
+        const fileId = getDrivePageId(rec, page);
+        if (!fileId) {
+          newTabBtn.href = rec.f ? ("https://drive.google.com/drive/folders/" + rec.f) : "#";
+          setPdfViewerStatus(true, false, "صفحہ " + page + " کی تصویر دستیاب نہیں", "کتاب میں کل " + maxPage + " صفحات ہیں", false, true);
+          return;
+        }
+
+        const urls = getDriveImageUrls(fileId);
+        const loadSeq = ++pv.seq;
+        let attemptIdx = 0;
+        newTabBtn.href = urls[0];
+        el("pdfViewerStage").scrollTop = 0;
+        setPdfViewerStatus(true, true, "صفحہ " + page + (maxPage ? " / " + maxPage : "") + " لوڈ ہو رہا ہے...", "گوگل ڈرائیو سے تصویر حاصل کی جا رہی ہے", false, false);
+
+        function startAttempt(idx) {
+          if (loadSeq !== pv.seq || pv.file !== file || pv.page !== page) return;
+          const url = urls[idx];
+          newTabBtn.href = url;
+          if (idx > 0) {
+            setPdfViewerStatus(true, true, "صفحہ " + page + " — متبادل لنک (" + (idx + 1) + "/" + urls.length + ")", "دوسرے گوگل ڈرائیو سرور سے لوڈ کیا جا رہا ہے...", false, false);
+          }
+          let done = false;
+          const timer = setTimeout(() => {
+            if (done) return;
+            done = true;
+            if (loadSeq !== pv.seq || pv.file !== file || pv.page !== page) return;
+            img.onload = null;
+            img.onerror = null;
+            attemptIdx++;
+            if (attemptIdx < urls.length) startAttempt(attemptIdx);
+            else setPdfViewerStatus(true, false, "تصویر لوڈ ہونے میں تاخیر", "انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں", true, true);
+          }, 12000);
+
+          img.onload = () => {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            if (loadSeq !== pv.seq || pv.file !== file || pv.page !== page) return;
+            setPdfViewerStatus(false, false, "", "", false, false);
+            img.style.display = "block";
+            applyPdfViewerZoom();
+            preloadDriveNeighbors(rec, page);
+          };
+
+          img.onerror = () => {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            if (loadSeq !== pv.seq || pv.file !== file || pv.page !== page) return;
+            attemptIdx++;
+            if (attemptIdx < urls.length) {
+              setTimeout(() => startAttempt(attemptIdx), attemptIdx >= 2 ? 350 : 50);
+              return;
+            }
+            setPdfViewerStatus(true, false, "تصویر لوڈ نہیں ہو سکی", "انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں یا مقامی PDF کھولیں", true, true);
+          };
+
+          img.src = url;
+        }
+
+        startAttempt(0);
+      }
+
+      function closePdfViewerModal() {
+        el("pdfViewerModal").classList.add("hidden");
+        state.pdfViewer.seq++;
+        if (state.pdfViewer.preloadTimer) {
+          clearTimeout(state.pdfViewer.preloadTimer);
+          state.pdfViewer.preloadTimer = null;
+        }
+        const img = el("pdfViewerImg");
+        img.onload = null;
+        img.onerror = null;
+        img.removeAttribute("src");
+        if (document.fullscreenElement === el("pdfViewerDialog")) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      function openPdfReference(file, page) {
+        state.pdfViewer.file = file;
+        state.pdfViewer.page = Math.max(1, parseInt(page, 10) || 1);
+        state.pdfViewer.zoom = 1;
+        el("pdfViewerModal").classList.remove("hidden");
+        renderPdfViewerPage();
       }
 
       function copyEntry(item) {
@@ -5347,6 +5719,63 @@
         el("detailModal").addEventListener("click", (e) => {
           if (e.target === el("detailModal")) el("detailModal").classList.add("hidden");
         });
+        el("closePdfViewerBtn").addEventListener("click", closePdfViewerModal);
+        el("pdfViewerModal").addEventListener("click", (e) => {
+          if (e.target === el("pdfViewerModal")) closePdfViewerModal();
+        });
+        el("pdfPrevPageBtn").addEventListener("click", () => {
+          if (state.pdfViewer.page > 1) {
+            state.pdfViewer.page--;
+            renderPdfViewerPage();
+          }
+        });
+        el("pdfNextPageBtn").addEventListener("click", () => {
+          const maxP = state.pdfViewer.maxPage;
+          if (!maxP || state.pdfViewer.page < maxP) {
+            state.pdfViewer.page++;
+            renderPdfViewerPage();
+          }
+        });
+        el("pdfGoPageBtn").addEventListener("click", () => {
+          const p = parseInt(el("pdfViewerPageInput").value, 10);
+          if (p >= 1) {
+            state.pdfViewer.page = p;
+            renderPdfViewerPage();
+          }
+        });
+        el("pdfViewerPageInput").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            el("pdfGoPageBtn").click();
+          }
+        });
+        el("pdfZoomInBtn").addEventListener("click", () => {
+          state.pdfViewer.zoom = Math.min(3, +(state.pdfViewer.zoom + 0.25).toFixed(2));
+          applyPdfViewerZoom();
+        });
+        el("pdfZoomOutBtn").addEventListener("click", () => {
+          state.pdfViewer.zoom = Math.max(0.5, +(state.pdfViewer.zoom - 0.25).toFixed(2));
+          applyPdfViewerZoom();
+        });
+        el("pdfZoomResetBtn").addEventListener("click", () => {
+          state.pdfViewer.zoom = 1;
+          applyPdfViewerZoom();
+        });
+        el("pdfFullscreenBtn").addEventListener("click", () => {
+          const dlg = el("pdfViewerDialog");
+          if (document.fullscreenElement === dlg) {
+            document.exitFullscreen().catch(() => {});
+          } else if (dlg.requestFullscreen) {
+            dlg.requestFullscreen().catch(() => {});
+          }
+        });
+        el("pdfRetryBtn").addEventListener("click", renderPdfViewerPage);
+        el("pdfOpenLocalBtn").addEventListener("click", () => {
+          if (state.pdfViewer.file) openLocalPdfFile(state.pdfViewer.file, state.pdfViewer.page);
+        });
+        el("pdfFallbackLocalBtn").addEventListener("click", () => {
+          if (state.pdfViewer.file) openLocalPdfFile(state.pdfViewer.file, state.pdfViewer.page);
+        });
         el("customEntryModal").addEventListener("click", (e) => {
           if (e.target === el("customEntryModal")) el("customEntryModal").classList.add("hidden");
         });
@@ -5568,6 +5997,10 @@
 
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape") {
+            if (!el("pdfViewerModal").classList.contains("hidden")) {
+              closePdfViewerModal();
+              return;
+            }
             el("detailModal").classList.add("hidden");
             el("customEntryModal").classList.add("hidden");
             el("compareModal").classList.add("hidden");
@@ -5575,6 +6008,16 @@
             hideAutocomplete();
           }
           const inField = document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA");
+          if (!inField && !el("pdfViewerModal").classList.contains("hidden")) {
+            if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              el("pdfNextPageBtn").click();
+            } else if (e.key === "ArrowRight") {
+              e.preventDefault();
+              el("pdfPrevPageBtn").click();
+            }
+            return;
+          }
           if ((e.key === "/" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) && !inField) {
             e.preventDefault();
             switchTab("search");
