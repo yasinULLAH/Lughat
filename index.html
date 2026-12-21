@@ -2467,6 +2467,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
               <span id="flashCounter" class="badge-count">0 / 0</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" id="flashPdfBtn" title="PDF صفحہ دیکھیں" style="display:none;">📄 PDF</button>
                 <button type="button" class="btn btn-sm" id="flashSpeakBtn" title="تلفظ سنیں">🔊</button>
                 <button type="button" class="btn btn-sm" id="flashShuffleBtn" title="بے ترتیب کریں">🔀</button>
                 <button type="button" class="btn btn-sm" id="flashPrevBtn">پچھلا</button>
@@ -3977,6 +3978,7 @@
               "<button type='button' class='card-btn" + (isSaved ? " saved" : "") + "' data-action='save' data-bm-key='" + escapeHtml(item.raw) + "' title='محفوظ کریں' aria-label='محفوظ کریں'>" +
                 "<svg width='15' height='15' viewBox='0 0 24 24' fill='" + (isSaved ? "currentColor" : "none") + "' stroke='currentColor' stroke-width='2'><path d='m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/></svg>" +
               "</button>" +
+              (hasPdfView(item) ? "<button type='button' class='card-btn pdf-view-icon' data-action='pdf' data-pdf='" + escapeHtml(item.bookFile) + "' data-page='" + item.page + "' title='PDF صفحہ دیکھیں' aria-label='PDF صفحہ دیکھیں'>" + PDF_ICON_SVG + "</button>" : "") +
               "<button type='button' class='card-btn' data-action='detail' title='تفصیل دیکھیں' aria-label='تفصیل دیکھیں'>" +
                 "<svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='12' cy='12' r='10'/><path d='M12 16v-4'/><path d='M12 8h.01'/></svg>" +
               "</button>" +
@@ -4004,6 +4006,8 @@
               btn.classList.toggle("compared", state.compareList.some((c) => c.raw === item.raw));
             } else if (act === "save") {
               toggleBookmark(item);
+            } else if (act === "pdf") {
+              openPdfReference(item.bookFile, item.page);
             } else if (act === "detail") {
               openDetailModal(item);
             }
@@ -4425,6 +4429,18 @@
         renderPdfViewerPage();
       }
 
+      function hasPdfView(item) {
+        if (!item || item.type !== 2 || !item.bookFile) return false;
+        const page = parseInt(item.page, 10) || 0;
+        if (page < 1) return false;
+        let idx = item.bookIdx;
+        if (typeof idx !== "number" || idx < 0) {
+          idx = BOOK_FILE_MAP.has(String(item.bookFile).toLowerCase()) ? BOOK_FILE_MAP.get(String(item.bookFile).toLowerCase()) : -1;
+        }
+        return idx >= 0;
+      }
+      const PDF_ICON_SVG = "<svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><polyline points='14 2 14 8 20 8'/><path d='M9 13h6'/><path d='M9 17h4'/></svg>";
+
       function copyEntry(item) {
         const text = item.body ? item.head + " :- " + item.body : item.head;
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -4782,12 +4798,16 @@
             "<textarea id='detailNoteInput' class='input-ctrl ur' placeholder='اس لفظ کے متعلق اپنا نوٹ لکھیں...'>" + escapeHtml(savedObj ? savedObj.note || "" : "") + "</textarea>" +
             "<button type='button' class='btn btn-sm' id='saveNoteBtn' style='margin-top:6px;'>نوٹ محفوظ کریں</button>" +
           "</div>" +
+          (hasPdfView(item) ? "<div style='margin-bottom:12px;'><button type='button' class='btn btn-sm pdf-view-icon' data-pdf='" + escapeHtml(item.bookFile) + "' data-page='" + item.page + "'>PDF صفحہ دیکھیں</button></div>" : "") +
           (related.length ? "<div><div class='field-label'>متعلقہ الفاظ</div><div style='display:flex;flex-wrap:wrap;gap:6px;'>" +
             related.map((r) => "<button type='button' class='example-chip related-jump' data-word='" + escapeHtml(r.head) + "'>" + escapeHtml(r.head) + "</button>").join("") +
           "</div></div>" : "");
 
         el("detailSaveBtn").textContent = savedObj ? "محفوظ شدہ ہے (ہٹائیں)" : "محفوظ کریں";
         el("detailModal").classList.remove("hidden");
+
+        const detailPdfBtn = el("detailModalBody").querySelector(".pdf-view-icon");
+        if (detailPdfBtn) detailPdfBtn.addEventListener("click", () => openPdfReference(item.bookFile, item.page));
 
         el("saveNoteBtn").onclick = function () {
           const noteVal = el("detailNoteInput").value.trim();
@@ -5174,8 +5194,9 @@
                   (it.body ? "<div class='entry-body' dir='auto'>" + formatRichText(it.body, null, true, null, true) + "</div>" : "") +
                   (it.note ? "<div style='margin-top:6px;font-size:13px;color:var(--accent-text);background:var(--accent-soft);padding:4px 8px;border-radius:4px;'>نوٹ: " + escapeHtml(it.note) + "</div>" : "") +
                 "</div>" +
-                "<div class='entry-actions'>" +
-                  "<button type='button' class='btn btn-sm open-bm-detail-btn'>نوٹ / تفصیل</button>" +
+                                  "<div class='entry-actions'>" +
+                    (hasPdfView(it) ? "<button type='button' class='btn btn-sm pdf-view-icon'>PDF صفحہ</button>" : "") +
+                    "<button type='button' class='btn btn-sm open-bm-detail-btn'>نوٹ / تفصیل</button>" +
                   "<button type='button' class='btn btn-sm btn-danger remove-bm-btn'>حذف</button>" +
                 "</div>" +
               "</div>";
@@ -5187,6 +5208,8 @@
               };
               openDetailModal(found);
             };
+            const savedPdfBtn = card.querySelector(".pdf-view-icon");
+            if (savedPdfBtn) savedPdfBtn.addEventListener("click", () => openPdfReference(it.bookFile, it.page));
             card.querySelector(".entry-head-click").onclick = openBm;
             card.querySelector(".open-bm-detail-btn").onclick = openBm;
             card.querySelector(".remove-bm-btn").onclick = () => {
@@ -5250,6 +5273,17 @@
         el("flashMeaning").classList.toggle("hidden", !state.flashFlipped);
         el("flashFlipBtn").textContent = state.flashFlipped ? "معنی چھپائیں" : "معنی دکھائیں";
         el("flashCounter").textContent = (idx + 1) + " / " + total + (state.masteredSet.has(cur.raw) ? " ✓" : "");
+        const flashPdfBtn = el("flashPdfBtn");
+        if (flashPdfBtn) {
+          if (hasPdfView(cur)) {
+            flashPdfBtn.classList.remove("hidden");
+            flashPdfBtn.style.display = "";
+            flashPdfBtn.onclick = () => openPdfReference(cur.bookFile, cur.page);
+          } else {
+            flashPdfBtn.classList.add("hidden");
+            flashPdfBtn.style.display = "none";
+          }
+        }
       }
 
       function loadQuizQuestion() {
@@ -5538,6 +5572,7 @@
             return "<div class='compare-col'>" +
               "<div style='display:flex;justify-content:space-between;align-items:center;gap:6px;'>" +
                 "<strong class='ur' style='font-size:20px;' dir='auto'>" + escapeHtml(item.head) + "</strong>" +
+              (hasPdfView(item) ? "<button type='button' class='icon-btn pdf-view-icon' data-pdf='" + escapeHtml(item.bookFile) + "' data-page='" + item.page + "' style='min-width:28px;height:28px;' title='PDF صفحہ'>" + PDF_ICON_SVG + "</button>" : "") +
                 "<button type='button' class='icon-btn remove-cmp-btn' data-cmp-idx='" + idx + "' style='min-width:28px;height:28px;'>×</button>" +
               "</div>" +
               "<div style='font-size:12px;color:var(--text-muted);'>حروف: " + escapeHtml(letters || "—") + "</div>" +
@@ -5552,6 +5587,9 @@
               updateCompareBadge();
               openCompareModal();
             };
+          });
+          body.querySelectorAll(".pdf-view-icon").forEach((btn) => {
+            btn.addEventListener("click", () => openPdfReference(btn.getAttribute("data-pdf"), btn.getAttribute("data-page")));
           });
         }
         el("compareModal").classList.remove("hidden");
