@@ -1,0 +1,16 @@
+Excel formula example (put in cell D2, then drag down):
+
+="Translate the dictionary entry into these languages (best/top): Spanish, French, German, Chinese (Simplified), Hindi, Portuguese, Russian, Japanese, Korean, Italian, Turkish, Dutch. Return only the translations, comma-separated, in that order, no extra text. Headword: " & A2 & ". Meaning: " & B2 & "."
+
+Steps:
+1. Open data_am_lughat.csv in Excel or Google Sheets.
+2. Check that column D (AI_Prompt) has the formula in row 2 only.
+3. Select cell D2 and drag the fill handle down to the last row.
+4. The formula will build one prompt per row using Headword (column A) and Meaning (column B).
+5. Use Google Sheets AI (or Excel Copilot) to fill column E with the result of the prompt.
+
+Notes:
+- PDF entries were removed. Only AR-UR and EN-UR rows remain.
+- Target languages are fixed in the formula. Edit the list in D2 before dragging if you want different languages.
+" instructions">
+Excel formula example for the CSV import and drag-down workflow.
