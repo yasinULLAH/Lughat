@@ -1,0 +1,451 @@
+{
+  "version": 1797835331,
+  "built_at": "2026-12-25 14:58:13",
+  "generator": "tools/build_lang_packs.py",
+  "source": "data_multilingual.db + data_am_lughat_translated.csv",
+  "format": "am-lines",
+  "packs": [
+    {
+      "code": "ar",
+      "native": "العربية",
+      "ur": "عربی",
+      "en": "Arabic",
+      "voice": "ar-SA",
+      "count": 44180,
+      "bytes": 2162804,
+      "sha1": "d3493183e611",
+      "file": "lang/ar.am",
+      "directions": {
+        "rev": 24428,
+        "fwd": 19752,
+        "csv": 0,
+        "dropped": 2574
+      }
+    },
+    {
+      "code": "bn",
+      "native": "বাংলা",
+      "ur": "بنگالی",
+      "en": "Bengali",
+      "voice": "bn-BD",
+      "count": 37337,
+      "bytes": 2225544,
+      "sha1": "8ad98b6c4ed8",
+      "file": "lang/bn.am",
+      "directions": {
+        "rev": 19089,
+        "fwd": 18276,
+        "csv": 0,
+        "dropped": 6972
+      }
+    },
+    {
+      "code": "de",
+      "native": "Deutsch",
+      "ur": "جرمن",
+      "en": "German",
+      "voice": "de-DE",
+      "count": 79162,
+      "bytes": 4942898,
+      "sha1": "8e92afae79ff",
+      "file": "lang/de.am",
+      "directions": {
+        "rev": 41619,
+        "fwd": 29322,
+        "csv": 12018,
+        "dropped": 81308
+      }
+    },
+    {
+      "code": "el",
+      "native": "Ελληνικά",
+      "ur": "یونانی",
+      "en": "Greek",
+      "voice": "el-GR",
+      "count": 72248,
+      "bytes": 4117252,
+      "sha1": "9f94edbf2769",
+      "file": "lang/el.am",
+      "directions": {
+        "rev": 37097,
+        "fwd": 35160,
+        "csv": 0,
+        "dropped": 9790
+      }
+    },
+    {
+      "code": "es",
+      "native": "Español",
+      "ur": "ہسپانوی",
+      "en": "Spanish",
+      "voice": "es-ES",
+      "count": 89488,
+      "bytes": 5203671,
+      "sha1": "fc5ef065fafd",
+      "file": "lang/es.am",
+      "directions": {
+        "rev": 46604,
+        "fwd": 34154,
+        "csv": 11893,
+        "dropped": 107991
+      }
+    },
+    {
+      "code": "fa",
+      "native": "فارسی",
+      "ur": "فارسی",
+      "en": "Persian",
+      "voice": "fa-IR",
+      "count": 68002,
+      "bytes": 3014892,
+      "sha1": "bc5624edbe26",
+      "file": "lang/fa.am",
+      "directions": {
+        "rev": 33695,
+        "fwd": 34308,
+        "csv": 0,
+        "dropped": 6767
+      }
+    },
+    {
+      "code": "fr",
+      "native": "Français",
+      "ur": "فرانسیسی",
+      "en": "French",
+      "voice": "fr-FR",
+      "count": 71843,
+      "bytes": 4463377,
+      "sha1": "64a8687324d4",
+      "file": "lang/fr.am",
+      "directions": {
+        "rev": 39045,
+        "fwd": 24644,
+        "csv": 12018,
+        "dropped": 126661
+      }
+    },
+    {
+      "code": "he",
+      "native": "עברית",
+      "ur": "عبرانی",
+      "en": "Hebrew",
+      "voice": "he-IL",
+      "count": 72532,
+      "bytes": 3564522,
+      "sha1": "a3cc87c2c86a",
+      "file": "lang/he.am",
+      "directions": {
+        "rev": 36618,
+        "fwd": 35914,
+        "csv": 0,
+        "dropped": 1944
+      }
+    },
+    {
+      "code": "hi",
+      "native": "हिन्दी",
+      "ur": "ہندی",
+      "en": "Hindi",
+      "voice": "hi-IN",
+      "count": 60238,
+      "bytes": 3628962,
+      "sha1": "b1ff719efbb6",
+      "file": "lang/hi.am",
+      "directions": {
+        "rev": 25635,
+        "fwd": 24206,
+        "csv": 10805,
+        "dropped": 6784
+      }
+    },
+    {
+      "code": "id",
+      "native": "Bahasa Indonesia",
+      "ur": "انڈونیشیائی",
+      "en": "Indonesian",
+      "voice": "id-ID",
+      "count": 48786,
+      "bytes": 2711780,
+      "sha1": "b39ea7f89bda",
+      "file": "lang/id.am",
+      "directions": {
+        "rev": 30305,
+        "fwd": 21986,
+        "csv": 0,
+        "dropped": 116105
+      }
+    },
+    {
+      "code": "it",
+      "native": "Italiano",
+      "ur": "اطالوی",
+      "en": "Italian",
+      "voice": "it-IT",
+      "count": 81937,
+      "bytes": 4625158,
+      "sha1": "f27c39eda9e2",
+      "file": "lang/it.am",
+      "directions": {
+        "rev": 42225,
+        "fwd": 30429,
+        "csv": 12053,
+        "dropped": 110134
+      }
+    },
+    {
+      "code": "ja",
+      "native": "日本語",
+      "ur": "جاپانی",
+      "en": "Japanese",
+      "voice": "ja-JP",
+      "count": 55063,
+      "bytes": 2791274,
+      "sha1": "5d6f0711f8bd",
+      "file": "lang/ja.am",
+      "directions": {
+        "rev": 21000,
+        "fwd": 22449,
+        "csv": 12069,
+        "dropped": 8878
+      }
+    },
+    {
+      "code": "ko",
+      "native": "한국어",
+      "ur": "کوریائی",
+      "en": "Korean",
+      "voice": "ko-KR",
+      "count": 41291,
+      "bytes": 2288191,
+      "sha1": "7ba3687880ac",
+      "file": "lang/ko.am",
+      "directions": {
+        "rev": 13723,
+        "fwd": 15951,
+        "csv": 12072,
+        "dropped": 1535
+      }
+    },
+    {
+      "code": "ms",
+      "native": "Bahasa Melayu",
+      "ur": "ملیائی",
+      "en": "Malay",
+      "voice": "ms-MY",
+      "count": 37277,
+      "bytes": 2026012,
+      "sha1": "2d0aa1523575",
+      "file": "lang/ms.am",
+      "directions": {
+        "rev": 25106,
+        "fwd": 14272,
+        "csv": 0,
+        "dropped": 94675
+      }
+    },
+    {
+      "code": "nl",
+      "native": "Nederlands",
+      "ur": "ڈچ",
+      "en": "Dutch",
+      "voice": "nl-NL",
+      "count": 74051,
+      "bytes": 4279997,
+      "sha1": "5b94659ffd4d",
+      "file": "lang/nl.am",
+      "directions": {
+        "rev": 38601,
+        "fwd": 26270,
+        "csv": 12054,
+        "dropped": 101187
+      }
+    },
+    {
+      "code": "pl",
+      "native": "Polski",
+      "ur": "پولش",
+      "en": "Polish",
+      "voice": "pl-PL",
+      "count": 56348,
+      "bytes": 3249637,
+      "sha1": "54c3b8d9a00a",
+      "file": "lang/pl.am",
+      "directions": {
+        "rev": 34689,
+        "fwd": 23202,
+        "csv": 0,
+        "dropped": 66144
+      }
+    },
+    {
+      "code": "pt",
+      "native": "Português",
+      "ur": "پرتگالی",
+      "en": "Portuguese",
+      "voice": "pt-PT",
+      "count": 86511,
+      "bytes": 4977010,
+      "sha1": "24db8dd677e3",
+      "file": "lang/pt.am",
+      "directions": {
+        "rev": 45663,
+        "fwd": 31982,
+        "csv": 12020,
+        "dropped": 111143
+      }
+    },
+    {
+      "code": "ro",
+      "native": "Română",
+      "ur": "رومانیائی",
+      "en": "Romanian",
+      "voice": "ro-RO",
+      "count": 55346,
+      "bytes": 3246388,
+      "sha1": "0a8a6f012249",
+      "file": "lang/ro.am",
+      "directions": {
+        "rev": 36393,
+        "fwd": 20862,
+        "csv": 0,
+        "dropped": 86358
+      }
+    },
+    {
+      "code": "ru",
+      "native": "Русский",
+      "ur": "روسی",
+      "en": "Russian",
+      "voice": "ru-RU",
+      "count": 90573,
+      "bytes": 5027553,
+      "sha1": "5bc1bfb82db3",
+      "file": "lang/ru.am",
+      "directions": {
+        "rev": 40460,
+        "fwd": 38519,
+        "csv": 12050,
+        "dropped": 3919
+      }
+    },
+    {
+      "code": "sv",
+      "native": "Svenska",
+      "ur": "سویڈش",
+      "en": "Swedish",
+      "voice": "sv-SE",
+      "count": 55693,
+      "bytes": 3269175,
+      "sha1": "ccfbf75847e8",
+      "file": "lang/sv.am",
+      "directions": {
+        "rev": 34679,
+        "fwd": 23051,
+        "csv": 0,
+        "dropped": 81519
+      }
+    },
+    {
+      "code": "th",
+      "native": "ไทย",
+      "ur": "تھائی",
+      "en": "Thai",
+      "voice": "th-TH",
+      "count": 15814,
+      "bytes": 941688,
+      "sha1": "304db8caecf3",
+      "file": "lang/th.am",
+      "directions": {
+        "rev": 8722,
+        "fwd": 7522,
+        "csv": 0,
+        "dropped": 27486
+      }
+    },
+    {
+      "code": "tr",
+      "native": "Türkçe",
+      "ur": "ترک",
+      "en": "Turkish",
+      "voice": "tr-TR",
+      "count": 57545,
+      "bytes": 3233874,
+      "sha1": "7aec32f62175",
+      "file": "lang/tr.am",
+      "directions": {
+        "rev": 26545,
+        "fwd": 20573,
+        "csv": 12055,
+        "dropped": 69393
+      }
+    },
+    {
+      "code": "uk",
+      "native": "Українська",
+      "ur": "یوکرینی",
+      "en": "Ukrainian",
+      "voice": "uk-UA",
+      "count": 67729,
+      "bytes": 3532613,
+      "sha1": "e23af5ac82b8",
+      "file": "lang/uk.am",
+      "directions": {
+        "rev": 34863,
+        "fwd": 32870,
+        "csv": 0,
+        "dropped": 6361
+      }
+    },
+    {
+      "code": "ur",
+      "native": "اردو → انگریزی",
+      "ur": "اردو ← انگریزی",
+      "en": "Urdu → English",
+      "voice": "ur-PK",
+      "count": 231627,
+      "bytes": 24994529,
+      "sha1": "1426f5d05210",
+      "file": "lang/ur.am",
+      "directions": {
+        "rev": 190605,
+        "fwd": 41127,
+        "csv": 0,
+        "dropped": 269
+      }
+    },
+    {
+      "code": "vi",
+      "native": "Tiếng Việt",
+      "ur": "ویتنامی",
+      "en": "Vietnamese",
+      "voice": "vi-VN",
+      "count": 22447,
+      "bytes": 1106747,
+      "sha1": "2b5b37ec12f5",
+      "file": "lang/vi.am",
+      "directions": {
+        "rev": 18136,
+        "fwd": 5840,
+        "csv": 0,
+        "dropped": 122673
+      }
+    },
+    {
+      "code": "zh",
+      "native": "中文",
+      "ur": "چینی",
+      "en": "Chinese",
+      "voice": "zh-CN",
+      "count": 40310,
+      "bytes": 2299440,
+      "sha1": "7f6bf700b8c5",
+      "file": "lang/zh.am",
+      "directions": {
+        "rev": 13687,
+        "fwd": 15010,
+        "csv": 12068,
+        "dropped": 17181
+      }
+    }
+  ]
+}

@@ -941,6 +941,20 @@
       text-decoration: underline;
     }
 
+    .lang-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 0 5px;
+      margin: 0 2px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+      vertical-align: 1px;
+      letter-spacing: 0.4px;
+    }
+
     .entry-actions {
       display: flex;
       align-items: center;
@@ -2171,6 +2185,7 @@
           <button class="scope-pill" data-scope="en_ur" type="button">انگریزی اردو لغت <span class="scope-num" id="cntScopeEnUr">0</span></button>
           <button class="scope-pill" data-scope="pdf" type="button">کتب حوالہ جات (PDF) <span class="scope-num" id="cntScopePdf">0</span></button>
           <button class="scope-pill" data-scope="custom" type="button">ذاتی لغت <span class="scope-num" id="cntScopeCustom">0</span></button>
+          <button class="scope-pill" data-scope="multi" type="button">🌍 دنیا کی زبانیں <span class="scope-num" id="cntScopeMulti">0</span></button>
         </div>
 
         <div class="search-grid">
@@ -2209,6 +2224,7 @@
           </select>
 
           <div style="display:flex;gap:6px;align-items:center;">
+            <select id="multiLangFilter" class="select-control hidden" title="زبان منتخب کریں"></select>
             <select id="bookFilter" class="select-control hidden" title="کتاب منتخب کریں">
               <option value="all">تمام 8 کتبِ لغت</option>
             </select>
@@ -2546,6 +2562,18 @@
         </div>
       </div>
 
+      <div class="panel" style="margin-top:14px;">
+        <h2 style="margin:0 0 12px;font-size:18px;">🌍 دنیا کی زبانیں — ترجمہ پیکس (Multilingual Packs)</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+          <span id="multiManifestStatus" style="font-size:13px;color:var(--text-secondary);">پیکس کی فہرست لوڈ ہو رہی ہے...</span>
+          <label class="btn btn-sm" style="cursor:pointer;" title="اگر براؤزر فائل ڈاؤن لوڈ نہ کر سکے (file://) تو زبان پہلے منتخب کریں پھر اسی زبان کی .am فائل یہاں سے لوڈ کریں">
+            پیک فائل (.am) دستیاب لوڈ کریں
+            <input type="file" id="multiPackFileInput" accept=".am,.am,.txt" class="hidden">
+          </label>
+        </div>
+        <div id="multiPackList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;"></div>
+      </div>
+
       <div class="grid-2" style="margin-top:14px;">
         <div class="panel">
           <h2 style="margin:0 0 10px;font-size:18px;">ظاہری شکل و مطالعہ (Appearance &amp; Reading)</h2>
@@ -2872,7 +2900,8 @@
         acItems: [],
         engAutoEnabled: false,
         prevEngBeforeScope: false,
-        dbReady: false
+        dbReady: false,
+        multi: { active: "", packs: new Map(), manifest: null, manifestState: "idle" }
       };
 
       const el = (id) => document.getElementById(id);
@@ -3167,6 +3196,7 @@
           showDiscovery();
         }
         updateAnalyticsUI();
+        initMultiPacks();
       }
 
       function indexDatabaseAsync(rawText, stageLabel, silent, onDone) {
@@ -3281,6 +3311,7 @@
         el("cntScopeEnUr").textContent = state.counts.en_ur.toLocaleString();
         el("cntScopePdf").textContent = state.counts.pdf.toLocaleString();
         el("cntScopeCustom").textContent = state.counts.custom.toLocaleString();
+        el("cntScopeMulti").textContent = multiLoadedCount().toLocaleString();
 
         el("statTotal").textContent = state.counts.all.toLocaleString();
         el("statArUr").textContent = state.counts.ar_ur.toLocaleString();
@@ -3449,6 +3480,426 @@
         return out.join("\n");
       }
 
+      // ==================== MULTILINGUAL LANGUAGE PACKS ====================
+      // Lazy-loaded per-language dictionaries generated from data_multilingual.db
+      // by tools/build_lang_packs.py. Each pack is bidirectional:
+      //   native word :- [EN] english | [UR] urdu | [AR] arabic ...
+      //   english     :- [XX] native translation
+      const MULTI_PACK_KEY_PREFIX = "LughatPack_";
+      const MULTILANG_LANGS = [
+        { code: "ur", native: "اردو ← انگریزی", ur: "اردو ← انگریزی", voice: "ur-PK" },
+        { code: "ar", native: "العربية", ur: "عربی", voice: "ar-SA" },
+        { code: "en", native: "English", ur: "انگریزی", voice: "en-US", hidden: true },
+        { code: "fr", native: "Français", ur: "فرانسیسی", voice: "fr-FR" },
+        { code: "es", native: "Español", ur: "ہسپانوی", voice: "es-ES" },
+        { code: "de", native: "Deutsch", ur: "جرمن", voice: "de-DE" },
+        { code: "ru", native: "Русский", ur: "روسی", voice: "ru-RU" },
+        { code: "zh", native: "中文", ur: "چینی", voice: "zh-CN" },
+        { code: "ja", native: "日本語", ur: "جاپانی", voice: "ja-JP" },
+        { code: "ko", native: "한국어", ur: "کوریائی", voice: "ko-KR" },
+        { code: "pt", native: "Português", ur: "پرتگالی", voice: "pt-PT" },
+        { code: "it", native: "Italiano", ur: "اطالوی", voice: "it-IT" },
+        { code: "id", native: "Bahasa Indonesia", ur: "انڈونیشیائی", voice: "id-ID" },
+        { code: "bn", native: "বাংলা", ur: "بنگالی", voice: "bn-BD" },
+        { code: "nl", native: "Nederlands", ur: "ڈچ", voice: "nl-NL" },
+        { code: "pl", native: "Polski", ur: "پولش", voice: "pl-PL" },
+        { code: "vi", native: "Tiếng Việt", ur: "ویتنامی", voice: "vi-VN" },
+        { code: "th", native: "ไทย", ur: "تھائی", voice: "th-TH" },
+        { code: "el", native: "Ελληνικά", ur: "یونانی", voice: "el-GR" },
+        { code: "he", native: "עברית", ur: "عبرانی", voice: "he-IL" },
+        { code: "sv", native: "Svenska", ur: "سویڈش", voice: "sv-SE" },
+        { code: "uk", native: "Українська", ur: "یوکرینی", voice: "uk-UA" },
+        { code: "ro", native: "Română", ur: "رومانیائی", voice: "ro-RO" },
+        { code: "ms", native: "Bahasa Melayu", ur: "ملیائی", voice: "ms-MY" },
+        { code: "tr", native: "Türkçe", ur: "ترک", voice: "tr-TR" },
+        { code: "fa", native: "فارسی", ur: "فارسی", voice: "fa-IR" },
+        { code: "hi", native: "हिन्दी", ur: "ہندی", voice: "hi-IN" }
+      ];
+      const MULTI_VISIBLE_LANGS = MULTILANG_LANGS.filter((l) => !l.hidden);
+      const MULTI_LANG_MAP = new Map(MULTILANG_LANGS.map((l) => [l.code, l]));
+
+      function multiMeta(code) {
+        const base = MULTI_LANG_MAP.get(code) || { code, native: code, ur: code, voice: "en-US" };
+        const pack = state.multi.manifest && state.multi.manifest.manifestPacks
+          ? state.multi.manifest.manifestPacks.get(code) : null;
+        return {
+          code,
+          native: base.native,
+          ur: base.ur,
+          voice: base.voice,
+          count: pack ? pack.count : 0,
+          bytes: pack ? pack.bytes : 0,
+          file: pack ? pack.file : "lang/" + code + ".am"
+        };
+      }
+
+      function multiActivePool() {
+        const out = [];
+        if (state.multi.active === "all") {
+          state.multi.packs.forEach((pack) => {
+            for (let i = 0; i < pack.entries.length; i++) out.push(pack.entries[i]);
+          });
+        } else {
+          const pack = state.multi.packs.get(state.multi.active);
+          if (pack) for (let i = 0; i < pack.entries.length; i++) out.push(pack.entries[i]);
+        }
+        return out;
+      }
+
+      function multiLoadedCount() {
+        let n = 0;
+        state.multi.packs.forEach((pack) => { n += pack.entries.length; });
+        return n;
+      }
+
+      function parseMultiPackText(code, text) {
+        const lines = text.split(/\r?\n/);
+        const entries = [];
+        let nextId = 5000000;
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          if (!line) continue;
+          const item = parseEntry(line, nextId++, false, false);
+          if (!item) continue;
+          item.pack = code;
+          entries.push(item);
+        }
+        return entries;
+      }
+
+      function indexMultiPackChunked(code, text, stageLabel, onDone) {
+        const lines = text.split(/\r?\n/);
+        const total = lines.length;
+        const entries = [];
+        let nextId = 5000000;
+        let idx = 0;
+        const CHUNK = 40000;
+        setLoaderProgress(0, stageLabel, MULTILANG_LANGS_LABEL(code) + " پیک انڈیکس ہو رہا ہے...", "0 / " + total.toLocaleString() + " records");
+
+        function step() {
+          const end = Math.min(idx + CHUNK, total);
+          for (; idx < end; idx++) {
+            const line = lines[idx];
+            if (!line) continue;
+            const item = parseEntry(line, nextId++, false, false);
+            if (!item) continue;
+            item.pack = code;
+            entries.push(item);
+          }
+          const pct = total ? (idx / total) * 100 : 100;
+          setLoaderProgress(pct, stageLabel, MULTILANG_LANGS_LABEL(code) + " پیک انڈیکس ہو رہا ہے...",
+            "<span>" + idx.toLocaleString() + " / " + total.toLocaleString() + " records</span>");
+          if (idx < total) {
+            setTimeout(step, 0);
+            return;
+          }
+          state.multi.packs.set(code, { entries, version: MULTI_PENDING_VERSION[code] || 0 });
+          delete MULTI_PENDING_VERSION[code];
+          hideLoaderBanner();
+          el("txt").placeholder = DEFAULT_PLACEHOLDER;
+          document.title = DEFAULT_TITLE;
+          updateStatsUI();
+          renderMultiPackManager();
+          renderMultiLangSelect();
+          showToast(MULTILANG_LANGS_LABEL(code) + " پیک لوڈ ہو گیا (" + entries.length.toLocaleString() + " الفاظ)");
+          if (onDone) onDone();
+        }
+        setTimeout(step, 0);
+      }
+
+      function MULTILANG_LANGS_LABEL(code) {
+        const m = multiMeta(code);
+        return m.native;
+      }
+
+      const MULTI_PENDING_VERSION = {};
+      let multiFetchSeq = 0;
+
+      function fetchMultiPackFile(code, cb) {
+        const meta = multiMeta(code);
+        const seq = ++multiFetchSeq;
+        el("loaderBanner").classList.remove("hidden");
+        el("loaderFallback").classList.add("hidden");
+        setLoaderProgress(0, "پیک ڈاؤن لوڈ", meta.native + " پیک ڈاؤن لوڈ ہو رہا ہے (" + formatBytesMB(meta.bytes || 0) + ")...", "Connecting to " + meta.file + "...");
+
+        const startedAt = performance.now();
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", meta.file, true);
+        xhr.onprogress = function (evt) {
+          if (seq !== multiFetchSeq) return;
+          const loaded = evt.loaded || 0;
+          const total = (evt.lengthComputable && evt.total > 0) ? evt.total : (meta.bytes || loaded);
+          const pct = total ? Math.min(99, Math.round((loaded / total) * 100)) : 0;
+          const elapsedSec = Math.max(0.1, (performance.now() - startedAt) / 1000);
+          const speedText = ((loaded / elapsedSec) / (1024 * 1024)).toFixed(1) + " MB/s";
+          const etaSec = loaded > 0 ? Math.ceil(Math.max(0, total - loaded) / (loaded / elapsedSec)) : 0;
+          setLoaderProgress(pct, "پیک ڈاؤن لوڈ",
+            meta.native + " پیک ڈاؤن لوڈ ہو رہا ہے (" + formatBytesMB(meta.bytes || 0) + ")...",
+            "<span>" + formatBytesMB(loaded) + " / " + formatBytesMB(total) + "</span><span>" + speedText + "</span>" +
+            (etaSec ? "<span>ETA ~" + etaSec + "s</span>" : ""));
+        };
+        xhr.onload = function () {
+          if (seq !== multiFetchSeq) return;
+          if (xhr.status >= 200 && xhr.status < 300 && xhr.responseText && xhr.responseText.length > 100) {
+            cb(null, xhr.responseText);
+          } else {
+            hideLoaderBanner();
+            cb(new Error("HTTP " + xhr.status));
+          }
+        };
+        xhr.onerror = function () {
+          if (seq !== multiFetchSeq) return;
+          hideLoaderBanner();
+          cb(new Error("network"));
+        };
+        xhr.send();
+      }
+
+      function hideLoaderBanner() {
+        el("loaderBanner").classList.add("hidden");
+      }
+
+      function ensureMultiPack(code, cb) {
+        if (!code) { if (cb) cb(new Error("no-lang")); return; }
+        const existing = state.multi.packs.get(code);
+        const manifestVersion = state.multi.manifest ? state.multi.manifest.version : 0;
+        if (existing && existing.entries.length && (!manifestVersion || existing.version === manifestVersion)) {
+          if (cb) cb(null);
+          return;
+        }
+
+        localforage.getItem(MULTI_PACK_KEY_PREFIX + code).then((cached) => {
+          const hasCache = cached && typeof cached.text === "string" && cached.text.length > 100;
+          if (hasCache && (!manifestVersion || cached.v === manifestVersion) && !(existing && existing.entries.length)) {
+            MULTI_PENDING_VERSION[code] = cached.v || 0;
+            indexMultiPackChunked(code, cached.text, "پیک کیش انڈیکسنگ", cb);
+            return;
+          }
+          fetchMultiPackFile(code, (err, text) => {
+            if (err) {
+              if (hasCache) {
+                MULTI_PENDING_VERSION[code] = cached.v || 0;
+                indexMultiPackChunked(code, cached.text, "پیک کیش انڈیکسنگ", cb);
+              } else {
+                showToast("پیک ڈاؤن لوڈ نہیں ہو سکا؛ انٹرنیٹ چیک کریں یا ترتیبات سے فائل لوڈ کریں");
+                if (cb) cb(err);
+              }
+              return;
+            }
+            MULTI_PENDING_VERSION[code] = manifestVersion;
+            localforage.setItem(MULTI_PACK_KEY_PREFIX + code, {
+              v: manifestVersion,
+              n: multiMeta(code).count,
+              text
+            }).catch(() => {});
+            indexMultiPackChunked(code, text, "پیک انڈیکسنگ", cb);
+          });
+        }).catch(() => {
+          fetchMultiPackFile(code, (err, text) => {
+            if (err) { if (cb) cb(err); return; }
+            MULTI_PENDING_VERSION[code] = manifestVersion;
+            indexMultiPackChunked(code, text, "پیک انڈیکسنگ", cb);
+          });
+        });
+      }
+
+      function removeMultiPack(code) {
+        state.multi.packs.delete(code);
+        localforage.removeItem(MULTI_PACK_KEY_PREFIX + code).catch(() => {});
+        if (state.multi.active === code) {
+          const first = MULTI_VISIBLE_LANGS.map((l) => l.code).find((c) => state.multi.packs.has(c));
+          state.multi.active = first || "";
+        }
+        renderMultiPackManager();
+        renderMultiLangSelect();
+        updateStatsUI();
+        if (state.scope === "multi") {
+          if (el("txt").value.trim()) executeSearch();
+          else showDiscovery();
+        }
+        showToast("پیک ہٹا دیا گیا (کیش صاف ہو گیا)");
+      }
+
+      function refreshMultiManifest(cb) {
+        state.multi.manifestState = "loading";
+        renderMultiPackManager();
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", "lang/manifest.json", true);
+        xhr.onload = function () {
+          if (xhr.status >= 200 && xhr.status < 300 && xhr.responseText) {
+            try {
+              const data = JSON.parse(xhr.responseText);
+              data.manifestPacks = new Map((data.packs || []).map((p) => [p.code, p]));
+              state.multi.manifest = data;
+              state.multi.manifestState = "ready";
+            } catch (e) {
+              state.multi.manifestState = "failed";
+            }
+          } else {
+            state.multi.manifestState = "failed";
+          }
+          renderMultiPackManager();
+          renderMultiLangSelect();
+          updateStatsUI();
+          if (cb) cb(state.multi.manifestState === "ready" ? null : new Error("manifest"));
+        };
+        xhr.onerror = function () {
+          state.multi.manifestState = "failed";
+          renderMultiPackManager();
+          if (cb) cb(new Error("manifest-network"));
+        };
+        xhr.send();
+      }
+
+      function initMultiPacks() {
+        state.multi.active = safeGetLS("lughat_multi_lang", "");
+        refreshMultiManifest();
+      }
+
+      function renderMultiLangSelect() {
+        const sel = el("multiLangFilter");
+        if (!sel) return;
+        const prev = sel.value;
+        let html = "<option value=\"all\">تمام لوڈ شدہ زبانیں</option>";
+        MULTI_VISIBLE_LANGS.forEach((l) => {
+          const pack = state.multi.packs.get(l.code);
+          const meta = multiMeta(l.code);
+          const mark = pack ? "✓ " : "";
+          const sub = l.ur && l.ur !== l.native ? " · " + l.ur : "";
+          const countTxt = meta.count ? " (" + meta.count.toLocaleString() + ")" : "";
+          html += "<option value=\"" + l.code + "\">" + mark + l.native + sub + countTxt + "</option>";
+        });
+        sel.innerHTML = html;
+        const want = state.multi.active || "all";
+        sel.value = Array.prototype.some.call(sel.options, (o) => o.value === want) ? want : "all";
+        if (sel.selectedIndex < 0) sel.value = "all";
+        if (prev && sel.value !== prev && state.multi.active && state.multi.active !== "all") {
+          // keep user's explicit language choice sticky
+        }
+      }
+
+      function renderMultiPackManager() {
+        const list = el("multiPackList");
+        if (!list) return;
+        const status = el("multiManifestStatus");
+        if (state.multi.manifestState === "loading") {
+          status.textContent = "پیکس کی فہرست لوڈ ہو رہی ہے...";
+        } else if (state.multi.manifestState === "failed") {
+          status.textContent = "پیک فہرست (manifest) دستیاب نہیں — آف لائن ہیں یا lang/manifest.json موجود نہیں";
+        } else {
+          const m = state.multi.manifest;
+          status.textContent = "پیک ورژن " + m.version + " · " + m.packs.length + " زبانیں · " +
+            (m.packs.reduce((a, p) => a + p.count, 0)).toLocaleString() + " ترجمہ اندراجات · " +
+            formatBytesMB(m.packs.reduce((a, p) => a + p.bytes, 0));
+        }
+
+        const frag = document.createDocumentFragment();
+        MULTI_VISIBLE_LANGS.forEach((l) => {
+          const pack = state.multi.packs.get(l.code);
+          const meta = multiMeta(l.code);
+          const cell = document.createElement("div");
+          cell.className = "panel";
+          cell.style.padding = "10px";
+          let statusTxt = "";
+          let actionHtml = "";
+          if (pack) {
+            const upToDate = state.multi.manifest && pack.version === state.multi.manifest.version;
+            statusTxt = upToDate
+              ? "<span style='color:var(--success,#059669);'>✓ لوڈ شدہ — " + pack.entries.length.toLocaleString() + " الفاظ</span>"
+              : "<span style='color:#d97706;'>اپ ڈیٹ دستیاب</span>";
+            actionHtml = "<button type='button' class='btn btn-sm' data-mp-action='refresh' data-mp-code='" + l.code + "'>" +
+              (upToDate ? "دوبارہ لوڈ" : "اپ ڈیٹ") + "</button>" +
+              "<button type='button' class='btn btn-sm btn-danger' data-mp-action='remove' data-mp-code='" + l.code + "'>حذف</button>";
+          } else {
+            statusTxt = "<span style='color:var(--text-muted);'>لوڈ نہیں ہوا" + (meta.bytes ? " — " + formatBytesMB(meta.bytes) : "") + "</span>";
+            actionHtml = "<button type='button' class='btn btn-sm' data-mp-action='load' data-mp-code='" + l.code + "'>لوڈ کریں</button>";
+          }
+          cell.innerHTML =
+            "<div style='font-weight:600;font-size:14px;'><span dir='auto'>" + escapeHtml(l.native) + "</span>" +
+            (l.ur && l.ur !== l.native ? " · " + escapeHtml(l.ur) : "") + "</div>" +
+            "<div style='font-size:12px;margin:4px 0 8px;'>" + statusTxt + "</div>" +
+            "<div style='display:flex;gap:6px;flex-wrap:wrap;'>" + actionHtml + "</div>";
+          frag.appendChild(cell);
+        });
+        list.innerHTML = "";
+        list.appendChild(frag);
+
+        list.querySelectorAll("[data-mp-action]").forEach((btn) => {
+          const code = btn.getAttribute("data-mp-code");
+          const action = btn.getAttribute("data-mp-action");
+          btn.addEventListener("click", () => {
+            if (action === "load" || action === "refresh") {
+              ensureMultiPack(code, (err) => {
+                if (!err && state.scope === "multi") {
+                  if (el("txt").value.trim()) executeSearch();
+                  else showDiscovery();
+                }
+              });
+            } else if (action === "remove") {
+              removeMultiPack(code);
+            }
+          });
+        });
+      }
+
+      function handleMultiPackFile(file) {
+        if (!file) return;
+        const code = state.multi.active || (safeGetLS("lughat_multi_lang", "") || "ur");
+        const reader = new FileReader();
+        el("loaderBanner").classList.remove("hidden");
+        setLoaderProgress(0, "پیک فائل", "پیک فائل پڑھی جا رہی ہے: " + file.name, "<span>" + formatBytesMB(file.size) + "</span>");
+        reader.onload = function (e) {
+          const content = String(e.target.result || "");
+          if (content.length < 100) {
+            hideLoaderBanner();
+            showToast("فائل خالی یا غیر موزوں ہے");
+            return;
+          }
+          state.multi.active = code;
+          safeSetLS("lughat_multi_lang", code);
+          MULTI_PENDING_VERSION[code] = state.multi.manifest ? state.multi.manifest.version : 0;
+          localforage.setItem(MULTI_PACK_KEY_PREFIX + code, {
+            v: MULTI_PENDING_VERSION[code],
+            n: 0,
+            text: content
+          }).catch(() => {});
+          indexMultiPackChunked(code, content, "پاک فائل انڈیکسنگ", () => {
+            if (el("txt").value.trim()) executeSearch();
+          });
+        };
+        reader.onerror = function () {
+          hideLoaderBanner();
+          showToast("فائل پڑھنے میں خرابی پیش آئی");
+        };
+        reader.readAsText(file, "UTF-8");
+      }
+
+      function ensureMultiScopeReady(after) {
+        let code = state.multi.active;
+        if (!code || code === "all") {
+          const saved = safeGetLS("lughat_multi_lang", "");
+          if (saved && MULTI_VISIBLE_LANGS.some((l) => l.code === saved)) code = saved;
+          else code = "ur";
+          state.multi.active = code;
+          safeSetLS("lughat_multi_lang", code);
+        }
+        if (!state.multi.packs.has(code)) {
+          ensureMultiPack(code, (err) => {
+            renderMultiLangSelect();
+            if (after) after(err);
+          });
+        } else if (state.multi.manifest && state.multi.packs.get(code).version !== state.multi.manifest.version) {
+          ensureMultiPack(code, (err) => {
+            renderMultiLangSelect();
+            if (after) after(err);
+          });
+        } else {
+          if (after) after(null);
+        }
+      }
+
+      // ==================== END MULTILINGUAL LANGUAGE PACKS ====================
+
       function translateEnglishQuery(raw) {
         const lower = raw.trim().toLowerCase();
         if (state.engUrMap.has(lower)) {
@@ -3565,7 +4016,7 @@
           };
         }
 
-        if (!engSearch && /[a-zA-Z]/.test(query)) {
+        if (state.scope !== "multi" && !engSearch && /[a-zA-Z]/.test(query)) {
           const tr = translateEnglishQuery(query);
           if (tr.translated) {
             hint = "انگریزی سے اردو متبادل: " + tr.text;
@@ -3573,7 +4024,7 @@
           } else {
             hint = "انگریزی الفاظ براہِ راست انگریزی لغت میں تلاش کیے گئے";
           }
-        } else if (engSearch && /^[a-zA-Z\s]+$/.test(query)) {
+        } else if (state.scope !== "multi" && engSearch && /^[a-zA-Z\s]+$/.test(query)) {
           const tr = translateEnglishQuery(query);
           if (tr.translated) {
             hint = "اردو متبادل بھی موجود ہے: " + tr.text;
@@ -3650,6 +4101,7 @@
       }
 
       function filterByScope(item) {
+        if (state.scope === "multi") return Boolean(item.pack);
         if (state.scope === "ar_ur" && item.type !== 0) return false;
         if (state.scope === "en_ur" && item.type !== 1) return false;
         if (state.scope === "pdf") {
@@ -3706,8 +4158,17 @@
           el("queryHintBanner").classList.remove("hidden");
         }
 
+        if (state.scope === "multi") {
+          const activeCode = state.multi.active || "ur";
+          const activePack = state.multi.packs.get(activeCode);
+          if (state.multi.active !== "all" && (!activePack || (state.multi.manifest && activePack.version !== state.multi.manifest.version))) {
+            ensureMultiScopeReady(() => executeSearch());
+            return;
+          }
+        }
+
         const matches = [];
-        const entries = state.entries;
+        const entries = state.scope === "multi" ? multiActivePool() : state.entries;
         const clauses = compiled.clauses;
         const clLen = clauses.length;
         const useNorm = compiled.ignoreDiacritics;
@@ -3933,12 +4394,17 @@
         const headIsAr = item.type !== 1 && isArabicSegment(item.head);
 
         const headHtml = formatRichText(item.head, hlRegexes, ignoreDiacritics, filterRegex, !headIsAr && item.type !== 1);
-        const bodyHtml = item.body
+        let bodyHtml = item.body
           ? formatRichText(item.body, hlRegexes, ignoreDiacritics, filterRegex, true)
           : "";
+        if (bodyHtml) {
+          bodyHtml = bodyHtml.replace(/\[(EN|UR|AR|FR|ES|DE|RU|ZH|JA|KO|PT|IT|ID|BN|NL|PL|VI|TH|EL|HE|SV|UK|RO|MS|TR|FA|HI)\]/g, "<span class='lang-tag' dir='ltr'>$1</span>");
+        }
 
         let metaHtml = "";
-        if (item.type === 2) {
+        if (item.pack) {
+          metaHtml += "<span class='meta-tag lang-badge'>🌍 " + escapeHtml(multiMeta(item.pack).native) + "</span>";
+        } else if (item.type === 2) {
           const bookInfo = item.bookIdx >= 0 ? BOOKS_META[item.bookIdx] : null;
           const label = bookInfo ? bookInfo.titleUr : item.bookFile;
           metaHtml += "<button type='button' class='meta-tag pdf-link' data-pdf='" + escapeHtml(item.bookFile) + "' data-page='" + item.page + "'>" +
@@ -3998,7 +4464,7 @@
         card.querySelectorAll(".card-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             const act = btn.getAttribute("data-action");
-            if (act === "speak") speakText(item.head, item.type === 1, item.type);
+            if (act === "speak") speakText(item.head, item.type === 1, item.type, item.pack ? multiMeta(item.pack).voice : null);
             else if (act === "copy") copyEntry(item);
             else if (act === "share") shareEntry(item);
             else if (act === "compare") {
@@ -4047,7 +4513,12 @@
       }
 
       function showDiscovery() {
-        if (!state.dbReady || !state.entries.length) return;
+        if (!state.dbReady) return;
+        if (state.scope === "multi" && !multiActivePool().length) {
+          ensureMultiScopeReady(() => showDiscovery());
+          return;
+        }
+        if (!state.entries.length && state.scope !== "multi") return;
         el("discoverHeader").classList.remove("hidden");
         if (el("wotdContainer").innerHTML) el("wotdContainer").classList.remove("hidden");
         el("resultsToolbar").classList.add("hidden");
@@ -4057,7 +4528,7 @@
         const container = el("div");
         container.innerHTML = "";
         const frag = document.createDocumentFragment();
-        const entries = state.entries;
+        const entries = state.scope === "multi" ? multiActivePool() : state.entries;
         const total = entries.length;
         const seen = new Set();
         const picked = [];
@@ -4619,7 +5090,7 @@
         return parts.filter(Boolean);
       }
 
-      function speakText(text, isEn, typeHint) {
+      function speakText(text, isEn, typeHint, forcedLang) {
         if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
           showToast("یہ براؤزر صوتی تلفظ سپورٹ نہیں کرتا");
           return;
@@ -4627,7 +5098,7 @@
         const clean = String(text || "").replace(/[\u0640\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, " ").replace(/\s+/g, " ").trim();
         if (!clean) return;
         const synth = window.speechSynthesis;
-        const langCode = isEn ? "en-US" : ttsDetectLang(clean, typeHint);
+        const langCode = forcedLang || (isEn ? "en-US" : ttsDetectLang(clean, typeHint));
         const parts = ttsSplitText(clean, 180);
         if (!parts.length) return;
         const seq = ++TTS.seq;
@@ -4787,6 +5258,7 @@
         el("detailModalBody").innerHTML =
           "<div style='padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);margin-bottom:12px;'>" +
             "<div class='ar' style='font-size:26px;font-weight:700;' dir='auto'>" + escapeHtml(item.head) + "</div>" +
+            (item.pack ? "<div style='margin-top:6px;'><span class='meta-tag lang-badge'>🌍 " + escapeHtml(multiMeta(item.pack).native) + "</span></div>" : "") +
             (item.body ? "<div class='ur' style='font-size:18px;margin-top:8px;color:var(--text-secondary);' dir='auto'>" + formatRichText(item.body, null, true, null, true) + "</div>" : "") +
           "</div>" +
           "<div style='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;font-size:13px;'>" +
@@ -5388,6 +5860,14 @@
           p.classList.toggle("active", p.getAttribute("data-scope") === scope);
         });
         el("bookFilter").classList.toggle("hidden", scope !== "pdf");
+        el("multiLangFilter").classList.toggle("hidden", scope !== "multi");
+        if (scope === "multi") {
+          state.multi.active = safeGetLS("lughat_multi_lang", state.multi.active || "");
+          ensureMultiScopeReady(() => {
+            if (el("txt").value.trim()) executeSearch();
+            else showDiscovery();
+          });
+        }
         if (scope === "en_ur") {
           if (!el("engsrch").checked) {
             state.prevEngBeforeScope = false;
@@ -5426,7 +5906,7 @@
         }
         if (tabName === "saved") renderSavedTab(!state.flashPool.length);
         if (tabName === "roots") renderSynonymsList();
-        if (tabName === "settings") updateAnalyticsUI();
+        if (tabName === "settings") { updateAnalyticsUI(); renderMultiPackManager(); }
       }
 
       function applyTheme(theme) {
@@ -5449,7 +5929,7 @@
         const bar = el("activeFiltersBar");
         if (!bar) return;
         const chips = [];
-        const scopeNames = { ar_ur: "عربی و اردو", en_ur: "انگریزی اردو", pdf: "کتب PDF", custom: "ذاتی لغت" };
+        const scopeNames = { ar_ur: "عربی و اردو", en_ur: "انگریزی اردو", pdf: "کتب PDF", custom: "ذاتی لغت", multi: "دنیا کی زبانیں" };
         const modeNames = { headword: "صرف عنوان", starts: "شروع سے", exact: "مکمل لفظ", root: "جذر / مادہ", literal: "سادہ متن" };
         if (state.scope !== "all") {
           chips.push({ label: "زمرہ: " + (scopeNames[state.scope] || state.scope), clear: () => { setScope("all"); if (el("txt").value.trim()) executeSearch(); else showDiscovery(); } });
@@ -5457,6 +5937,10 @@
         if (state.scope === "pdf" && state.bookFilter !== "all") {
           const bk = BOOKS_META[parseInt(state.bookFilter, 10)];
           if (bk) chips.push({ label: "کتاب: " + bk.titleUr, clear: () => { state.bookFilter = "all"; el("bookFilter").value = "all"; if (el("txt").value.trim()) executeSearch(); else showDiscovery(); } });
+        }
+        if (state.scope === "multi" && state.multi.active && state.multi.active !== "all") {
+          const lm = multiMeta(state.multi.active);
+          chips.push({ label: "زبان: " + lm.native, clear: () => { state.multi.active = "all"; renderMultiLangSelect(); if (el("txt").value.trim()) executeSearch(); else showDiscovery(); } });
         }
         const mm = el("matchMode").value;
         if (mm !== "anywhere") {
@@ -5621,7 +6105,7 @@
         if (!normQ) { hideAutocomplete(); return; }
         const hits = [];
         const seen = new Set();
-        const entries = state.entries;
+        const entries = state.scope === "multi" ? multiActivePool() : state.entries;
         for (let i = 0; i < entries.length && hits.length < 8; i++) {
           const item = entries[i];
           if (!filterByScope(item)) continue;
@@ -6007,7 +6491,7 @@
         el("flashSpeakBtn").addEventListener("click", () => {
           if (!state.flashPool.length) return;
           const cur = state.flashPool[state.flashIdx % state.flashPool.length];
-          speakText(cur.head, cur.type === 1, cur.type);
+          speakText(cur.head, cur.type === 1, cur.type, cur.pack ? multiMeta(cur.pack).voice : null);
         });
         el("flashMarkKnownBtn").addEventListener("click", () => {
           if (!state.flashPool.length) return;
@@ -6157,7 +6641,7 @@
           if (state.activeModalEntry) copyEntry(state.activeModalEntry);
         });
         el("detailSpeakBtn").addEventListener("click", () => {
-          if (state.activeModalEntry) speakText(state.activeModalEntry.head, state.activeModalEntry.type === 1, state.activeModalEntry.type);
+          if (state.activeModalEntry) speakText(state.activeModalEntry.head, state.activeModalEntry.type === 1, state.activeModalEntry.type, state.activeModalEntry.pack ? multiMeta(state.activeModalEntry.pack).voice : null);
         });
         el("detailSaveBtn").addEventListener("click", () => {
           if (!state.activeModalEntry) return;
@@ -6182,6 +6666,30 @@
         el("retryLoadBtn").addEventListener("click", fetchDataAM);
         el("manualFileInput").addEventListener("change", (e) => { handleManualFile(e.target.files[0]); e.target.value = ""; });
         el("importDataFileInput").addEventListener("change", (e) => { handleManualFile(e.target.files[0]); e.target.value = ""; });
+
+        const multiFileInput = el("multiPackFileInput");
+        if (multiFileInput) multiFileInput.addEventListener("change", (e) => { handleMultiPackFile(e.target.files[0]); e.target.value = ""; });
+
+        const multiLangSel = el("multiLangFilter");
+        if (multiLangSel) {
+          multiLangSel.addEventListener("change", () => {
+            let v = multiLangSel.value || "all";
+            if (v === "all" && !multiLoadedCount()) {
+              v = "ur";
+              multiLangSel.value = v;
+              showToast("پہلے 'لوڈ کریں' بٹن سے کوئی زبان لوڈ کریں؛ اردو منتخب کر لی گئی ہے");
+            }
+            state.multi.active = v;
+            safeSetLS("lughat_multi_lang", v === "all" ? "" : v);
+            const runAfter = () => {
+              renderMultiLangSelect();
+              if (el("txt").value.trim()) executeSearch();
+              else showDiscovery();
+            };
+            if (v !== "all" && !state.multi.packs.has(v)) ensureMultiPack(v, runAfter);
+            else runAfter();
+          });
+        }
 
         el("reloadDbBtn").addEventListener("click", () => {
           window.scrollTo({ top: 0, behavior: "smooth" });

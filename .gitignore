@@ -1,0 +1,4 @@
+# Large source artifacts — regenerable, never committed
+# (language packs are produced from these by tools/build_lang_packs.py)
+data_multilingual.db
+data_multilingual.zip

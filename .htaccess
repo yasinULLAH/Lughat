@@ -1,0 +1,3 @@
+# Multilingual pack files: serve as UTF-8 plain text so Apache deflate/gzip
+# applies transparently and browsers decode Urdu/Arabic/CJK scripts correctly.
+AddType "text/plain; charset=utf-8" .am

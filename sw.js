@@ -1,5 +1,5 @@
 /* Maktabatullah Lughat — Production Offline-First Service Worker */
-const APP_VERSION = '1797835331';
+const APP_VERSION = '1798194298';
 const CACHE_NAME = 'pwa-cache-' + APP_VERSION;
 const FONT_CACHE = 'pwa-fonts-v1';
 const DATA_CACHE = 'pwa-data-v1';
@@ -19,6 +19,7 @@ const PRECACHE_URLS = [
   "./fatawa_eng.js",
   "./jquery.min.js",
   "./vid.html",
+  "./lang/manifest.json",
   "./favicon.ico",
   "./apple-touch-icon.png",
   "./icon.png",
