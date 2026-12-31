@@ -138,16 +138,16 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
-      try {
-        const response = await fetch(request);
+      const shell = await matchAppShell(cache, request);
+      const refresh = fetch(request).then((response) => {
         if (response && response.ok) {
           cache.put('./index.html', response.clone());
         }
         return response;
-      } catch (error) {
-        const shell = await matchAppShell(cache, request);
-        return shell || (await offlineFallback());
-      }
+      }).catch(() => null);
+      if (shell) return shell;
+      const response = await refresh;
+      return (response && response.ok) ? response : (await offlineFallback());
     })());
     return;
   }
